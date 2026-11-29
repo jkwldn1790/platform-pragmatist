@@ -22,7 +22,7 @@ const { navigation_button, settings } = config;
 const { pathname } = Astro.url;
 ---
 
-<header class={`header z-30 ${settings.sticky_header && "sticky top-0"}`}>
+<header class={`header z-30 ${settings.sticky_header ? "sticky top-0" : ""}`}>
   <nav class="navbar container">
     <!-- logo -->
     <div class="order-0">
@@ -32,13 +32,13 @@ const { pathname } = Astro.url;
     <input id="nav-toggle" type="checkbox" class="hidden" />
     <label
       for="nav-toggle"
-      class="order-3 cursor-pointer flex items-center lg:hidden text-text-dark dark:text-white lg:order-1"
+      class="order-3 flex h-9 w-9 max-[359px]:w-7 cursor-pointer items-center justify-center text-text-dark lg:order-1 lg:hidden"
     >
-      <svg id="show-button" class="h-6 fill-current block" viewBox="0 0 20 20">
+      <svg id="show-button" class="block h-4 fill-current" viewBox="0 0 20 20">
         <title>Menu Open</title>
         <path d="M0 3h20v2H0V3z m0 6h20v2H0V9z m0 6h20v2H0V0z"></path>
       </svg>
-      <svg id="hide-button" class="h-6 fill-current hidden" viewBox="0 0 20 20">
+      <svg id="hide-button" class="hidden h-4 fill-current" viewBox="0 0 20 20">
         <title>Menu Close</title>
         <polygon
           points="11 9 22 9 22 11 11 11 11 22 9 22 9 11 -2 11 -2 9 9 9 9 -2 11 -2"
@@ -48,7 +48,7 @@ const { pathname } = Astro.url;
     <!-- /navbar toggler -->
     <ul
       id="nav-menu"
-      class="navbar-nav order-3 hidden w-full pb-6 lg:order-1 lg:flex lg:w-auto lg:space-x-2 lg:pb-0 xl:space-x-8"
+      class="navbar-nav order-3 hidden w-full pt-3 pb-2 lg:order-1 lg:flex lg:w-auto lg:space-x-1 lg:py-0"
     >
       {
         main.map((menu) => (
@@ -112,9 +112,9 @@ const { pathname } = Astro.url;
       }
       {
         navigation_button.enable && (
-          <li class="mt-4 inline-block lg:hidden">
+          <li class="mt-2 inline-block lg:hidden">
             <a
-              class="btn btn-outline-primary btn-sm"
+              class="btn btn-primary btn-sm"
               href={navigation_button.link}
             >
               {navigation_button.label}
@@ -123,25 +123,20 @@ const { pathname } = Astro.url;
         )
       }
     </ul>
-    <div class="order-1 ml-auto flex items-center md:order-2 lg:ml-0">
+    <div class="order-1 ml-auto flex items-center sm:gap-1 md:order-2 lg:ml-0">
       {
         settings.search && (
-          <button
-            class="border-border text-text-dark hover:text-primary dark:border-darkmode-border mr-5 inline-block border-r pr-5 text-xl dark:text-white dark:hover:text-darkmode-primary"
-            aria-label="search"
-            data-search-trigger
-          >
+          <button class="icon-button" aria-label="search" data-search-trigger>
             <IoSearch />
           </button>
         )
       }
-      <ThemeSwitcher className="mr-5" />
+      <ThemeSwitcher className="mr-1 lg:mr-0" />
       {
         navigation_button.enable && (
           <a
-            class="btn btn-outline-primary btn-sm hidden lg:inline-block"
-            href={navigation_button.link}
-          >
+            class="btn btn-primary btn-sm ml-2 hidden lg:inline-flex"
+            href={navigation_button.link}>
             {navigation_button.label}
           </a>
         )

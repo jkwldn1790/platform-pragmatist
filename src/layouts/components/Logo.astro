@@ -23,7 +23,7 @@ const {
 const { theme_switcher }: { theme_switcher: boolean } = config.settings;
 ---
 
-<a href="/" class="navbar-brand inline-block">
+<a href="/" class="navbar-brand">
   {
     src || srcDarkmode || logo || logo_darkmode ? (
       <>
@@ -54,10 +54,17 @@ const { theme_switcher }: { theme_switcher: boolean } = config.settings;
           />
         )}
       </>
-    ) : logo_text ? (
-      logo_text
     ) : (
-      title
+      <>
+        <svg class="h-6 w-6 sm:h-8 sm:w-8" viewBox="0 0 32 32" aria-hidden="true">
+          <g stroke="var(--color-outline)" stroke-width="2">
+            <rect x="3" y="21" width="26" height="8" rx="3" fill="var(--color-mint)" />
+            <rect x="6" y="12" width="21" height="8" rx="3" fill="var(--color-sun)" />
+            <rect x="8" y="3" width="15" height="8" rx="3" fill="var(--color-tangerine)" transform="rotate(-8 15.5 7)" />
+          </g>
+        </svg>
+        <span>{logo_text || title}</span>
+      </>
     )
   }
 </a>

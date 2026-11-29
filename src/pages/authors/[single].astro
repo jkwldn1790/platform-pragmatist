@@ -39,40 +39,35 @@ const postFilterByAuthor = posts.filter(
   description={description}
   image={image}
 >
-  <section class="section-sm pb-0">
-    <div class="container">
-      <div
-        class="row justify-center border-b border-border pb-14 dark:border-darkmode-border"
-      >
-        <div class="text-center lg:col-4">
-          {
-            image && (
-              <ImageMod
-                src={image}
-                class="mx-auto mb-10 rounded"
-                height={200}
-                width={200}
-                alt={title}
-                format="webp"
-              />
-            )
-          }
-          <h1 class="h3 mb-6">{title}</h1>
-          <div class="content">
-            <Content />
-          </div>
-          <Social source={social} className="social-icons" />
+  <section class="band band-lilac bg-dots border-b-2 border-outline">
+    <div
+      class="container flex flex-col items-start gap-8 py-12 md:flex-row md:py-16">
+      {
+        image && (
+          <ImageMod
+            src={image}
+            class="sticker rounded-full"
+            height={128}
+            width={128}
+            alt={title}
+            format="webp"
+          />
+        )
+      }
+      <div class="max-w-2xl">
+        <h1 class="mb-4">{title}</h1>
+        <div class="content mb-5">
+          <Content />
         </div>
+        <Social source={social} className="social-icons" />
       </div>
+    </div>
+  </section>
 
-      <div class="row justify-center pb-16 pt-14">
-        {
-          postFilterByAuthor.map((post) => (
-            <div class="mb-12 md:col-6 lg:col-4">
-              <BlogCard data={post} />
-            </div>
-          ))
-        }
+  <section class="section-sm">
+    <div class="container">
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {postFilterByAuthor.map((post) => <BlogCard data={post} />)}
       </div>
     </div>
   </section>

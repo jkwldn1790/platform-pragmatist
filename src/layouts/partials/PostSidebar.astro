@@ -4,24 +4,26 @@ import { humanize } from "@/lib/utils/textConverter";
 const { tags, categories, allCategories } = Astro.props;
 ---
 
-<div class="lg:col-4">
-  <!-- categories -->
-  <div class="mb-8">
-    <h5 class="mb-6">Categories</h5>
-    <div class="rounded bg-light p-8 dark:bg-darkmode-light">
-      <ul class="space-y-4">
+<aside class="mt-12 lg:col-4 lg:mt-0">
+  <div class="lg:sticky lg:top-24">
+    <!-- categories -->
+    <div class="mb-10">
+      <h2 class="mb-4 text-xl">Categories</h2>
+      <ul class="card divide-y-2 divide-dashed divide-border px-5">
         {
           categories.map((category: any) => {
             const count = allCategories.filter(
-              (c: any) => c === category
+              (c: any) => c === category,
             ).length;
             return (
               <li>
                 <a
-                  class="flex justify-between hover:text-primary dark:hover:text-darkmode-primary"
-                  href={`/categories/${category}`}
-                >
-                  {humanize(category)} <span>({count})</span>
+                  class="flex justify-between py-3 font-semibold text-text-dark transition-colors hover:text-primary"
+                  href={`/categories/${category}`}>
+                  {humanize(category)}
+                  <span class="flex h-6 w-6 items-center justify-center rounded-full bg-sun text-xs font-bold text-ink">
+                    {count}
+                  </span>
                 </a>
               </li>
             );
@@ -29,27 +31,20 @@ const { tags, categories, allCategories } = Astro.props;
         }
       </ul>
     </div>
-  </div>
-  <!-- tags -->
-  <div class="mb-8">
-    <h5 class="mb-6">Tags</h5>
-    <div class="rounded bg-light p-6 dark:bg-darkmode-light">
-      <ul>
+    <!-- tags -->
+    <div>
+      <h2 class="mb-4 text-xl">Tags</h2>
+      <ul class="flex flex-wrap gap-2">
         {
-          tags.map((tag: any) => {
-            return (
-              <li class="inline-block">
-                <a
-                  class="m-1 block rounded bg-white px-3 py-1 hover:bg-primary hover:text-white dark:bg-darkmode-body dark:hover:bg-darkmode-primary dark:hover:text-text-dark"
-                  href={`/tags/${tag}`}
-                >
-                  {humanize(tag)}
-                </a>
-              </li>
-            );
-          })
+          tags.map((tag: any) => (
+            <li>
+              <a class="chip" href={`/tags/${tag}`}>
+                {humanize(tag)}
+              </a>
+            </li>
+          ))
         }
       </ul>
     </div>
   </div>
-</div>
+</aside>

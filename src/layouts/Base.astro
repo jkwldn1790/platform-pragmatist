@@ -15,21 +15,20 @@ import { ClientRouter } from "astro:transitions";
 import Announcement from "./helpers/Announcement";
 import SearchModal from "./helpers/SearchModal";
 
-// font families
-const pf = theme.fonts.font_family.primary;
-const sf = theme.fonts.font_family.secondary;
-
-let fontPrimary, fontSecondary;
-if (theme.fonts.font_family.primary) {
-  fontPrimary = theme.fonts.font_family.primary
-    .replace(/\+/g, " ")
-    .replace(/:[ital,]*[ital@]*[wght@]*[0-9,;.]+/gi, "");
-}
-if (theme.fonts.font_family.secondary) {
-  fontSecondary = theme.fonts.font_family.secondary
-    .replace(/\+/g, " ")
-    .replace(/:[ital,]*[ital@]*[wght@]*[0-9,;.]+/gi, "");
-}
+// font families, one entry per family defined in theme.json
+const fontConfig = Object.entries(theme.fonts.font_family)
+  .filter(([key]) => !key.endsWith("_type"))
+  .map(([key, font]) => ({
+    src: [],
+    preload: false,
+    display: "swap" as const,
+    name: font.split(":")[0].replace(/\+/g, " "),
+    fallback: (theme.fonts.font_family as Record<string, string>)[
+      `${key}_type`
+    ] as "serif" | "sans-serif" | "monospace",
+    cssVariable: `font-${key}`,
+    googleFontsURL: `https://fonts.googleapis.com/css2?family=${font}&display=swap`,
+  }));
 
 // types for frontmatters
 export interface Props {
@@ -63,39 +62,44 @@ const { title, meta_title, description, image, noindex, canonical } =
     <meta
       name="theme-color"
       media="(prefers-color-scheme: light)"
-      content="#fff"
+      content="#fff8ea"
     />
     <meta
       name="theme-color"
       media="(prefers-color-scheme: dark)"
-      content="#000"
+      content="#131229"
     />
     <meta name="generator" content={Astro.generator} />
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 
+    <!-- apply the saved theme before first paint to avoid a light flash -->
+    <script
+      is:inline
+      define:vars={{ defaultTheme: config.settings.default_theme }}>
+      const applyTheme = (doc) => {
+        let saved;
+        try {
+          saved = localStorage.getItem("theme");
+        } catch {}
+        const fallback =
+          defaultTheme === "system"
+            ? matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light"
+            : defaultTheme;
+        doc.documentElement.classList.toggle(
+          "dark",
+          (saved || fallback) === "dark",
+        );
+      };
+      applyTheme(document);
+      document.addEventListener("astro:before-swap", (event) =>
+        applyTheme(event.newDocument),
+      );
+    </script>
+
     <!-- google font css -->
-    <AstroFont
-      config={[
-        {
-          src: [],
-          preload: false,
-          display: "swap",
-          name: fontPrimary!,
-          fallback: "sans-serif",
-          cssVariable: "font-primary",
-          googleFontsURL: `https://fonts.googleapis.com/css2?family=${pf}&display=swap`,
-        },
-        {
-          src: [],
-          preload: false,
-          display: "swap",
-          name: fontSecondary!,
-          fallback: "sans-serif",
-          cssVariable: "font-secondary",
-          googleFontsURL: `https://fonts.googleapis.com/css2?family=${sf}&display=swap`,
-        },
-      ]}
-    />
+    <AstroFont config={fontConfig} />
 
     <!-- responsive meta -->
     <meta
@@ -181,7 +185,7 @@ const { title, meta_title, description, image, noindex, canonical } =
     />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body>
+  <body class="flex min-h-screen flex-col">
     {/* google tag manager noscript */}
     {
       config.google_tag_manager.enable && (
@@ -193,7 +197,7 @@ const { title, meta_title, description, image, noindex, canonical } =
     <Announcement client:load />
     <Header />
     <SearchModal client:load />
-    <main id="main-content">
+    <main id="main-content" class="flex-1">
       <slot />
     </main>
     <Footer />

@@ -115,7 +115,7 @@ function generateThemeCSS() {
       .filter(([key]) => !key.includes("type"))
       .forEach(([key, font]) => {
         const fontFallback = fontFamily[`${key}_type`] || "sans-serif";
-        const fontValue = `${findFont(font)}, ${fontFallback}`;
+        const fontValue = `"${findFont(font)}", ${fontFallback}`;
         cssLines.push(`  --font-${toKebab(key)}: ${fontValue};`);
       });
 

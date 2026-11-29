@@ -1,5 +1,7 @@
 ---
 import ImageMod from "@/components/ImageMod.astro";
+import Social from "@/components/Social.astro";
+import social from "@/config/social.json";
 import Base from "@/layouts/Base.astro";
 import { getListPage } from "@/lib/contentParser.astro";
 import { markdownify } from "@/lib/utils/textConverter";
@@ -20,26 +22,31 @@ if (aboutIndex.data.draft) {
   description={description}
   image={image}
 >
-  <section class="section-sm">
-    <div class="container">
-      <div class="row justify-center">
-        <div class="text-center md:col-10 lg:col-7">
-          {
-            image && (
-              <ImageMod
-                class="mx-auto mb-6 rounded-lg"
-                src={image}
-                width={200}
-                height={200}
-                alt={title}
-                format="webp"
-              />
-            )
-          }
-          <h2 set:html={markdownify(title)} class="h3 mb-6" />
-          <div class="content">
-            <Content />
+  <section class="section">
+    <div
+      class="container grid items-start gap-10 md:grid-cols-[280px_1fr] lg:gap-16">
+      {
+        image && (
+          <div class="md:sticky md:top-24">
+            <ImageMod
+              class="sticker w-full max-w-[280px] -rotate-3 rounded-3xl transition-transform hover:rotate-0"
+              src={image}
+              width={560}
+              height={535}
+              alt="Portrait of the author"
+              format="webp"
+              loading="eager"
+            />
+            <Social source={social.main} className="social-icons mt-6" />
           </div>
+        )
+      }
+      <div class="max-w-[680px]">
+        <h1 class="mb-6">
+          <span class="marker" set:html={markdownify(title)} />
+        </h1>
+        <div class="content">
+          <Content />
         </div>
       </div>
     </div>

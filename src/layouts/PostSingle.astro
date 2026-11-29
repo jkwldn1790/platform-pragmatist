@@ -4,110 +4,144 @@ import Share from "@/components/Share.astro";
 import Disqus from "@/helpers/Disqus";
 import { getSinglePage } from "@/lib/contentParser.astro";
 import dateFormat from "@/lib/utils/dateFormat";
+import readingTime from "@/lib/utils/readingTime";
 import similarItems from "@/lib/utils/similarItems";
 import { humanize, markdownify, slugify } from "@/lib/utils/textConverter";
 import { render } from "astro:content";
-import { FaRegClock, FaRegFolder, FaRegUserCircle } from "react-icons/fa";
 import ImageMod from "./components/ImageMod.astro";
 
 const COLLECTION_FOLDER = "blog";
 const { post } = Astro.props;
 
 const posts = await getSinglePage(COLLECTION_FOLDER);
-const similarPosts = similarItems(post, posts);
-const { Content } = await render(post);
+const similarPosts = similarItems(post, posts).slice(0, 3);
+const { Content, headings } = await render(post);
 const { title, description, author, categories, image, date, tags } = post.data;
+const toc = headings.filter(({ depth }) => depth === 2 || depth === 3);
+const hasToc = toc.length > 1;
 ---
 
-<section class="section pt-7">
-  <div class="container">
-    <div class="row justify-center">
-      <article class="lg:col-10">
-        {
-          image && (
-            <div class="mb-10">
-              <ImageMod
-                src={image}
-                height={500}
-                width={1200}
-                alt={title}
-                class="w-full rounded"
-                format="webp"
-              />
-            </div>
-          )
-        }
-        <h1 set:html={markdownify(title)} class="h2 mb-4" />
-        <ul class="mb-4">
-          <li class="mr-4 inline-block">
-            <a href={`/authors/${slugify(author)}`}>
-              <FaRegUserCircle className={"mr-2 -mt-1 inline-block"} />
-              {humanize(author)}
-            </a>
-          </li>
-          <li class="mr-4 inline-block">
-            <FaRegFolder className={"mr-2 -mt-1 inline-block"} />
-            {
-              categories.map((category: string, index: number) => (
-                <a href={`/categories/${slugify(category)}`}>
+<article>
+  <header class="band bg-dots border-b-2 border-outline">
+    <div class="container py-12 md:py-16">
+      <div class="mx-auto max-w-[760px]">
+        <ul class="mb-4 flex flex-wrap gap-2">
+          {
+            categories.map((category: string) => (
+              <li>
+                <a class="chip" href={`/categories/${slugify(category)}`}>
                   {humanize(category)}
-                  {index !== categories.length - 1 && ","}
                 </a>
-              ))
-            }
-          </li>
-          <li class="mr-4 inline-block">
-            <FaRegClock className={"mr-2 -mt-1 inline-block"} />
-            {dateFormat(date)}
-          </li>
+              </li>
+            ))
+          }
         </ul>
-        <div class="content mb-10">
-          <Content />
+        <h1 set:html={markdownify(title)} class="mb-6" />
+        <div class="meta flex flex-wrap items-center gap-x-2 gap-y-1">
+          <a
+            class="font-medium text-text-dark hover:text-primary"
+            href={`/authors/${slugify(author)}`}>
+            {humanize(author)}
+          </a>
+          {
+            date && (
+              <>
+                <span aria-hidden="true">·</span>
+                <time datetime={date.toISOString()}>{dateFormat(date)}</time>
+              </>
+            )
+          }
+          <span aria-hidden="true">·</span>
+          <span>{readingTime(post.body ?? "")}</span>
         </div>
-        <div class="row items-start justify-between">
-          <div class="mb-10 flex items-center lg:col-5 lg:mb-0">
-            <h5 class="mr-3">Tags :</h5>
-            <ul>
-              {
-                tags.map((tag: string) => (
-                  <li class="inline-block">
-                    <a
-                      class="m-1 block rounded bg-light px-3 py-1 hover:bg-primary hover:text-white dark:bg-darkmode-light dark:hover:bg-darkmode-primary dark:hover:text-text-dark"
-                      href={`/tags/${slugify(tag)}`}
-                    >
-                      {humanize(tag)}
-                    </a>
-                  </li>
-                ))
-              }
-            </ul>
-          </div>
-          <div class="flex items-center lg:col-4">
-            <h5 class="mr-3">Share :</h5>
-            <Share
-              className="social-icons"
-              title={title}
-              description={description}
-              slug={post.id}
-            />
-          </div>
-        </div>
-        <Disqus className="mt-20" client:load />
-      </article>
-    </div>
-
-    <!-- Related posts -->
-    <div class="section pb-0">
-      <h2 class="h3 mb-12 text-center">Related Posts</h2>
-      <div class="row justify-center">
-        {
-          similarPosts.map((post) => (
-            <div class="lg:col-4 md:col-6 mb-14">
-              <BlogCard data={post} />
-            </div>
-          ))
-        }
       </div>
     </div>
+  </header>
+
+  <div class="container pt-10 md:pt-12">
+    {
+      image && (
+        <div class="mx-auto mb-12 max-w-[960px]">
+          <ImageMod
+            src={image}
+            height={540}
+            width={1200}
+            alt={title}
+            class="sticker aspect-[20/9] w-full rounded-3xl object-cover"
+            format="webp"
+            loading="eager"
+          />
+        </div>
+      )
+    }
+
+    <div class="relative mx-auto max-w-[760px]">
+      {
+        hasToc && (
+          <aside class="absolute top-0 right-full mr-8 hidden h-full w-[160px] xl:block">
+            <nav class="sticky top-24" aria-label="On this page">
+              <p class="mb-3 font-secondary font-extrabold text-text-dark">On this page</p>
+              <ul class="space-y-2 border-l-4 border-sun text-sm leading-snug">
+                {toc.map(({ depth, slug, text }) => (
+                  <li>
+                    <a
+                      class:list={[
+                        "block transition-colors hover:text-primary",
+                        depth === 3 ? "pl-6" : "pl-3",
+                      ]}
+                      href={`#${slug}`}>
+                      {text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </aside>
+        )
+      }
+      <div class="content">
+        <Content />
+      </div>
+      <div
+        class="mt-12 flex flex-col gap-6 border-t-2 border-dashed border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <ul class="flex flex-wrap gap-2">
+          {
+            tags.map((tag: string) => (
+              <li>
+                <a class="chip" href={`/tags/${slugify(tag)}`}>
+                  {humanize(tag)}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="flex items-center gap-3">
+          <span class="meta">Share</span>
+          <Share
+            className="social-icons"
+            title={title}
+            description={description}
+            slug={`blog/${post.id}`}
+          />
+        </div>
+      </div>
+      <Disqus className="mt-16" client:load />
+    </div>
   </div>
-</section>
+</article>
+
+<!-- Related posts -->
+{
+  similarPosts.length > 0 && (
+    <section class="section pb-8">
+      <div class="container">
+        <h2 class="mb-8 text-2xl">Related posts</h2>
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {similarPosts.map((post) => (
+            <BlogCard data={post} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

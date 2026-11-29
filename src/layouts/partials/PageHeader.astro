@@ -5,13 +5,9 @@ import { humanize } from "@/lib/utils/textConverter";
 const { title = "" }: { title?: string } = Astro.props;
 ---
 
-<section>
-  <div class="container text-center">
-    <div
-      class="rounded-2xl bg-gradient-to-b from-body to-light px-8 py-14 dark:from-darkmode-body dark:to-darkmode-light"
-    >
-      <h1 set:text={humanize(title)} />
-      <Breadcrumbs className="mt-6" />
-    </div>
+<section class="band bg-dots border-b-2 border-outline">
+  <div class="container py-12 md:py-16">
+    <Breadcrumbs className="meta mb-4" />
+    <h1 set:text={humanize(title)} />
   </div>
 </section>

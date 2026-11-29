@@ -1,34 +1,39 @@
 /* section style */
 .section {
-  @apply py-24 xl:py-28;
+  @apply py-16 md:py-24;
 }
 
 .section-sm {
-  @apply py-16 xl:py-20;
+  @apply py-12 md:py-16;
 }
 
 /* container */
 .container {
-  @apply mx-auto xl:!max-w-[1320px] px-4;
+  @apply mx-auto px-5 xl:!max-w-[1160px];
 }
 
 /* social icons */
 .social-icons {
-  @apply space-x-4;
+  @apply space-x-2;
 }
 .social-icons li {
   @apply inline-block;
 }
 .social-icons li a {
-  @apply flex h-9 w-9 items-center justify-center rounded-sm bg-primary text-center leading-9 text-white dark:bg-darkmode-primary dark:text-text-dark;
+  @apply flex h-9 w-9 items-center justify-center rounded-full border-2 border-outline bg-surface text-text-dark transition-all hover:-rotate-8 hover:bg-sun hover:text-ink;
 }
 .social-icons li a svg {
-  @apply h-5 w-5;
+  @apply h-4 w-4;
+}
+
+/* surface card */
+.card {
+  @apply sticker rounded-2xl bg-surface;
 }
 
 /* notice */
 .notice {
-  @apply mb-6 rounded-lg border px-8 py-6;
+  @apply mb-6 rounded-2xl border-2 bg-surface px-6 py-5;
 }
 
 .notice-head {
@@ -36,15 +41,15 @@
 }
 
 .notice-head svg {
-  @apply mr-3;
+  @apply mr-2;
 }
 
 .notice-head p {
-  @apply font-secondary text-xl font-semibold text-text-dark dark:text-darkmode-text-light;
+  @apply font-primary text-base font-semibold;
 }
 
 .notice-body {
-  @apply mt-3;
+  @apply mt-2 text-text;
 }
 
 .notice-body p {
@@ -52,48 +57,44 @@
 }
 
 .notice.note {
-  @apply text-[#1B83E2];
-  @apply border-current;
+  @apply border-current text-[#1668c1] dark:text-[#63b3ff];
 }
 
 .notice.tip {
-  @apply text-[#40D294];
-  @apply border-current;
+  @apply border-current text-[#127a52] dark:text-[#4fd6a0];
 }
 
 .notice.info {
-  @apply text-[#E3A72C];
-  @apply border-current;
+  @apply border-current text-[#8f6200] dark:text-[#f0be55];
 }
 
 .notice.warning {
-  @apply text-[#DB2C23];
-  @apply border-current;
+  @apply border-current text-[#bd241c] dark:text-[#ff827a];
 }
 
 /* tab */
 .tab {
-  @apply overflow-hidden rounded-lg border border-border dark:border-darkmode-border;
+  @apply sticker mb-6 overflow-hidden rounded-2xl bg-surface;
 }
 
 .tab-nav {
-  @apply flex border-b border-border bg-light dark:border-darkmode-border dark:bg-darkmode-light !m-0 !list-none;
+  @apply !m-0 flex !list-none overflow-x-auto border-b-2 border-outline bg-light !p-0;
 }
 
 .tab-nav-item {
-  @apply cursor-pointer border-b-[3px] border-border py-2 text-lg text-text-dark opacity-80 dark:border-darkmode-border !my-0 !px-8;
+  @apply !my-0 cursor-pointer border-b-4 border-transparent !px-5 py-2.5 font-primary text-sm font-bold text-text;
 }
 
 .tab-nav-item.active {
-  @apply border-b-[3px] border-dark opacity-100 dark:border-darkmode-primary;
+  @apply border-tangerine text-text-dark;
 }
 
 .tab-content {
-  @apply px-5;
+  @apply px-1;
 }
 
 .tab-content-panel {
-  @apply p-8;
+  @apply p-5;
 }
 
 .tab-content-panel p {
@@ -106,11 +107,11 @@
 
 /* accordion */
 .accordion {
-  @apply mb-6 overflow-hidden rounded-lg border border-border bg-light dark:border-darkmode-border dark:bg-darkmode-light;
+  @apply sticker mb-4 overflow-hidden rounded-2xl bg-surface;
 }
 
 .accordion-header {
-  @apply flex w-full cursor-pointer items-center justify-between px-8 py-4 text-lg text-text-dark dark:bg-darkmode-light dark:text-darkmode-text-light;
+  @apply flex w-full cursor-pointer items-center justify-between px-5 py-4 text-left font-primary text-base font-bold text-text-dark;
 }
 
 .accordion-icon {
@@ -118,7 +119,7 @@
 }
 
 .accordion-content {
-  @apply max-h-0 overflow-hidden px-8 py-0;
+  @apply max-h-0 overflow-hidden px-5 py-0;
 }
 
 .accordion.active .accordion-icon {
@@ -139,32 +140,64 @@
 }
 
 .modal-content {
-  @apply relative top-1/2 z-50 mx-auto max-w-[90%] -translate-y-1/2 rounded-lg bg-body p-8 dark:bg-darkmode-body;
+  @apply relative top-1/2 z-50 mx-auto max-w-[90%] -translate-y-1/2 rounded-xl bg-surface p-8;
 }
 
 .modal-close {
-  @apply absolute right-3 top-3 h-8 w-8 rounded-full bg-light text-center leading-8 text-text-dark dark:bg-darkmode-light dark:text-darkmode-text-dark;
+  @apply absolute top-3 right-3 h-8 w-8 rounded-full bg-light text-center leading-8 text-text-dark;
 }
 
-/* content style */
+/* long-form content style */
 .content {
-  @apply prose max-w-none;
-  @apply prose-headings:mb-[.3em] prose-headings:mt-[.6em] prose-headings:text-text-dark dark:prose-headings:text-darkmode-text-dark;
-  @apply prose-h1:text-h1-sm md:prose-h1:text-h1;
-  @apply prose-h2:text-h2-sm md:prose-h2:text-h2;
-  @apply prose-h3:text-h3-sm md:prose-h3:text-h3;
-  @apply prose-p:text-base prose-p:text-text dark:prose-p:text-darkmode-text;
-  @apply prose-a:text-text prose-a:[&.btn]:no-underline  dark:prose-a:text-darkmode-text;
-  @apply prose-img:max-w-full prose-img:rounded;
-  @apply prose-strong:text-text-dark dark:prose-strong:text-darkmode-text;
-  @apply prose-hr:border-border dark:prose-hr:border-darkmode-border;
-  @apply prose-pre:rounded-lg prose-pre:bg-light dark:prose-pre:bg-darkmode-light;
-  @apply prose-code:text-darkmode-text-dark;
-  @apply prose-li:text-text dark:prose-li:text-darkmode-text;
-  @apply prose-blockquote:rounded-lg prose-blockquote:border prose-blockquote:border-l-[10px] prose-blockquote:border-primary prose-blockquote:bg-light prose-blockquote:px-8 prose-blockquote:py-10 prose-blockquote:font-secondary prose-blockquote:text-2xl prose-blockquote:not-italic prose-blockquote:text-text-dark dark:prose-blockquote:border-darkmode-primary dark:prose-blockquote:bg-darkmode-light dark:prose-blockquote:text-darkmode-text-light;
-  @apply prose-table:relative prose-table:overflow-hidden prose-table:rounded-lg prose-table:before:absolute prose-table:before:left-0 prose-table:before:top-0 prose-table:before:h-full prose-table:before:w-full prose-table:before:rounded-[inherit] prose-table:before:border prose-table:before:border-border prose-table:before:content-[""] dark:prose-table:before:border-darkmode-border;
-  @apply prose-thead:border-border prose-thead:bg-light dark:prose-thead:border-darkmode-border dark:prose-thead:bg-darkmode-light;
-  @apply prose-th:relative prose-th:z-10 prose-th:px-4 prose-th:py-[18px] prose-th:text-text-dark dark:prose-th:text-darkmode-text;
-  @apply prose-tr:border-border dark:prose-tr:border-darkmode-border;
-  @apply prose-td:relative prose-td:z-10 prose-td:px-3 prose-td:py-[18px] dark:prose-td:text-darkmode-text;
+  @apply prose max-w-none font-primary text-[1.125rem] leading-[1.75];
+
+  --tw-prose-body: var(--color-text);
+  --tw-prose-headings: var(--color-text-dark);
+  --tw-prose-lead: var(--color-text);
+  --tw-prose-links: var(--color-primary);
+  --tw-prose-bold: var(--color-text-dark);
+  --tw-prose-counters: var(--color-text-light);
+  --tw-prose-bullets: var(--color-tangerine);
+  --tw-prose-hr: var(--color-border);
+  --tw-prose-quotes: var(--color-text-dark);
+  --tw-prose-quote-borders: var(--color-tangerine);
+  --tw-prose-captions: var(--color-text-light);
+  --tw-prose-code: var(--color-text-dark);
+  --tw-prose-th-borders: var(--color-border);
+  --tw-prose-td-borders: var(--color-border);
+
+  @apply prose-headings:scroll-mt-24 prose-headings:font-secondary prose-headings:tracking-tight;
+  @apply prose-h1:mt-10 prose-h1:mb-4 prose-h1:text-4xl;
+  @apply prose-h2:mt-12 prose-h2:mb-4 prose-h2:text-[1.75rem] prose-h2:leading-snug;
+  @apply prose-h3:mt-8 prose-h3:mb-3 prose-h3:text-[1.35rem];
+  @apply prose-a:decoration-primary/40 prose-a:underline-offset-3 hover:prose-a:decoration-primary prose-a:[&.btn]:no-underline;
+  @apply prose-img:max-w-full prose-img:rounded-2xl;
+  @apply prose-pre:rounded-2xl prose-pre:border-2 prose-pre:border-outline prose-pre:shadow-[4px_4px_0_var(--color-shadow)] prose-pre:font-mono prose-pre:text-sm;
+  @apply prose-blockquote:rounded-r-2xl prose-blockquote:border-l-8 prose-blockquote:bg-light prose-blockquote:py-4 prose-blockquote:pr-5 prose-blockquote:pl-6 prose-blockquote:text-xl prose-blockquote:font-normal;
+  @apply prose-table:font-primary prose-table:text-[0.95rem];
+
+  :where(:not(pre) > code) {
+    @apply rounded border border-border bg-light px-1.5 py-0.5 font-mono text-[0.85em] font-normal;
+
+    &::before,
+    &::after {
+      content: none;
+    }
+  }
+
+  pre code {
+    @apply font-mono;
+  }
+
+  table {
+    @apply max-sm:block max-sm:overflow-x-auto;
+  }
+
+  /* shortcode buttons keep their own colours inside prose */
+  a.btn-primary {
+    @apply text-ink no-underline;
+  }
+  a.btn-outline-primary {
+    @apply text-text-dark no-underline;
+  }
 }

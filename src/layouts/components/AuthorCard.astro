@@ -7,23 +7,23 @@ const { data } = Astro.props;
 const { title, image, social } = data.data;
 ---
 
-<div class="rounded bg-light p-8 text-center dark:bg-darkmode-light">
+<div class="card h-full p-8 text-center">
   {
     image && (
       <ImageMod
-        class="mx-auto mb-6 rounded"
+        class="mx-auto mb-5 rounded-full"
         src={image}
         alt={title}
-        width={120}
-        height={120}
+        width={96}
+        height={96}
         format="webp"
       />
     )
   }
-  <h4 class="mb-3">
-    <a href={`/authors/${data.id}`}>{title}</a>
-  </h4>
-  <p class="mb-4">
+  <h3 class="mb-2 text-xl">
+    <a class="hover:text-primary" href={`/authors/${data.id}`}>{title}</a>
+  </h3>
+  <p class="mb-5 text-sm">
     {plainify(data.body?.slice(0, 100))}
   </p>
   <Social source={social} className="social-icons" />

@@ -1,58 +1,78 @@
 ---
 import config from "@/config/config.json";
 import dateFormat from "@/lib/utils/dateFormat";
+import readingTime from "@/lib/utils/readingTime";
 import { humanize, plainify, slugify } from "@/lib/utils/textConverter";
-import { FaRegFolder, FaRegUserCircle } from "react-icons/fa";
 import ImageMod from "./ImageMod.astro";
 
 const {
   summary_length,
   blog_folder,
 }: { summary_length: number; blog_folder: string } = config.settings;
-const { data } = Astro.props;
+const { data, variant = "card" } = Astro.props;
 const { title, image, date, author, categories } = data.data;
+const isRow = variant === "row";
+const href = `/${blog_folder}/${data.id}`;
 ---
 
-<div class="bg-body dark:bg-darkmode-body">
+<article
+  class:list={[
+    "card lift group flex h-full flex-col overflow-hidden",
+    isRow && "md:flex-row-reverse",
+  ]}>
   {
     image && (
-      <ImageMod
-        class="mb-6 w-full rounded"
-        src={image}
-        alt={title}
-        width={445}
-        height={230}
-        format="webp"
-      />
+      <a
+        href={href}
+        tabindex="-1"
+        aria-hidden="true"
+        class:list={[
+          "block aspect-[16/9] shrink-0 overflow-hidden border-b-2 border-outline bg-light",
+          isRow && "md:aspect-auto md:w-2/5 md:border-b-0 md:border-l-2",
+        ]}>
+        <ImageMod
+          class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          src={image}
+          alt={title}
+          width={720}
+          height={405}
+          format="webp"
+        />
+      </a>
     )
   }
-  <h4 class="mb-3">
-    <a href={`/${blog_folder}/${data.id}`}>
-      {title}
-    </a>
-  </h4>
-  <ul class="mb-4">
-    <li class="mr-4 inline-block">
-      <a href={`/authors/${slugify(author)}`}>
-        <FaRegUserCircle className={"mr-2 -mt-1 inline-block"} />
-        {humanize(author)}
-      </a>
-    </li>
-    <li class="mr-4 inline-block">
-      <FaRegFolder className={"mr-2 -mt-1 inline-block"} />
+  <div class="flex flex-1 flex-col p-6">
+    <ul class="mb-3 flex flex-wrap gap-2">
       {
-        categories.map((category: string, index: number) => (
-          <a href={`/categories/${slugify(category)}`}>
-            {humanize(category)}
-            {index !== categories.length - 1 && ","}
-          </a>
+        categories.map((category: string) => (
+          <li>
+            <a class="chip" href={`/categories/${slugify(category)}`}>
+              {humanize(category)}
+            </a>
+          </li>
         ))
       }
-    </li>
-    {date && <li class="inline-block">{dateFormat(date)}</li>}
-  </ul>
-  <p class="mb-6">{plainify(data.body?.slice(0, Number(summary_length)))}</p>
-  <a class="btn btn-outline-primary btn-sm" href={`/${blog_folder}/${data.id}`}>
-    read more
-  </a>
-</div>
+    </ul>
+    <h3 class="mb-3 text-2xl">
+      <a href={href} class="transition-colors hover:text-primary">{title}</a>
+    </h3>
+    <p class="mb-5 line-clamp-3">
+      {plainify(data.body?.slice(0, Number(summary_length)) ?? "")}
+    </p>
+    <div class="meta mt-auto flex flex-wrap items-center gap-x-2 gap-y-1">
+      <a class="hover:text-primary" href={`/authors/${slugify(author)}`}>
+        {humanize(author)}
+      </a>
+      {
+        date && (
+          <>
+            <span aria-hidden="true">·</span>
+            <time datetime={date.toISOString()}>{dateFormat(date)}</time>
+          </>
+        )
+      }
+      <span aria-hidden="true">·</span>
+      <span>{readingTime(data.body ?? "")}</span>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,62 @@
+/*
+ * In dark mode the base colour tokens are re-pointed at their darkmode values,
+ * so a single class such as `bg-surface` works in both themes.
+ */
+.dark {
+  color-scheme: dark;
+
+  --color-primary: var(--color-darkmode-primary);
+  --color-body: var(--color-darkmode-body);
+  --color-surface: var(--color-darkmode-surface);
+  --color-border: var(--color-darkmode-border);
+  --color-light: var(--color-darkmode-light);
+  --color-dark: var(--color-darkmode-dark);
+  --color-text: var(--color-darkmode-text);
+  --color-text-dark: var(--color-darkmode-text-dark);
+  --color-text-light: var(--color-darkmode-text-light);
+  --color-outline: var(--color-darkmode-outline);
+  --color-shadow: var(--color-darkmode-shadow);
+}
+
+/* coloured band: always uses navy text in light mode, softly tinted in dark */
+.band {
+  --band: var(--color-mint);
+  background-color: var(--band);
+}
+
+.band-sun {
+  --band: var(--color-sun);
+}
+
+.band-lilac {
+  --band: var(--color-lilac);
+}
+
+html:not(.dark) .band {
+  --color-primary: var(--color-ink);
+  --color-text: var(--color-ink);
+  --color-text-dark: var(--color-ink);
+  --color-text-light: var(--color-ink);
+}
+
+.dark .band {
+  background-color: color-mix(in srgb, var(--band) 14%, var(--color-body));
+}
+
+/* navy block (footer, announcement): light text in both themes */
+.on-ink {
+  --color-primary: var(--color-sun);
+  --color-text: #d9d7f5;
+  --color-text-dark: var(--color-cream);
+  --color-text-light: #b3b0dc;
+  --color-surface: #2b2860;
+  --color-border: #45418a;
+  --color-outline: #8c87d6;
+  --color-shadow: #0b0a1f;
+  background-color: var(--color-ink);
+  color: var(--color-text);
+}
+
+.dark .on-ink {
+  background-color: #0b0a1c;
+}

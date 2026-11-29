@@ -24,19 +24,17 @@ paths.forEach((label: string, i: number) => {
 ---
 
 <nav aria-label="Breadcrumb" class={className}>
-  <ol class="inline-flex" role="list">
+  <ol class="flex flex-wrap items-center gap-2" role="list">
     {
       parts.map(({ label, ...attrs }, index) => (
-        <li class="mx-1 capitalize" role="listitem">
-          {index > 0 && <span class="inlin-block mr-1">/</span>}
+        <li class="flex items-center gap-2 capitalize" role="listitem">
+          {index > 0 && <span aria-hidden="true">/</span>}
           {index !== parts.length - 1 ? (
-            <a class="text-primary dark:text-darkmode-primary" {...attrs}>
+            <a class="text-primary hover:underline" {...attrs}>
               {label}
             </a>
           ) : (
-            <span class="text-text-light dark:text-darkmode-text-light">
-              {label}
-            </span>
+            <span>{label}</span>
           )}
         </li>
       ))

@@ -1,9 +1,5 @@
-html {
-  @apply text-base-sm md:text-base;
-}
-
 body {
-  @apply bg-body text-base dark:bg-darkmode-body font-primary font-normal leading-relaxed text-text dark:text-darkmode-text;
+  @apply bg-body font-primary text-text text-base leading-relaxed font-normal antialiased;
 }
 
 h1,
@@ -12,46 +8,42 @@ h3,
 h4,
 h5,
 h6 {
-  @apply font-secondary font-bold leading-tight text-text-dark dark:text-darkmode-text-dark;
+  @apply font-secondary text-text-dark leading-tight font-extrabold tracking-tight text-balance;
 }
 
 h1,
 .h1 {
-  @apply text-h1-sm md:text-h1;
+  @apply text-4xl md:text-5xl;
 }
 
 h2,
 .h2 {
-  @apply text-h2-sm md:text-h2;
+  @apply text-3xl md:text-4xl;
 }
 
 h3,
 .h3 {
-  @apply text-h3-sm md:text-h3;
+  @apply text-2xl;
 }
 
 h4,
 .h4 {
-  @apply text-h4;
+  @apply text-xl;
 }
 
 h5,
 .h5 {
-  @apply text-h5;
+  @apply text-lg;
 }
 
 h6,
 .h6 {
-  @apply text-h6;
+  @apply text-base;
 }
 
 b,
 strong {
   @apply font-semibold;
-}
-
-code {
-  @apply after:border-none;
 }
 
 blockquote > p {
@@ -60,4 +52,12 @@ blockquote > p {
 
 button {
   @apply cursor-pointer;
+}
+
+::selection {
+  @apply bg-sun text-ink;
+}
+
+:focus-visible {
+  @apply outline-primary outline-2 outline-offset-2;
 }

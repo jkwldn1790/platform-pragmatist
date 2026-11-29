@@ -1,15 +1,57 @@
 .btn {
-  @apply inline-block rounded border border-transparent px-5 py-2 font-semibold capitalize transition;
+  @apply sticker inline-flex items-center justify-center gap-2 rounded-full px-6 py-2.5 font-primary text-sm font-bold transition-all;
+}
+
+.btn:hover {
+  @apply -translate-y-0.5 shadow-[5px_6px_0_var(--color-shadow)];
+}
+
+.btn:active {
+  @apply translate-x-[3px] translate-y-[3px] shadow-none;
 }
 
 .btn-sm {
-  @apply rounded-sm px-4 py-1.5 text-sm;
+  @apply px-4 py-1.5 shadow-[3px_3px_0_var(--color-shadow)];
 }
 
 .btn-primary {
-  @apply border-primary bg-primary dark:border-darkmode-primary dark:text-text-dark text-white dark:bg-darkmode-primary;
+  @apply bg-tangerine text-ink;
 }
 
 .btn-outline-primary {
-  @apply border-dark text-text-dark hover:bg-dark dark:hover:text-text-dark bg-transparent hover:text-white dark:border-darkmode-primary dark:text-white dark:hover:bg-darkmode-primary;
+  @apply bg-surface text-text-dark;
+}
+
+/* pill used for tags and categories; colours cycle through a list */
+.chip {
+  @apply inline-block rounded-full border-2 border-ink bg-mint px-3 py-0.5 text-xs font-bold text-ink transition-transform;
+}
+
+li:nth-child(4n + 2) > .chip {
+  @apply bg-sun;
+}
+
+li:nth-child(4n + 3) > .chip {
+  @apply bg-lilac;
+}
+
+li:nth-child(4n + 4) > .chip {
+  @apply bg-tangerine;
+}
+
+a.chip:hover {
+  @apply -rotate-3;
+}
+
+/* inline "read more" style link */
+.arrow-link {
+  @apply inline-flex items-center gap-1.5 font-bold text-primary;
+}
+
+.arrow-link span {
+  @apply transition-transform;
+}
+
+.arrow-link:hover span {
+  @apply translate-x-1;
 }
