@@ -67,15 +67,28 @@
 
 ### Local development
 
-Use the Node 24 release pinned in `.nvmrc` and npm. Run these commands from the project root.
+From the project root, run this once on a fresh checkout.
 
 ```bash
 nvm install
-npm ci
-npm run dev
+make install
+make start
 ```
 
-Open http://localhost:4321. Use `nvm use` in a new terminal. The dev server watches the theme. Restart it after editing blog posts to refresh the search index.
+Open [localhost:4321](http://localhost:4321). The server runs in the background. In a new terminal, Make automatically uses the Node version in `.nvmrc` when installed under nvm. You can also use that Node version on your PATH.
+
+| Command | Purpose |
+| --- | --- |
+| `make` | List available commands |
+| `make start` | Start development with theme watching |
+| `make status` | Show the development URL and process status |
+| `make logs FOLLOW=1` | Stream dev logs until Ctrl+C |
+| `make restart` | Refresh the search index after editing blog posts |
+| `make stop` | Stop development |
+| `make preview` | Build and serve a separate preview on port 4322 |
+| `make preview-stop` | Stop the preview |
+| `make verify` | Run the security and build checks below |
+| `make docker-run` | Build and serve the container on port 3000 |
 
 ### Security checks and production build
 
