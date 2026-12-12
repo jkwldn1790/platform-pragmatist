@@ -201,3 +201,13 @@
     @apply text-text-dark no-underline;
   }
 }
+
+/* Class-based highlighting keeps code blocks compatible with the static CSP. */
+.content pre {
+  background: #17162e;
+  color: #f6f4ff;
+}
+.token.comment, .token.prolog { color: #beb9dc; }
+.token.keyword, .token.tag, .token.operator { color: #ffac87; }
+.token.string, .token.attr-value { color: #8fd6bd; }
+.token.number, .token.boolean, .token.function { color: #ffda68; }

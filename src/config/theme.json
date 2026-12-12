@@ -43,11 +43,11 @@
   },
   "fonts": {
     "font_family": {
-      "primary": "Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400",
+      "primary": "Figtree Variable",
       "primary_type": "sans-serif",
-      "secondary": "Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800",
+      "secondary": "Bricolage Grotesque Variable",
       "secondary_type": "sans-serif",
-      "mono": "JetBrains+Mono:wght@400;500",
+      "mono": "JetBrains Mono Variable",
       "mono_type": "monospace"
     },
     "font_size": {

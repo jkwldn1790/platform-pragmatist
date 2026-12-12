@@ -65,50 +65,40 @@
 
 ## 🚀 Getting Started
 
-### 📦 Dependencies
+### Local development
 
-- astro v5.15+
-- node v20.10+
-- yarn v1.22+
-- tailwind v4+
-
-### 👉 Install Dependencies
+Use the Node 24 release pinned in `.nvmrc` and npm. Run these commands from the project root.
 
 ```bash
-yarn install
+nvm install
+npm ci
+npm run dev
 ```
 
-### 👉 Development Command
+Open http://localhost:4321. Use `nvm use` in a new terminal. The dev server watches the theme. Restart it after editing blog posts to refresh the search index.
+
+### Security checks and production build
 
 ```bash
-yarn run dev
+npm audit --audit-level=low
+npm run check
+npm run build
+node scripts/check-security.mjs
+npm run preview
 ```
 
-### 👉 Build Command
+Commit `package-lock.json` with dependency changes. The project disables dependency lifecycle scripts and uses two npm overrides for patched selector parsers used by SVGO and Tailwind Typography. Remove each override when the parent library resolves a patched version on its own.
+
+Review Markdown, MDX, frontmatter, and images as trusted project source. MDX can run code during builds. Keep unreviewed uploads out of the content tree and keep the development server on localhost. New MDX components need explicit imports. The production build uses Astro's per-page CSP with hashed scripts and styles. Keep response headers in `netlify.toml` and `config/nginx/nginx.conf` in sync.
+
+### Local Docker preview
 
 ```bash
-yarn run build
+docker build -t platform-pragmatist .
+docker run --rm --read-only --tmpfs /tmp --cap-drop=ALL --security-opt=no-new-privileges -p 127.0.0.1:3000:8080 platform-pragmatist
 ```
 
-### 👉 Build and Run With Docker
-
-```bash
-docker build -t astroplate .
-# or
-# docker --build-arg INSTALLER=npm build -t astroplate .
-# or
-# docker --build-arg INSTALLER=pnpm build -t astroplate .
-
-docker run -p 3000:80 astroplate
-# or
-# docker run --rm -p 3000:80 astroplate
-```
-
-To access the shell within the container:
-
-```bash
-docker run -it --rm astroplate ash
-```
+The container serves HTTP on port 8080 as the nginx user. Terminate TLS at the hosting provider or reverse proxy in production.
 
 <!-- reporting issue -->
 

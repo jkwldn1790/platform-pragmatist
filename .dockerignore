@@ -1,0 +1,17 @@
+**
+!package.json
+!package-lock.json
+!astro.config.mjs
+!tsconfig.json
+!scripts/
+!scripts/**
+!src/
+!src/**
+!public/
+!public/**
+!config/
+!config/nginx/
+!config/nginx/nginx.conf
+**/.env*
+**/*.pem
+**/*.key

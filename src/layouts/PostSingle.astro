@@ -1,12 +1,11 @@
 ---
 import BlogCard from "@/components/BlogCard.astro";
 import Share from "@/components/Share.astro";
-import Disqus from "@/helpers/Disqus";
 import { getSinglePage } from "@/lib/contentParser.astro";
 import dateFormat from "@/lib/utils/dateFormat";
 import readingTime from "@/lib/utils/readingTime";
 import similarItems from "@/lib/utils/similarItems";
-import { humanize, markdownify, slugify } from "@/lib/utils/textConverter";
+import { humanize, slugify } from "@/lib/utils/textConverter";
 import { render } from "astro:content";
 import ImageMod from "./components/ImageMod.astro";
 
@@ -36,7 +35,7 @@ const hasToc = toc.length > 1;
             ))
           }
         </ul>
-        <h1 set:html={markdownify(title)} class="mb-6" />
+        <h1 class="mb-6">{title}</h1>
         <div class="meta flex flex-wrap items-center gap-x-2 gap-y-1">
           <a
             class="font-medium text-text-dark underline underline-offset-4 hover:text-primary"
@@ -125,7 +124,6 @@ const hasToc = toc.length > 1;
           />
         </div>
       </div>
-      <Disqus className="mt-16" client:load />
     </div>
   </div>
 </article>

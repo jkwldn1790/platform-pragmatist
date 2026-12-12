@@ -4,15 +4,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Platform Pragmatist is a blog/content site built on **Astroplate** (Astro v5 + Tailwind CSS v4 + TypeScript). It uses Astro's content collections for Markdown/MDX content, React for interactive components, and deploys to Netlify.
+Platform Pragmatist is a blog/content site built on **Astroplate** (Astro v7 + Tailwind CSS v4 + TypeScript). It uses Astro's content collections for Markdown/MDX content, React for interactive components, and deploys to Netlify.
 
 ## Commands
 
-- `yarn dev` — Start dev server (runs theme generator in watch mode + JSON generation + Astro dev concurrently)
-- `yarn build` — Production build (theme generator + JSON generation + Astro build)
-- `yarn preview` — Preview production build locally
-- `yarn check` — Run Astro type checking (`astro check`)
-- `yarn format` — Format `src/` with Prettier (includes astro and tailwind plugins)
+- `npm run dev` — Start dev server (generates theme and search files, then watches the theme in Astro)
+- `npm run build` — Production build (theme generator + JSON generation + Astro build)
+- `npm run preview` — Preview production build locally
+- `npm run check` — Run Astro type checking (`astro check`)
+- `npm run format` — Format `src/` with Prettier (includes astro and tailwind plugins)
 
 ## Architecture
 
@@ -25,7 +25,7 @@ Content lives in `src/content/` with collections defined in `src/content.config.
 - **homepage/** — Homepage banner and features (file prefixed with `-`)
 - **about/**, **contact/** — Single-page content (use `-index.md`)
 - **pages/** — Generic pages (privacy policy, elements)
-- **sections/** — Reusable sections (call-to-action, testimonial)
+- **sections/** — Reusable sections (call-to-action)
 
 Files prefixed with `-` (e.g., `-index.md`) are list/index pages fetched via `getListPage()`. Non-prefixed files are individual entries fetched via `getSinglePage()`. Both helpers are in `src/lib/contentParser.astro`.
 
@@ -33,7 +33,7 @@ Files prefixed with `-` (e.g., `-index.md`) are list/index pages fetched via `ge
 
 JSON config files in `src/config/` control site behavior — not code changes:
 
-- **config.json** — Site metadata, settings (search, pagination, dark mode, disqus, GTM), navigation button, contact form
+- **config.json** — Site metadata, settings (search, pagination, dark mode), navigation button, contact form
 - **menu.json** — Main and footer navigation links
 - **social.json** — Social media links with react-icons icon names
 - **theme.json** — Colors (light/dark), font families, font size scale
@@ -57,18 +57,18 @@ Two scripts run before Astro builds:
 
 `src/layouts/` is organized into layers:
 
-- **Base.astro** — HTML shell (head meta, fonts, GTM, header/footer, search modal)
+- **Base.astro** — HTML shell (head meta, fonts, header/footer, search modal)
 - **PostSingle.astro** — Blog post detail layout
 - **components/** — Reusable Astro components (BlogCard, Pagination, ImageMod, etc.)
 - **partials/** — Page sections (Header, Footer, CallToAction, Testimonial, PostSidebar)
-- **helpers/** — React interactive components (SearchModal, Announcement, DynamicIcon, Disqus)
-- **shortcodes/** — React components auto-imported into MDX (Button, Accordion, Notice, Video, Youtube, Tabs/Tab)
+- **helpers/** — React interactive components (SearchModal, DynamicIcon)
+- **shortcodes/** — Components imported explicitly in MDX (Button, Accordion, Notice, Video, Youtube, Tabs/Tab)
 
 ### Styling
 
 Tailwind CSS v4 with `@tailwindcss/vite` plugin. Styles in `src/styles/`:
 
-- `main.css` — Entry point; imports Tailwind, plugins (`@tailwindcss/forms`, `@tailwindcss/typography`, `tailwind-bootstrap-grid`), and layer files
+- `main.css` — Entry point; imports Tailwind, plugins (`@tailwindcss/forms`, `@tailwindcss/typography`), and layer files
 - `generated-theme.css` — Auto-generated from theme.json (do not hand-edit)
 - Dark mode uses the `.dark` class variant
 
@@ -84,4 +84,4 @@ Astro file-based routing in `src/pages/`:
 
 ### Utilities
 
-`src/lib/utils/` contains text conversion (`markdownify`, `slugify`, `plainify`), date formatting, reading time calculation, similar post matching, and taxonomy filtering.
+`src/lib/utils/` contains text conversion (`slugify`, `plainify`), date formatting, reading time calculation, similar post matching, and taxonomy filtering.

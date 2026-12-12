@@ -1,20 +1,24 @@
-import React, { useEffect } from "react";
+import React, { useState } from "react";
 
-const Youtube = ({
-  id,
-  title,
-  ...rest
-}: {
-  id: string;
-  title: string;
-  [key: string]: any;
-}) => {
-  useEffect(() => {
-    import("@justinribeiro/lite-youtube");
-  }, []);
+export default function Youtube({ id, title }: { id: string; title: string }) {
+  const [playing, setPlaying] = useState(false);
+  if (!/^[\w-]{11}$/.test(id)) return null;
 
-  // @ts-ignore
-  return <lite-youtube className="rounded-lg" videoid={id} videotitle={title} {...rest} />;
-};
-
-export default Youtube;
+  return playing ? (
+    <iframe
+      title={title}
+      className="aspect-video w-full rounded-lg"
+      src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1`}
+      allow="autoplay; encrypted-media; picture-in-picture"
+      allowFullScreen
+    />
+  ) : (
+    <button
+      type="button"
+      className="aspect-video w-full rounded-lg bg-ink text-lg font-bold text-cream"
+      onClick={() => setPlaying(true)}
+    >
+      <span aria-hidden="true">▶ </span>{title}
+    </button>
+  );
+}

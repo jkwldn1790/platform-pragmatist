@@ -1,40 +1,45 @@
+import { execFileSync } from "node:child_process";
+import { resolve } from "node:path";
 import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
-import AutoImport from "astro-auto-import";
 import { defineConfig } from "astro/config";
-import remarkCollapse from "remark-collapse";
-import remarkToc from "remark-toc";
-import sharp from "sharp";
 import config from "./src/config/config.json";
 
-// https://astro.build/config
 export default defineConfig({
-  site: config.site.base_url ? config.site.base_url : "http://examplesite.com",
-  base: config.site.base_path ? config.site.base_path : "/",
+  site: config.site.base_url,
+  base: config.site.base_path,
   trailingSlash: config.site.trailing_slash ? "always" : "never",
-  image: { service: sharp() },
-  vite: { plugins: [tailwindcss()] },
-  integrations: [
-    react(),
-    sitemap(),
-    AutoImport({
-      imports: [
-        "@/shortcodes/Button",
-        "@/shortcodes/Accordion",
-        "@/shortcodes/Notice",
-        "@/shortcodes/Video",
-        "@/shortcodes/Youtube",
-        "@/shortcodes/Tabs",
-        "@/shortcodes/Tab",
+  markdown: { syntaxHighlight: "prism" },
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "object-src 'none'",
+        "base-uri 'none'",
+        "form-action 'self'",
+        "img-src 'self' data:",
+        "media-src 'self' https://www.w3schools.com",
+        "frame-src https://www.youtube-nocookie.com",
       ],
-    }),
-    mdx(),
-  ],
-  markdown: {
-    remarkPlugins: [remarkToc, [remarkCollapse, { test: "Table of contents" }]],
-    shikiConfig: { theme: "one-dark-pro", wrap: true },
-    extendDefaultPlugins: true,
+    },
   },
+  vite: {
+    build: { assetsInlineLimit: 0 },
+    plugins: [
+      tailwindcss(),
+      {
+        name: "local-theme",
+        configureServer(server) {
+          const theme = resolve("src/config/theme.json");
+          server.watcher.add(theme);
+          server.watcher.on("change", (file) => {
+            if (file === theme) execFileSync(process.execPath, ["scripts/themeGenerator.js"]);
+          });
+        },
+      },
+    ],
+  },
+  integrations: [react(), sitemap(), mdx()],
 });

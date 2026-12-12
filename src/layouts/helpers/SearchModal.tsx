@@ -1,4 +1,4 @@
-import searchData from ".json/search.json";
+import searchData from "../../../.json/search.json";
 import { useEffect, useRef, useState } from "react";
 import { FiSearch, FiX } from "react-icons/fi";
 import SearchResult from "./SearchResult";

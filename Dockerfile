@@ -1,43 +1,16 @@
-ARG INSTALLER=yarn
-
-FROM node:22.20.0-alpine AS base
-
-# Install dependencies only when needed
-FROM base AS deps
-ARG INSTALLER
-
-# Check https://github.com/nodejs/docker-node/tree/b4117f9333da4138b03a546ec926ef50a31506c3#nodealpine to understand why libc6-compat might be needed.
-RUN apk add --no-cache libc6-compat
+FROM node:24.24.0-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 AS build
 WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --ignore-scripts --no-audit --no-fund
+COPY astro.config.mjs tsconfig.json ./
+COPY scripts/ scripts/
+COPY src/ src/
+COPY public/ public/
+RUN npm run build
 
-# Install dependencies based on the preferred package manager
-COPY package.json yarn.lock* package-lock.json* pnpm-lock.yaml* ./
-RUN \
-  if [ "${INSTALLER}" == "yarn" ]; then yarn --frozen-lockfile; \
-  elif [ "${INSTALLER}" == "npm" ]; then npm ci; \
-  elif [ "${INSTALLER}" == "pnpm" ]; then yarn global add pnpm && pnpm i --frozen-lockfile; \
-  else echo "Valid installer not set." && exit 1; \
-  fi
-
-
-# Rebuild the source code only when needed
-FROM base AS builder
-WORKDIR /app
-COPY --from=deps /app/node_modules ./node_modules
-COPY . .
-
-# RUN chmod u+x ./installer && ./installer
-ARG INSTALLER
-RUN \
-  if [ "${INSTALLER}" == "yarn" ]; then yarn build; \
-  elif [ "${INSTALLER}" == "npm" ]; then npm run build; \
-  elif [ "${INSTALLER}" == "pnpm" ]; then pnpm run build; \
-  else echo "Valid installer not set." && exit 1; \
-  fi
-
-# Production image, copy all the files and run nginx
-FROM nginx:alpine AS runner
-COPY ./config/nginx/nginx.conf /etc/nginx/nginx.conf
-COPY --from=builder /app/dist /usr/share/nginx/html
-
-WORKDIR /usr/share/nginx/html
+FROM nginx:stable-alpine@sha256:f0727776f9401cbf050049551a438f4a5343b007220b14c9432af54a0bb9a849
+COPY config/nginx/nginx.conf /etc/nginx/nginx.conf
+COPY --from=build /app/dist /srv/site
+USER nginx
+EXPOSE 8080
+ENTRYPOINT ["nginx", "-g", "daemon off;"]

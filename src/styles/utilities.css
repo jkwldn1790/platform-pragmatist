@@ -74,3 +74,20 @@
 @utility form-label {
   @apply mb-2 block text-sm font-bold text-text-dark;
 }
+
+/* Only the responsive columns used by the site. */
+@utility row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline: -0.75rem;
+  > :where(*) {
+    width: 100%;
+    padding-inline: 0.75rem;
+  }
+}
+@utility col-4 { width: calc(100% / 3); }
+@utility col-5 { width: calc(500% / 12); }
+@utility col-6 { width: 50%; }
+@utility col-7 { width: calc(700% / 12); }
+@utility col-8 { width: calc(200% / 3); }
+@utility col-10 { width: calc(1000% / 12); }

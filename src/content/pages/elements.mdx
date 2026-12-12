@@ -5,6 +5,14 @@ description: "this is meta description"
 draft: false
 ---
 
+import Button from "@/shortcodes/Button";
+import Notice from "@/shortcodes/Notice";
+import Tabs from "@/shortcodes/Tabs.astro";
+import Tab from "@/shortcodes/Tab";
+import Accordion from "@/shortcodes/Accordion";
+import Youtube from "@/shortcodes/Youtube";
+import Video from "@/shortcodes/Video";
+
 # Heading 1
 
 ## Heading 2
@@ -148,7 +156,7 @@ window.addEventListener("load", (e) => {
 
 ### Tab
 
-<Tabs client:load>
+<Tabs>
 
 <Tab name="Tab 1">
 
@@ -185,7 +193,7 @@ Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod 
 ### Table
 
 | #   |    First     |     Last     |       Handle |
-| :-- | :----------: | :----------: | -----------: |
+| --- | ------------ | ------------ | ------------ |
 | 1   | Row:1 Cell:1 | Row:1 Cell:2 | Row:1 Cell:3 |
 | 2   | Row:2 Cell:1 | Row:2 Cell:2 | Row:2 Cell:3 |
 | 3   | Row:3 Cell:1 | Row:3 Cell:2 | Row:3 Cell:3 |

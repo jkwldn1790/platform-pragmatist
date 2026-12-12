@@ -38,9 +38,9 @@
   --color-darkmode-text-light: #a4a1cc;
 
   /* === Font Families === */
-  --font-primary: "Figtree", sans-serif;
-  --font-secondary: "Bricolage Grotesque", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-primary: "Figtree Variable", sans-serif;
+  --font-secondary: "Bricolage Grotesque Variable", sans-serif;
+  --font-mono: "JetBrains Mono Variable", monospace;
 
   /* === Font Sizes === */
   --text-base: 16px;

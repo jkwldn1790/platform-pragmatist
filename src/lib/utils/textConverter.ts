@@ -6,11 +6,6 @@ export const slugify = (content: string) => {
   return slug(content);
 };
 
-// markdownify
-export const markdownify = (content: string, div?: boolean) => {
-  return div ? marked.parse(content) : marked.parseInline(content);
-};
-
 // humanize
 export const humanize = (content: string) => {
   return content

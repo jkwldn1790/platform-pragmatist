@@ -1,6 +1,17 @@
 [build]
 publish = "dist"
-command = "yarn build"
+command = "npm ci --ignore-scripts && npm run build"
 
 [build.environment]
-NODE_VERSION = "22.20.0"
+NODE_VERSION = "24.24.0"
+NPM_FLAGS = "--ignore-scripts"
+
+[[headers]]
+for = "/*"
+[headers.values]
+Content-Security-Policy = "frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'"
+X-Content-Type-Options = "nosniff"
+X-Frame-Options = "DENY"
+Referrer-Policy = "strict-origin-when-cross-origin"
+Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+Strict-Transport-Security = "max-age=31536000"

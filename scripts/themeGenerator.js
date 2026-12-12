@@ -157,32 +157,3 @@ try {
   console.error("❌ Error:", error.message);
   process.exit(1);
 }
-
-// Check for --watch flag
-if (process.argv.includes("--watch")) {
-  let debounceTimer;
-
-  const watcher = fs.watch(themePath, (eventType) => {
-    if (eventType === "change") {
-      // Debounce to avoid multiple triggers
-      clearTimeout(debounceTimer);
-      debounceTimer = setTimeout(() => {
-        try {
-          generateThemeCSS();
-        } catch (error) {
-          console.error("❌ Error regenerating theme CSS:", error.message);
-        }
-      }, 300);
-    }
-  });
-
-  // Handle graceful shutdown
-  process.on("SIGINT", () => {
-    clearTimeout(debounceTimer);
-    watcher.close();
-    console.log("\n👋 Watcher stopped");
-    process.exit(0);
-  });
-
-  console.log("👁️  Watching for changes to:", themePath);
-}

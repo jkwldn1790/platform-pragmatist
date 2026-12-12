@@ -4,7 +4,6 @@ import Social from "@/components/Social.astro";
 import config from "@/config/config.json";
 import menu from "@/config/menu.json";
 import social from "@/config/social.json";
-import { markdownify } from "@/lib/utils/textConverter";
 
 const { main, footer }: Record<string, { name: string; url: string }[]> = menu;
 ---
@@ -34,7 +33,7 @@ const { main, footer }: Record<string, { name: string; url: string }[]> = menu;
       </div>
     </div>
     <div class="meta border-t-2 border-border py-5">
-      <p set:html={markdownify(config.params.copyright)} />
+      <p>{config.params.copyright}</p>
     </div>
   </div>
 </footer>

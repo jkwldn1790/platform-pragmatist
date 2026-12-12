@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import matter from "gray-matter";
+import { parse } from "yaml";
 
 const CONTENT_DEPTH = 2;
 const JSON_FOLDER = "./.json";
@@ -20,7 +20,10 @@ const getData = (folder, groupDepth) => {
       return getData(filepath, groupDepth);
     } else if (filename.endsWith(".md") || filename.endsWith(".mdx")) {
       const file = fs.readFileSync(filepath, "utf-8");
-      const { data, content } = matter(file);
+      const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(file);
+      if (!frontmatter) throw new Error("Missing frontmatter in " + filepath);
+      const data = parse(frontmatter[1], { maxAliasCount: 0 });
+      const content = file.slice(frontmatter[0].length);
       const pathParts = filepath.split(path.sep);
       const slug =
         data.slug ||
@@ -44,23 +47,7 @@ const getData = (folder, groupDepth) => {
   return getPaths.filter((page) => !page.frontmatter?.draft && page);
 };
 
-try {
-  // create folder if it doesn't exist
-  if (!fs.existsSync(JSON_FOLDER)) {
-    fs.mkdirSync(JSON_FOLDER);
-  }
-
-  // create json files
-  fs.writeFileSync(
-    `${JSON_FOLDER}/posts.json`,
-    JSON.stringify(getData(BLOG_FOLDER, 2)),
-  );
-
-  // merger json files for search
-  const postsPath = new URL(`../${JSON_FOLDER}/posts.json`, import.meta.url);
-  const posts = JSON.parse(fs.readFileSync(postsPath, "utf8"));
-  const search = [...posts];
-  fs.writeFileSync(`${JSON_FOLDER}/search.json`, JSON.stringify(search));
-} catch (err) {
-  console.error(err);
-}
+fs.mkdirSync(JSON_FOLDER, { recursive: true });
+const posts = JSON.stringify(getData(BLOG_FOLDER, 2));
+fs.writeFileSync(path.join(JSON_FOLDER, "posts.json"), posts);
+fs.writeFileSync(path.join(JSON_FOLDER, "search.json"), posts);

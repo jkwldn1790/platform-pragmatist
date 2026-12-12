@@ -1,0 +1,45 @@
+<content-tabs class="tab block">
+  <div class="tab-nav" role="tablist" aria-label="Sections"></div>
+  <slot />
+</content-tabs>
+
+<script>
+  class ContentTabs extends HTMLElement {
+    connectedCallback() {
+      const list = this.querySelector('[role="tablist"]')!;
+      if (list.childElementCount) return;
+      const panels = Array.from(this.querySelectorAll<HTMLElement>(":scope > [data-name]"));
+      const select = (index: number) => {
+        panels.forEach((panel, i) => {
+          panel.hidden = i !== index;
+          const button = list.children[i] as HTMLButtonElement;
+          button.classList.toggle("active", i === index);
+          button.setAttribute("aria-selected", String(i === index));
+          button.tabIndex = i === index ? 0 : -1;
+        });
+      };
+      panels.forEach((panel, i) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = panel.dataset.name ?? "";
+        button.className = "tab-nav-item";
+        button.setAttribute("role", "tab");
+        panel.classList.add("px-5");
+        panel.setAttribute("role", "tabpanel");
+        panel.setAttribute("aria-label", button.textContent);
+        button.addEventListener("click", () => select(i));
+        button.addEventListener("keydown", (event) => {
+          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+          event.preventDefault();
+          const offset = event.key === "ArrowRight" ? 1 : -1;
+          const next = (i + offset + panels.length) % panels.length;
+          select(next);
+          (list.children[next] as HTMLButtonElement).focus();
+        });
+        list.append(button);
+      });
+      select(0);
+    }
+  }
+  customElements.define("content-tabs", ContentTabs);
+</script>
