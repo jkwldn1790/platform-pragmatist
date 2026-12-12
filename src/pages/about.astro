@@ -9,9 +9,8 @@ import { render } from "astro:content";
 
 const aboutIndex = await getListPage("about", "-index");
 const { Content } = await render(aboutIndex);
-const { title, description, meta_title, image, intro, highlights } = aboutIndex.data;
+const { title, description, meta_title, image, intro } = aboutIndex.data;
 const linkedIn = social.main.find(({ name }) => name === "linkedin");
-const colors = ["bg-mint", "bg-tangerine", "bg-lilac"];
 
 if (aboutIndex.data.draft) {
   return Astro.redirect("/404");
@@ -51,15 +50,7 @@ if (aboutIndex.data.draft) {
     <div class="min-w-0 max-w-[680px]">
       <h1 class="mb-5"><span class="marker">{title}</span> <span aria-hidden="true">👋</span></h1>
       <p class="text-xl leading-relaxed">{intro}</p>
-      <dl class="my-9 grid gap-3 sm:grid-cols-3">
-        {highlights.map(({ value, label }, index) => (
-          <div class:list={["sticker flex flex-row-reverse items-center justify-between gap-2 rounded-2xl px-4 py-3 text-ink sm:flex-col-reverse sm:justify-end sm:py-5 sm:text-center", colors[index % colors.length]]}>
-            <dt class="text-sm leading-snug font-semibold">{label}</dt>
-            <dd class="font-secondary text-2xl font-extrabold sm:text-3xl lg:text-4xl">{value}</dd>
-          </div>
-        ))}
-      </dl>
-      <div class="content">
+      <div class="content mt-9">
         <Content />
       </div>
       <section class="mt-10 border-t-2 border-border pt-8">

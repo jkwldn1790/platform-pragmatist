@@ -7,25 +7,6 @@
         "intro": {
           "type": "string"
         },
-        "highlights": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "value": {
-                "type": "string"
-              },
-              "label": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "value",
-              "label"
-            ],
-            "additionalProperties": false
-          }
-        },
         "title": {
           "type": "string"
         },
@@ -63,7 +44,6 @@
       },
       "required": [
         "intro",
-        "highlights",
         "title",
         "description",
         "draft"

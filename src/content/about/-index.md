@@ -5,13 +5,6 @@ description: "Meet Jake Walden, the platform engineering leader behind Platform 
 image: "/images/jake-headshot.jpeg"
 draft: false
 intro: "I’m Jake Walden, a technology leader and platform engineer. When I look at a new tool, I ask what gets easier for the people using it."
-highlights:
-  - value: "10+"
-    label: Years in technology
-  - value: "4,000+"
-    label: Applications supported
-  - value: "2"
-    label: Additional teams built
 ---
 
 ## What I do
