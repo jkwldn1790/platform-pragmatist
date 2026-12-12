@@ -58,6 +58,8 @@ const pagesCollection = defineCollection({
 const aboutCollection = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "src/content/about" }),
   schema: z.object({
+    intro: z.string(),
+    highlights: z.array(z.object({ value: z.string(), label: z.string() })),
     ...commonFields,
   }),
 });

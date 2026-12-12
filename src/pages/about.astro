@@ -1,15 +1,17 @@
 ---
 import ImageMod from "@/components/ImageMod.astro";
-import Social from "@/components/Social.astro";
+import DynamicIcon from "@/helpers/DynamicIcon";
 import social from "@/config/social.json";
 import Base from "@/layouts/Base.astro";
 import { getListPage } from "@/lib/contentParser.astro";
-import { markdownify } from "@/lib/utils/textConverter";
+import config from "@/config/config.json";
 import { render } from "astro:content";
 
 const aboutIndex = await getListPage("about", "-index");
 const { Content } = await render(aboutIndex);
-const { title, description, meta_title, image } = aboutIndex.data;
+const { title, description, meta_title, image, intro, highlights } = aboutIndex.data;
+const linkedIn = social.main.find(({ name }) => name === "linkedin");
+const colors = ["bg-mint", "bg-tangerine", "bg-lilac"];
 
 if (aboutIndex.data.draft) {
   return Astro.redirect("/404");
@@ -22,33 +24,52 @@ if (aboutIndex.data.draft) {
   description={description}
   image={image}
 >
-  <section class="section">
-    <div
-      class="container grid items-start gap-10 md:grid-cols-[280px_1fr] lg:gap-16">
-      {
-        image && (
-          <div class="md:sticky md:top-24">
-            <ImageMod
-              class="sticker w-full max-w-[280px] -rotate-3 rounded-3xl transition-transform hover:rotate-0"
-              src={image}
-              width={560}
-              height={535}
-              alt="Portrait of the author"
-              format="webp"
-              loading="eager"
-            />
-            <Social source={social.main} className="social-icons mt-6" />
+  <section class="container grid items-start gap-8 py-10 md:grid-cols-[minmax(180px,25%)_1fr] md:gap-12 md:py-16 lg:gap-16">
+    <div class="mx-auto w-full max-w-[280px] md:sticky md:top-28">
+      {image && (
+        <ImageMod
+          class="sticker mx-auto w-40 -rotate-3 rounded-3xl motion-safe:transition-transform motion-safe:hover:rotate-0 md:w-full"
+          src={image}
+          width={560}
+          height={535}
+          alt="Jake Walden"
+          format="webp"
+          loading="eager"
+        />
+      )}
+      <ul class="mt-5 flex flex-wrap justify-center gap-x-4">
+        {social.main.map(({ name, link, icon }) => (
+          <li>
+            <a class="inline-flex min-h-11 items-center gap-2 font-semibold text-text-dark underline-offset-4 hover:underline" href={link}>
+              <DynamicIcon icon={icon} aria-hidden="true" />
+              {name === "github" ? "GitHub" : name === "linkedin" ? "LinkedIn" : name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="min-w-0 max-w-[680px]">
+      <h1 class="mb-5"><span class="marker">{title}</span> <span aria-hidden="true">👋</span></h1>
+      <p class="text-xl leading-relaxed">{intro}</p>
+      <dl class="my-9 grid gap-3 sm:grid-cols-3">
+        {highlights.map(({ value, label }, index) => (
+          <div class:list={["sticker flex flex-row-reverse items-center justify-between gap-2 rounded-2xl px-4 py-3 text-ink sm:flex-col-reverse sm:justify-end sm:py-5 sm:text-center", colors[index % colors.length]]}>
+            <dt class="text-sm leading-snug font-semibold">{label}</dt>
+            <dd class="font-secondary text-2xl font-extrabold sm:text-3xl lg:text-4xl">{value}</dd>
           </div>
-        )
-      }
-      <div class="max-w-[680px]">
-        <h1 class="mb-6">
-          <span class="marker" set:html={markdownify(title)} />
-        </h1>
-        <div class="content">
-          <Content />
-        </div>
+        ))}
+      </dl>
+      <div class="content">
+        <Content />
       </div>
+      <section class="mt-10 border-t-2 border-border pt-8">
+        <h2 class="mb-3 text-3xl">Let’s connect</h2>
+        <p class="text-lg">If you’re building a platform or leading an engineering team, I’d love to hear what you’re working on.</p>
+        <div class="mt-6 flex flex-wrap gap-4">
+          <a class="btn btn-primary" href={`/${config.settings.blog_folder}`}>Read my writing <span aria-hidden="true">→</span></a>
+          {linkedIn && <a class="btn btn-outline-primary" href={linkedIn.link}>Connect on LinkedIn <span aria-hidden="true">↗</span></a>}
+        </div>
+      </section>
     </div>
   </section>
 </Base>
