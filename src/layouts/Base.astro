@@ -1,5 +1,5 @@
 ---
-import TwSizeIndicator from "@/components/TwSizeIndicator.astro";
+
 import config from "@/config/config.json";
 import theme from "@/config/theme.json";
 import { plainify } from "@/lib/utils/textConverter";
@@ -193,11 +193,11 @@ const { title, meta_title, description, image, noindex, canonical } =
       )
     }
 
-    <TwSizeIndicator />
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <Announcement client:load />
     <Header />
     <SearchModal client:load />
-    <main id="main-content" class="flex-1">
+    <main id="main-content" tabindex="-1" class="flex-1">
       <slot />
     </main>
     <Footer />

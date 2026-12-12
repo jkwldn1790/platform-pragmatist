@@ -22,7 +22,7 @@ const hasToc = toc.length > 1;
 ---
 
 <article>
-  <header class="band bg-dots border-b-2 border-outline">
+  <header class="border-b border-border bg-surface">
     <div class="container py-12 md:py-16">
       <div class="mx-auto max-w-[760px]">
         <ul class="mb-4 flex flex-wrap gap-2">
@@ -39,8 +39,8 @@ const hasToc = toc.length > 1;
         <h1 set:html={markdownify(title)} class="mb-6" />
         <div class="meta flex flex-wrap items-center gap-x-2 gap-y-1">
           <a
-            class="font-medium text-text-dark hover:text-primary"
-            href={`/authors/${slugify(author)}`}>
+            class="font-medium text-text-dark underline underline-offset-4 hover:text-primary"
+            href={author === "Jake Walden" ? "/about" : `/authors/${slugify(author)}`}>
             {humanize(author)}
           </a>
           {
@@ -58,7 +58,7 @@ const hasToc = toc.length > 1;
     </div>
   </header>
 
-  <div class="container pt-10 md:pt-12">
+  <div class="container pt-10 pb-14 md:pt-12">
     {
       image && (
         <div class="mx-auto mb-12 max-w-[960px]">
@@ -79,7 +79,7 @@ const hasToc = toc.length > 1;
       {
         hasToc && (
           <aside class="absolute top-0 right-full mr-8 hidden h-full w-[160px] xl:block">
-            <nav class="sticky top-24" aria-label="On this page">
+            <nav class="sticky top-24 max-h-[75vh] overflow-y-auto" aria-label="On this page">
               <p class="mb-3 font-secondary font-extrabold text-text-dark">On this page</p>
               <ul class="space-y-2 border-l-4 border-sun text-sm leading-snug">
                 {toc.map(({ depth, slug, text }) => (
@@ -99,7 +99,7 @@ const hasToc = toc.length > 1;
           </aside>
         )
       }
-      <div class="content">
+      <div class="content [overflow-wrap:anywhere]">
         <Content />
       </div>
       <div

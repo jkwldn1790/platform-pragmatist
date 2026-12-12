@@ -1,5 +1,5 @@
 .header {
-  @apply border-b-2 border-outline bg-body/90 py-3 backdrop-blur-md;
+  @apply border-b border-border bg-body/95 py-4 backdrop-blur-md;
 }
 
 /* navbar items */
@@ -19,11 +19,11 @@
 }
 
 .nav-link {
-  @apply block cursor-pointer rounded-full py-2 font-semibold text-text-dark transition-colors lg:px-4 lg:py-1.5 lg:hover:bg-light;
+  @apply block cursor-pointer py-2 font-semibold text-text-dark transition-colors lg:mx-4 hover:text-primary;
 }
 
 .nav-link.active {
-  @apply text-primary lg:bg-sun lg:text-ink lg:hover:bg-sun;
+  @apply underline decoration-tangerine decoration-[3px] underline-offset-8;
 }
 
 .nav-dropdown {
@@ -65,4 +65,12 @@
   input:focus-visible + label {
     @apply outline-primary outline-2;
   }
+}
+
+#nav-toggle:focus-visible + label {
+  outline: 2px solid var(--color-primary);
+}
+
+.skip-link {
+  @apply sr-only focus:not-sr-only focus:fixed focus:top-1 focus:left-1 focus:z-50 focus:bg-surface focus:p-3;
 }

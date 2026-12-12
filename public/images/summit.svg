@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 460" stroke="#191939" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.35" fill="#191939" stroke="none"/>
+    </pattern>
+    <g id="deck">
+      <path d="M78 236v24q0 7 10 11l181 71q11 4 22 0l181-71q10-4 10-11v-24" fill="currentColor"/>
+      <path d="M280 319v25l192-73q10-4 10-11v-24" fill="#191939" fill-opacity=".24"/>
+      <path d="M88 227l181-71q11-4 22 0l181 71q21 9 0 17l-181 71q-11 4-22 0L88 244q-21-8 0-17Z" fill="currentColor"/>
+      <path d="M88 227l181-71q11-4 22 0l181 71q21 9 0 17l-181 71q-11 4-22 0L88 244q-21-8 0-17Z" fill="white" fill-opacity=".25"/>
+      <g transform="translate(104 264) skewY(21)" fill="#fff9e9" stroke-width="2.4">
+        <circle r="4"/><circle cx="15" r="4"/><circle cx="30" r="4"/>
+      </g>
+      <path d="M424 279l35-14" stroke-width="6"/>
+    </g>
+    <g id="pine" stroke-width="2.6">
+      <path d="M0 0v-17"/>
+      <path d="M0-61l-12 24h5l-9 16h7l-10 15Q0-2 19-6L9-21h7L7-37h5Z" fill="#319784"/>
+      <path d="M0-49v42l15-1-9-15h6L4-38h4Z" fill="#196165" stroke="none"/>
+    </g>
+    <path id="cloud" d="M0 0q2-17 20-16c7-33 56-30 59 3q21-4 24 13Z" fill="#fffdf4"/>
+    <path id="spark" d="M0-15Q1 0 12 0Q1 1 0 15Q-1 1-12 0Q-1 0 0-15Z" fill="#ffcc42" stroke-width="2"/>
+  </defs>
+  <circle cx="361" cy="152" r="94" fill="#ffbe42"/>
+  <path d="M279 109h164m-170 12h177m-181 14h184" stroke="#ffde86" stroke-width="5"/>
+  <use href="#cloud" x="411" y="150"/>
+  <use href="#cloud" transform="translate(56 114) scale(.94)"/>
+  <use href="#spark" x="178" y="51"/><use href="#spark" x="498" y="207"/>
+  <use href="#spark" x="56" y="314"/>
+  <path d="M158 140q8-1 13 7 3-10 13-12m6-21q6 0 10 5 3-8 10-9" fill="none"/>
+  <path d="M114 371l166 67 174-68-159-62Z" fill="url(#dots)" stroke="none"/>
+  <use href="#deck" y="79" color="#9693ee"/>
+  <use href="#deck" y="39" color="#ff7946"/>
+  <use href="#deck" color="#74d2b7"/>
+  <!-- Summit and foothills -->
+  <path d="M275 102V22" stroke-width="4"/>
+  <path d="M275 22q14-10 30-4t34-1l-7 15 7 13q-17 8-34 1t-30 4Z" fill="#ff6737"/>
+  <path d="M222 230l128-91 75 90-67 21Z" fill="#9492df"/>
+  <path d="M350 139l-5 44 25 5 55 41Z" fill="#494886"/>
+  <path d="M115 225l88-77 75 76-84 26Z" fill="#b6b5fa"/>
+  <path d="M203 148l-9 40 30 32 20-10Z" fill="#6463ab"/>
+  <path d="M160 240L275 81l115 157-93 25-37-13-38 8Z" fill="#a7a4f4"/>
+  <path d="M275 81l-6 128 28 54 93-25Z" fill="#565599"/>
+  <path d="M275 81l22 92 26 26 8 26 59 13Z" fill="#35356f"/>
+  <path d="M160 240l83-72-21 46 14 6-14 38Z" fill="url(#dots)" stroke="none"/>
+  <path d="M210 171l65-90 66 90-27-13 4 17-28-21-15 33-13-38-21 27 1-19Z" fill="#fffdf4"/>
+  <path d="M275 84l15 68 24 18-3-16 25 12Z" fill="#d4d3ff" stroke="none"/>
+  <path d="M248 192l-9 17m18-12-3 14m66-25 16 18" fill="none"/>
+  <!-- Switchbacks -->
+  <path d="M273 232c-78 14 92 23-4 37-45 7-64 9-52 16l29 11c-34-22 100-19 73-42-11-9-83-12-46-22Z" fill="#fff3c5" stroke-width="2"/>
+  <use href="#pine" transform="translate(136 235) scale(.82)"/>
+  <use href="#pine" transform="translate(169 253) scale(1.18)"/>
+  <use href="#pine" transform="translate(203 261) scale(.73)"/>
+  <use href="#pine" transform="translate(389 243) scale(1.05)"/>
+  <use href="#pine" transform="translate(423 232) scale(.7)"/>
+  <use href="#pine" transform="translate(362 261) scale(.72)"/>
+  <g fill="none" stroke-width="2.2">
+    <path d="M122 244l7 3m89 22 8-3m105 12 8-3m96-34 7-3M64 132h50m341 34h34"/>
+    <path d="M63 256C-2 266 3 211 57 200h26m414 70c58 9 57 61-2 75l-48 12" stroke-dasharray="5 7"/>
+    <circle cx="83" cy="200" r="6" fill="#ff7946"/><circle cx="447" cy="357" r="6" fill="#ffcc42"/>
+  </g>
+</svg>

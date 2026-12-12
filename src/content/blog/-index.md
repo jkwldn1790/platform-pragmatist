@@ -1,7 +1,7 @@
 ---
-title: "Blog Posts"
+title: "Blog"
 meta_title: ""
-description: "this is meta description"
+description: "Articles by Jake Walden on Kubernetes, platform engineering, and reliability."
 image: ""
 draft: false
 ---

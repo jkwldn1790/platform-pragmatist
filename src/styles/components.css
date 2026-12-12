@@ -166,7 +166,7 @@
   --tw-prose-th-borders: var(--color-border);
   --tw-prose-td-borders: var(--color-border);
 
-  @apply prose-headings:scroll-mt-24 prose-headings:font-secondary prose-headings:tracking-tight;
+  @apply prose-headings:font-secondary prose-headings:tracking-tight;
   @apply prose-h1:mt-10 prose-h1:mb-4 prose-h1:text-4xl;
   @apply prose-h2:mt-12 prose-h2:mb-4 prose-h2:text-[1.75rem] prose-h2:leading-snug;
   @apply prose-h3:mt-8 prose-h3:mb-3 prose-h3:text-[1.35rem];

@@ -23,13 +23,13 @@ const { pathname } = Astro.url;
 ---
 
 <header class={`header z-30 ${settings.sticky_header ? "sticky top-0" : ""}`}>
-  <nav class="navbar container">
+  <nav class="navbar container" aria-label="Main">
     <!-- logo -->
     <div class="order-0">
       <Logo />
     </div>
     <!-- navbar toggler -->
-    <input id="nav-toggle" type="checkbox" class="hidden" />
+    <input id="nav-toggle" type="checkbox" class="sr-only lg:hidden" aria-label="Navigation menu" aria-controls="nav-menu" />
     <label
       for="nav-toggle"
       class="order-3 flex h-9 w-9 max-[359px]:w-7 cursor-pointer items-center justify-center text-text-dark lg:order-1 lg:hidden"
@@ -48,7 +48,7 @@ const { pathname } = Astro.url;
     <!-- /navbar toggler -->
     <ul
       id="nav-menu"
-      class="navbar-nav order-3 hidden w-full pt-3 pb-2 lg:order-1 lg:flex lg:w-auto lg:space-x-1 lg:py-0"
+      class="navbar-nav order-3 hidden w-full pt-3 pb-2 lg:order-1 lg:ml-auto lg:flex lg:w-auto lg:space-x-1 lg:py-0"
     >
       {
         main.map((menu) => (
@@ -98,8 +98,9 @@ const { pathname } = Astro.url;
               <li class="nav-item">
                 <a
                   href={menu.url}
+                  aria-current={pathname === menu.url ? "page" : undefined}
                   class={`nav-link block ${
-                    (pathname === `${menu.url}/` || pathname === menu.url) &&
+                    (pathname === menu.url || pathname.startsWith(`${menu.url}/`)) &&
                     "active"
                   }`}
                 >
@@ -123,7 +124,7 @@ const { pathname } = Astro.url;
         )
       }
     </ul>
-    <div class="order-1 ml-auto flex items-center sm:gap-1 md:order-2 lg:ml-0">
+    <div class="order-1 ml-auto flex items-center sm:gap-1 md:order-2 lg:ml-6">
       {
         settings.search && (
           <button class="icon-button" aria-label="search" data-search-trigger>

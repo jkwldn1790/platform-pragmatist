@@ -1,14 +1,8 @@
-.search-modal {
-  @apply invisible fixed top-0 left-0 z-50 flex h-full w-full items-start justify-center opacity-0 transition-opacity;
-}
-.search-modal.show {
-  @apply visible opacity-100;
-}
-.search-modal-overlay {
-  @apply fixed top-0 left-0 h-full w-full bg-[#0b0a1f]/60 backdrop-blur-sm;
+.search-wrapper::backdrop {
+  @apply bg-[#0b0a1f]/60 backdrop-blur-sm;
 }
 .search-wrapper {
-  @apply relative z-10 mt-24 w-[660px] max-w-[94%] sticker overflow-hidden rounded-3xl bg-surface;
+  @apply fixed mx-auto mt-[12vh] text-text w-[660px] max-w-[94%] sticker overflow-hidden rounded-3xl bg-surface;
 }
 .search-wrapper-header {
   @apply relative p-3;
@@ -17,7 +11,7 @@
   @apply h-12 w-full rounded-full border-2 border-solid border-border bg-body pr-4 pl-10 text-text-dark transition duration-200 outline-none focus:border-outline focus:ring-0;
 }
 .search-wrapper-body {
-  @apply max-h-[calc(100vh-350px)] overflow-y-auto border-y border-border bg-body p-3 text-sm;
+  @apply max-h-[65dvh] overflow-y-auto border-y border-border bg-body p-3 text-sm;
 }
 .search-wrapper-footer {
   @apply hidden items-center px-3.5 py-2.5 text-xs leading-none text-text-light select-none md:flex;

@@ -1,8 +1,8 @@
 ---
 title: "Fleet Management, the new Everest"
 meta_title: ""
-description: "this is meta description"
-date: 2025-12-27
+description: "How do you keep a growing fleet of Kubernetes clusters consistent as more teams and applications come on board?"
+date: 2025-12-27T12:00:00Z
 image: "/images/fleet-management.jpg"
 categories: ["Kubernetes", "Scale"]
 author: "Jake Walden"

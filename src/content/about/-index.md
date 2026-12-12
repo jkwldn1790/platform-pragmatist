@@ -1,7 +1,7 @@
 ---
-title: "Thanks for Reading!"
+title: "About Jake Walden"
 meta_title: "About"
-description: "this is meta description"
+description: "Meet Jake Walden, the platform engineering leader behind Platform Pragmatist."
 image: "/images/jake-headshot.jpeg"
 draft: false
 ---

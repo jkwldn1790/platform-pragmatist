@@ -18,7 +18,7 @@ const href = `/${blog_folder}/${data.id}`;
 <article
   class:list={[
     "card lift group flex h-full flex-col overflow-hidden",
-    isRow && "md:flex-row-reverse",
+    isRow && "md:flex-row",
   ]}>
   {
     image && (
@@ -28,7 +28,7 @@ const href = `/${blog_folder}/${data.id}`;
         aria-hidden="true"
         class:list={[
           "block aspect-[16/9] shrink-0 overflow-hidden border-b-2 border-outline bg-light",
-          isRow && "md:aspect-auto md:w-2/5 md:border-b-0 md:border-l-2",
+          isRow && "md:aspect-auto md:w-[36%] md:border-b-0 md:border-r-2",
         ]}>
         <ImageMod
           class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
@@ -41,7 +41,7 @@ const href = `/${blog_folder}/${data.id}`;
       </a>
     )
   }
-  <div class="flex flex-1 flex-col p-6">
+  <div class="flex min-w-0 flex-1 flex-col justify-center p-6 lg:p-8">
     <ul class="mb-3 flex flex-wrap gap-2">
       {
         categories.map((category: string) => (
@@ -53,14 +53,14 @@ const href = `/${blog_folder}/${data.id}`;
         ))
       }
     </ul>
-    <h3 class="mb-3 text-2xl">
+    <h3 class="mb-3 text-2xl lg:text-3xl">
       <a href={href} class="transition-colors hover:text-primary">{title}</a>
     </h3>
     <p class="mb-5 line-clamp-3">
-      {plainify(data.body?.slice(0, Number(summary_length)) ?? "")}
+      {data.data.description || plainify(data.body?.slice(0, Number(summary_length)) ?? "")}
     </p>
-    <div class="meta mt-auto flex flex-wrap items-center gap-x-2 gap-y-1">
-      <a class="hover:text-primary" href={`/authors/${slugify(author)}`}>
+    <div class="meta flex flex-wrap items-center gap-x-2 gap-y-1">
+      <a class="hover:text-primary" href={author === "Jake Walden" ? "/about" : `/authors/${slugify(author)}`}>
         {humanize(author)}
       </a>
       {

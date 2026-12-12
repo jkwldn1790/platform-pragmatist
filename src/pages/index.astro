@@ -5,7 +5,7 @@ import config from "@/config/config.json";
 import Base from "@/layouts/Base.astro";
 import { getListPage, getSinglePage } from "@/lib/contentParser.astro";
 import { sortByDate } from "@/lib/utils/sortFunctions";
-import { markdownify } from "@/lib/utils/textConverter";
+
 import CallToAction from "@/partials/CallToAction.astro";
 import Testimonial from "@/partials/Testimonial.astro";
 
@@ -21,85 +21,46 @@ const useGrid = otherPosts.length === 3;
 
 const { banner, features } = homepage.data;
 
-// decorative labels floating around the hero illustration
-const stickers = [
-  { label: "☸ Kubernetes", position: "-top-4 left-0 md:-left-6" },
-  { label: "🚀 Platform teams", position: "top-1/2 right-0 md:-right-6" },
-  { label: "☕ SRE", position: "-bottom-4 left-8" },
-];
-const bulletColors = ["bg-tangerine", "bg-sun", "bg-lilac"];
 ---
 
 <Base>
-  <!-- Banner -->
-  <section class="bg-dots overflow-hidden border-b-2 border-outline">
-    <div
-      class="container grid items-center gap-14 py-16 md:py-20 lg:grid-cols-[1.1fr_1fr]">
+  <section class="hero">
+    <div class="container grid items-center gap-6 py-10 md:grid-cols-2 md:gap-4 lg:py-12">
       <div>
-        <h1 class="mb-6 text-5xl md:text-7xl md:leading-[1.05]">
-          <span class="marker" set:html={markdownify(banner.title)} />
+        <a href="/about" class="inline-flex items-center gap-3 font-semibold text-text-dark hover:underline">
+          <ImageMod src="/images/jake-headshot.jpeg" alt="" width={80} height={80}
+            class="size-10 rounded-full border-2 border-outline object-cover" loading="eager" />
+          By Jake Walden
+        </a>
+        <h1 class="mt-5">{banner.title}
+          <svg aria-hidden="true" viewBox="0 0 370 18" fill="none">
+            <path d="M3 14Q130 -5 366 9Q162 5 5 17Z" fill="currentColor" stroke="currentColor" stroke-width="2"/>
+          </svg>
         </h1>
-        <p
-          set:html={markdownify(banner.content)}
-          class="mb-9 max-w-xl text-xl font-medium md:text-2xl"
-        />
-        {
-          banner.button.enable && (
-            <a
-              class="btn btn-primary px-8 py-3 text-base"
-              href={banner.button.link}
-              target={
-                banner.button.link.startsWith("http") ? "_blank" : "_self"
-              }
-              rel="noopener">
-              {banner.button.label}
-              <span aria-hidden="true">→</span>
-            </a>
-          )
-        }
+        <p class="mt-7 max-w-[28rem] text-lg leading-relaxed md:text-xl">{banner.content}</p>
+        {banner.button.enable && (
+          <a class="btn btn-primary mt-7 px-6 py-3 text-base" href={latestPost ? banner.button.link : "/blog"}>
+            {banner.button.label}
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 4v16m-7-7 7 7 7-7"/>
+            </svg>
+          </a>
+        )}
       </div>
-      {
-        banner.image && (
-          <div class="relative mx-auto w-full max-w-[480px]">
-            <ImageMod
-              src={banner.image}
-              width={960}
-              height={960}
-              alt="Illustration of a desk with a laptop, notebook, plant and coffee"
-              format="webp"
-              loading="eager"
-              class="sticker w-full rotate-2 rounded-[2rem] transition-transform duration-300 hover:rotate-0"
-            />
-            <ul aria-hidden="true">
-              {stickers.map(({ label, position }) => (
-                <li
-                  class:list={[
-                    "absolute motion-safe:animate-[bob_5s_ease-in-out_infinite]",
-                    position,
-                  ]}>
-                  <span class="sticker block rounded-full bg-surface px-4 py-1.5 text-sm font-bold text-text-dark">
-                    {label}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )
-      }
+      <img class="summit" src={banner.image} alt="" width="560" height="460" fetchpriority="high" />
     </div>
   </section>
-  <!-- /Banner -->
 
   <!-- Latest posts -->
   {
     latestPost && (
-      <section class="section">
+      <section id="latest" tabindex="-1" class="border-y border-border bg-surface py-10 md:py-14">
         <div class="container">
           <div class="mb-8 flex items-end justify-between gap-4">
             <h2 class="text-3xl md:text-4xl">
-              <span class="marker">Latest writing</span>
+              Latest writing
             </h2>
-            <a class="arrow-link" href={`/${config.settings.blog_folder}`}>
+            <a class="arrow-link shrink-0" href={`/${config.settings.blog_folder}`}>
               All posts <span aria-hidden="true">→</span>
             </a>
           </div>
@@ -120,61 +81,51 @@ const bulletColors = ["bg-tangerine", "bg-sun", "bg-lilac"];
     )
   }
 
-  <!-- Features -->
-  {
-    features.map((feature) => (
-      <section class="band bg-dots section-sm border-t-2 border-outline">
-        <div class="container grid items-center gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
-          {feature.image && (
-            <div class="sticker mx-auto w-full max-w-[400px] -rotate-3 rounded-[2rem] bg-cream p-6">
-              <ImageMod
-                src={feature.image}
-                width={800}
-                height={800}
-                alt=""
-                format="webp"
-                class="w-full"
-              />
-            </div>
-          )}
-          <div>
-            <h2
-              set:html={markdownify(feature.title)}
-              class="mb-6 text-3xl md:text-4xl"
-            />
-            {feature.content && (
-              <p set:html={markdownify(feature.content)} class="mb-6 text-lg" />
-            )}
-            <ul class="space-y-4">
-              {feature.bulletpoints.map((bullet: string, index: number) => (
-                <li class="card lift flex items-center gap-4 px-5 py-4">
-                  <span
-                    aria-hidden="true"
-                    class:list={[
-                      "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-ink font-bold text-ink",
-                      bulletColors[index % bulletColors.length],
-                    ]}>
-                    ✓
-                  </span>
-                  <span
-                    class="font-semibold"
-                    set:html={markdownify(bullet)}
-                  />
-                </li>
-              ))}
-            </ul>
-            {feature.button.enable && (
-              <a class="btn btn-primary mt-6" href={feature.button.link}>
-                {feature.button.label}
-              </a>
-            )}
-          </div>
-        </div>
-      </section>
-    ))
-  }
-  <!-- /Features -->
+  {features.map((feature) => (
+    <section class="container grid gap-6 py-14 md:grid-cols-[1fr_1.4fr]">
+      <h2>{feature.title}</h2>
+      <ul class="space-y-3 text-lg">
+        {feature.bulletpoints.map((bullet) => (
+          <li class="flex items-baseline gap-3">
+            <span aria-hidden="true" class="font-bold text-primary">✓</span>
+            {bullet}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
 
   <Testimonial testimonial={testimonial} />
   <CallToAction call_to_action={call_to_action} />
 </Base>
+
+<style>
+  .hero {
+    background: radial-gradient(ellipse at 75% 48%, var(--color-light), transparent 54%);
+  }
+  h1 {
+    position: relative;
+    font-size: clamp(2.65rem, 14.5vw, 5.75rem);
+    letter-spacing: -.035em;
+    line-height: .96;
+    max-width: 5.7em;
+  }
+  h1 svg {
+    position: absolute;
+    right: 13%;
+    bottom: -.16em;
+    width: 67%;
+    color: var(--color-tangerine);
+  }
+  .summit {
+    width: min(100%, 21rem);
+    margin: auto;
+  }
+  @media (min-width: 48rem) {
+    h1 { font-size: min(7.45vw, 5.75rem); }
+    .summit { width: 100%; }
+  }
+  :global(.dark) .summit {
+    filter: drop-shadow(0 0 1px #fff8ea);
+  }
+</style>

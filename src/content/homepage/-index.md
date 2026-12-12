@@ -2,22 +2,22 @@
 # Banner
 banner:
   title: "Platform Pragmatist"
-  content: "A Pragmatic Approach to Platform Engineering"
-  image: "/images/art-attack-banner.png"
+  content: "Field notes on Kubernetes, reliability, and the teams building internal platforms."
+  image: "/images/summit.svg"
   button:
     enable: true
-    label: "Read"
-    link: "/blog"
+    label: "Latest writing"
+    link: "#latest"
 
 # Features
 features:
-  - title: "You're in the right place if..."
+  - title: "What I write about"
     image: "/images/computer-mouse.png"
     content: ""
     bulletpoints:
-      - "You're into the latest CNCF projects"
-      - "DevOps, SRE, Platform Engineering are buzzwords; you're interested in fundamentals"
-      - "You're leading or part of a platform team"
+      - "Kubernetes and the CNCF projects worth following"
+      - "The day-to-day work of keeping services reliable"
+      - "Building and leading platform teams"
     button:
       enable: false
       label: "Get Started Now"
