@@ -1,6 +1,6 @@
 {
   "site": {
-    "title": "Operational Hazard",
+    "title": "Eventually Consistent",
     "base_url": "https://opshazard.io",
     "base_path": "/",
     "trailing_slash": false,
@@ -9,7 +9,7 @@
     "logo_darkmode": "",
     "logo_width": "150",
     "logo_height": "30",
-    "logo_text": "Operational Hazard"
+    "logo_text": "Eventually Consistent"
   },
 
   "settings": {
@@ -24,7 +24,7 @@
 
   "params": {
     "contact_form_action": "#",
-    "copyright": "© Jake Walden · Operational Hazard"
+    "copyright": "© Jake Walden · Eventually Consistent"
   },
 
   "navigation_button": {
@@ -36,6 +36,6 @@
   "metadata": {
     "meta_author": "Jake Walden",
     "meta_image": "/images/production.webp",
-    "meta_description": "Demos are cheap. Production is expensive. Field notes on platform engineering, AI, and the consequences of running what we build."
+    "meta_description": "Jake Walden’s field notes on CNCF projects, operating Kubernetes at scale, and leading the teams behind reliable platforms."
   }
 }

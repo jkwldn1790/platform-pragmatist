@@ -1,6 +1,6 @@
-# Operational Hazard
+# Eventually Consistent
 
-Operational Hazard is [Jake Walden’s](src/content/about/-index.md) engineering blog about running Kubernetes fleets, keeping services reliable, and leading the teams that build internal platforms. Jake writes about how platform decisions affect the engineers who use them and the teams on call when something breaks.
+Eventually Consistent is [Jake Walden’s](src/content/about/-index.md) engineering blog about running Kubernetes fleets, keeping services reliable, and leading the teams that build internal platforms. Jake writes about how platform decisions affect the engineers who use them and the teams on call when something breaks.
 
 This repository contains the articles, the site that renders them, and the configuration for serving it on Netlify or in Docker. Astro builds Markdown and MDX into static HTML. Tailwind CSS handles styling, and React powers interactive features such as search. The browser searches a generated index, so the site needs no database or search service.
 

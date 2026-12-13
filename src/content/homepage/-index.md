@@ -1,8 +1,8 @@
 ---
 # Banner
 banner:
-  title: "Demos are cheap. Production is expensive."
-  content: "AI can build you an app before lunch. Who keeps it running, patches it, and pays the cloud bill for the next five years?"
+  title: "Engineering is a distributed problem."
+  content: "AI can build a demo before lunch. Keeping it running for years takes experience. I write about CNCF projects, Kubernetes, and the teams that run platforms in production."
   image: "/images/production.webp"
   button:
     enable: true

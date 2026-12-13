@@ -6,7 +6,8 @@ import { sortByDate } from "@/lib/utils/sortFunctions";
 const { banner } = (await getListPage("homepage", "-index")).data;
 const posts = sortByDate(await getSinglePage("blog")).slice(0, 3);
 const latest = posts[0];
-const emphasis = banner.title.lastIndexOf(" ") + 1;
+const words = banner.title.split(" ");
+const emphasis = words.length - 2;
 ---
 
 <Base>
@@ -17,8 +18,9 @@ const emphasis = banner.title.lastIndexOf(" ") + 1;
           Field notes by Jake Walden
         </a>
         <h1>
-          {banner.title.slice(0, emphasis)}
-          <span>{banner.title.slice(emphasis)}</span>
+          {words.slice(0, emphasis).join(" ")}
+          <span>{words[emphasis]}</span>
+          {words.at(-1)}
         </h1>
         <p>{banner.content}</p>
         {banner.button.enable && latest && (
@@ -60,13 +62,10 @@ const emphasis = banner.title.lastIndexOf(" ") + 1;
   }
   .byline::before {
     content: "";
-    width: 2.7em;
+    width: 2.25em;
     height: 1em;
-    background: repeating-linear-gradient(
-      -60deg,
-      var(--color-tangerine) 0 5px,
-      transparent 5px 8px
-    );
+    background: var(--color-tangerine);
+    mask: url("/images/converge.svg") center / contain no-repeat;
   }
   .byline:hover,
   .strip a:hover {
