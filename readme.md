@@ -1,136 +1,77 @@
-<h1 align=center>Astro + Tailwind CSS + TypeScript Starter and Boilerplate</h1>
+# Platform Pragmatist
 
-<p align=center>Astroplate is a free starter template built with Astro, TailwindCSS & TypeScript, providing everything you need to jumpstart your Astro project and save valuable time.</p>
+Platform Pragmatist is [Jake Walden’s](src/content/about/-index.md) engineering blog about running Kubernetes fleets, keeping services reliable, and leading the teams that build internal platforms. Jake writes about how platform decisions affect the engineers who use them and the teams on call when something breaks.
 
-<p align=center>Made with ♥ by <a href="https://zeon.studio/">Zeon Studio</a></p>
+This repository contains the articles, the site that renders them, and the configuration for serving it on Netlify or in Docker. Astro builds Markdown and MDX into static HTML. Tailwind CSS handles styling, and React powers interactive features such as search. The browser searches a generated index, so the site needs no database or search service.
 
-<p align=center> If you find this project useful, please give it a ⭐ to show your support. </p>
+## Run locally
 
-<h2 align="center"> <a target="_blank" href="https://astroplate.netlify.app/" rel="nofollow">👀 Demo</a> | <a target="_blank" href="https://astroplate-multilang.netlify.app/" rel="nofollow">👀 Demo Multilang</a> | <a  target="_blank" href="https://pagespeed.web.dev/analysis/https-astroplate-netlify-app/yzx3foum3w?form_factor=desktop">Page Speed (100%)🚀</a>
-</h2>
+Use Make and the Node.js version pinned in [`.nvmrc`](.nvmrc). With nvm installed, run these commands from the repository root on a fresh checkout.
 
-<p align=center>
-  <a href="https://github.com/withastro/astro/releases/tag/astro%405.15.9">
-    <img src="https://img.shields.io/static/v1?label=ASTRO&message=5.15&color=000&logo=astro"  alt="Astro Version 5.15"/>
-  </a>
-
-  <a href="https://github.com/zeon-studio/astroplate/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/zeon-studio/astroplate" alt="license"></a>
-
-  <img src="https://img.shields.io/github/languages/code-size/zeon-studio/astroplate" alt="code size">
-
-  <a href="https://github.com/zeon-studio/astroplate/graphs/contributors">
-    <img src="https://img.shields.io/github/contributors/zeon-studio/astroplate" alt="contributors"></a>
-</p>
-
-## 📌 Key Features
-
-- 👥 Multi-Authors
-- 🌐 Multilingual
-- 🎯 Similar Posts Suggestion
-- 🔍 Search Functionality
-- 🌑 Dark Mode
-- 🏷️ Tags & Categories
-- 🔗 Netlify setting pre-configured
-- 📞 Support contact form
-- 📱 Fully responsive
-- 📝 Write and update content in Markdown / MDX
-- 📎 Google Tag Manager
-- 💬 Disqus Comment
-- 🔳 Syntax Highlighting
-
-### 📄 15+ Pre-designed Pages
-
-- 🏠 Homepage
-- 👤 About
-- 📞 Contact
-- 👥 Authors
-- 👤 Author Single
-- 📝 Blog
-- 📝 Blog Single
-- 🚫 Custom 404
-- 💡 Elements
-- 📄 Privacy Policy
-- 🏷️ Tags
-- 🏷️ Tag Single
-- 🗂️ Categories
-- 🗂️ Category Single
-- 🔍 Search
-
-## 🔗 Integrations
-
-- astro/react
-- astro/sitemap
-- astro/tailwind
-
-## 🚀 Getting Started
-
-### Local development
-
-From the project root, run this once on a fresh checkout.
-
-```bash
+```sh
 nvm install
 make install
 make start
 ```
 
-Open [localhost:4321](http://localhost:4321). The server runs in the background. In a new terminal, Make automatically uses the Node version in `.nvmrc` when installed under nvm. You can also use that Node version on your PATH.
+Open [localhost:4321](http://localhost:4321). The server runs in the background. Use `make stop` when you’re finished. On subsequent visits, `make start` is enough. Make automatically selects the pinned Node installation under nvm if available.
 
-| Command | Purpose |
+| Task | Command |
 | --- | --- |
-| `make` | List available commands |
-| `make start` | Start development with theme watching |
-| `make status` | Show the development URL and process status |
-| `make logs FOLLOW=1` | Stream dev logs until Ctrl+C |
-| `make restart` | Refresh the search index after editing blog posts |
-| `make stop` | Stop development |
-| `make preview` | Build and serve a separate preview on port 4322 |
-| `make preview-stop` | Stop the preview |
-| `make verify` | Run the security and build checks below |
-| `make docker-run` | Build and serve the container on port 3000 |
-| `make docker-scan` | Rebuild the local image and fail on Trivy findings (requires Trivy) |
+| Show the server URL and status | `make status` |
+| Follow the development logs | `make logs FOLLOW=1` |
+| Restart and refresh search results | `make restart` |
+| Build and preview the production site at [localhost:4322](http://localhost:4322) | `make preview` |
+| Stop the production preview | `make preview-stop` |
+| List every command | `make help` |
 
-### Security checks and production build
+## Write a post
 
-```bash
-npm audit --audit-level=low
-npm run check
-npm run build
-node scripts/check-security.mjs
-npm run preview
+Create a Markdown or MDX file directly in [`src/content/blog/`](src/content/blog/). The filename determines the URL. For example, `cluster-upgrades.md` becomes `/blog/cluster-upgrades`. Reserve `-index.md` for the blog listing.
+
+```markdown
+---
+title: "Planning a Kubernetes fleet upgrade"
+description: "How to choose the first cluster to upgrade and decide when to pause."
+date: 2026-12-12
+author: "Jake Walden"
+categories: ["Kubernetes"]
+tags: ["Fleet Management", "Upgrades"]
+draft: true
+---
+
+Which cluster would you upgrade first, and why?
 ```
 
-Commit `package-lock.json` with dependency changes. The project disables dependency lifecycle scripts and uses two npm overrides for patched selector parsers used by SVGO and Tailwind Typography. Remove each override when the parent library resolves a patched version on its own.
+- **Add an image** by placing it in [`public/images/`](public/images/) and adding a field such as `image: "/images/cluster-upgrades.jpg"` to the frontmatter.
+- **Preview a draft** by temporarily setting `draft: false` locally. Drafts are excluded from article routes, listings, and search, even in development. Restore `draft: true` before committing unfinished work.
+- **Check search** with `make restart` after editing a post. The page can update while the search index still contains the previous text.
+- **Publish** by setting `draft: false`, running `make verify`, and including the post and its images in the deployment. A future date alone won’t hide a post.
 
-Review Markdown, MDX, frontmatter, and images as trusted project source. MDX can run code during builds. Keep unreviewed uploads out of the content tree and keep the development server on localhost. New MDX components need explicit imports. The production build uses Astro's per-page CSP with hashed scripts and styles. Keep response headers in `netlify.toml` and `config/nginx/nginx.conf` in sync.
+The [content schemas](src/content.config.ts) define the available fields. Import components explicitly in MDX and review contributions as code because MDX can execute during the build.
 
-### Local Docker preview
+## Where to make changes
 
-```bash
-docker build -t platform-pragmatist .
-docker run --rm --read-only --tmpfs /tmp --cap-drop=ALL --security-opt=no-new-privileges -p 127.0.0.1:3000:8080 platform-pragmatist
-```
+| Change | Source |
+| --- | --- |
+| Homepage introduction and topics | [Homepage content](src/content/homepage/-index.md) and [layout](src/pages/index.astro) |
+| Author bio and profile links | [About page](src/content/about/-index.md) and [social profiles](src/config/social.json) |
+| Site URL, metadata, pagination, and navigation | [Site settings](src/config/config.json) and [menu](src/config/menu.json) |
+| Article layout, table of contents, and related posts | [PostSingle.astro](src/layouts/PostSingle.astro) |
+| Colors, typography, and component styles | [Theme settings](src/config/theme.json) and [stylesheets](src/styles/) |
 
-The container serves HTTP on port 8080 as the nginx user. Terminate TLS at the hosting provider or reverse proxy in production.
+The dev server watches the theme settings. Edit the source files directly and let the [theme generator](scripts/themeGenerator.js) and [search index generator](scripts/jsonGenerator.js) regenerate `src/styles/generated-theme.css` and `.json/`.
 
-<!-- reporting issue -->
+## Verify and deploy
 
-## 🐞 Reporting Issues
+Run `make verify` before publishing. It audits npm dependencies, checks Astro and TypeScript, builds the site into `dist/`, and [checks each page’s content security policy and the deployment headers](scripts/check-security.mjs). Commit `package-lock.json` with dependency changes.
 
-We use GitHub Issues as the official bug tracker for this Template. Please Search [existing issues](https://github.com/zeon-studio/astroplate/issues). It’s possible someone has already reported the same problem.
-If your problem or idea has not been addressed yet, feel free to [open a new issue](https://github.com/zeon-studio/astroplate/issues).
+**Netlify** uses [netlify.toml](netlify.toml) to install locked dependencies, run the build, and publish `dist/`. Before launch, confirm `site.base_url` in [the site settings](src/config/config.json). The contact form action is still `#`, so it has no submission backend.
 
-<!-- licence -->
+**Docker** uses a [multi-stage build](Dockerfile) to serve the same static output with [Nginx](config/nginx/nginx.conf). Run `make docker-run` to preview it at [localhost:3000](http://localhost:3000). Press Ctrl+C to stop it. The container runs as a non-root user on port 8080. Terminate TLS at the reverse proxy or hosting provider.
 
-## 📝 License
+The [GitHub Actions workflow](.github/workflows/security.yml) runs the site checks and tests the Nginx configuration on pull requests, pushes to `main`, and a weekly schedule. Run `make docker-scan` separately with Docker and Trivy installed to rebuild and scan the runtime image.
 
-Copyright (c) 2023 - Present, Designed & Developed by [Zeon Studio](https://zeon.studio/)
+## Credits and license
 
-**Code License:** Released under the [MIT](https://github.com/zeon-studio/astroplate/blob/main/LICENSE) license.
-
-**Image license:** The images are only for demonstration purposes. They have their license, we don't have permission to share those images.
-
-## 💻 Need Custom Development Services?
-
-If you need a custom theme, theme customization, or complete website development services from scratch you can [Hire Us](https://zeon.studio/).
+The site started from [Astroplate](https://github.com/zeon-studio/astroplate) by Zeon Studio. See the [MIT license](LICENSE) for the code. Third-party images retain their own licensing terms.
