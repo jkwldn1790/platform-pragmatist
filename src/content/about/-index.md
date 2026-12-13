@@ -1,7 +1,7 @@
 ---
 title: "Hey, I’m Jake"
-meta_title: "About Jake Walden | After the Demo"
-description: "Meet Jake Walden, the platform engineering leader behind After the Demo."
+meta_title: "About Jake Walden | Operational Hazard"
+description: "Meet Jake Walden, the platform engineering leader behind Operational Hazard."
 image: "/images/jake-collage.webp"
 draft: false
 intro: "I’m Jake Walden, a technology leader and platform engineer. When a demo ends, I want to know who’s on call, what breaks first, and how we’ll fix it."
@@ -11,9 +11,11 @@ intro: "I’m Jake Walden, a technology leader and platform engineer. When a dem
 
 I lead a technology organization responsible for a large fleet of Kubernetes clusters. We help developers ship software while meeting strict requirements for uptime, security, and compliance. I take pride in splitting my time between setting the direction of the platform and helping the people who build it grow.
 
-## Why After the Demo?
+## Why Operational Hazard?
 
-AI can put a working demo on your screen in minutes. Six months later, someone has to patch a dependency, restore a backup, and explain why the cloud bill tripled. After a decade in software development, DevOps, and site reliability engineering, that’s the work I want to talk about.
+AI can put a working demo on your screen in minutes. Six months later, someone has to patch a dependency, restore a backup, and explain why the cloud bill tripled. The operational hazard is assuming that because the demo worked, the hard part is over.
+
+After a decade in software development, DevOps, and site reliability engineering, I write about what it takes to keep those systems running.
 
 ## What I write about
 

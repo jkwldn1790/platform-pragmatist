@@ -48,7 +48,7 @@
     display: flex;
   }
   .navbar-brand {
-    font-size: clamp(1.05rem, 5.7vw, 1.65rem);
+    font-size: clamp(1rem, 5.1vw, 1.65rem);
   }
 
   .navbar .icon-button {

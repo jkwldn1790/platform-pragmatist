@@ -1,7 +1,7 @@
 {
   "site": {
-    "title": "After the Demo",
-    "base_url": "https://platform-pragmatist.netlify.app",
+    "title": "Operational Hazard",
+    "base_url": "https://opshazard.io",
     "base_path": "/",
     "trailing_slash": false,
     "favicon": "/images/signal.svg",
@@ -9,7 +9,7 @@
     "logo_darkmode": "",
     "logo_width": "150",
     "logo_height": "30",
-    "logo_text": "After the Demo"
+    "logo_text": "Operational Hazard"
   },
 
   "settings": {
@@ -24,7 +24,7 @@
 
   "params": {
     "contact_form_action": "#",
-    "copyright": "© Jake Walden · After the Demo"
+    "copyright": "© Jake Walden · Operational Hazard"
   },
 
   "navigation_button": {
@@ -36,6 +36,6 @@
   "metadata": {
     "meta_author": "Jake Walden",
     "meta_image": "/images/production.webp",
-    "meta_description": "Demos are cheap. Production is expensive. Jake Walden writes about what it takes to run, secure, and maintain the systems we build."
+    "meta_description": "Demos are cheap. Production is expensive. Field notes on platform engineering, AI, and the consequences of running what we build."
   }
 }
