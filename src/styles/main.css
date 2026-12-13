@@ -3,6 +3,7 @@
 @import "@fontsource-variable/figtree/wght-italic.css";
 @import "@fontsource-variable/fraunces/standard.css";
 @import "@fontsource-variable/fraunces/standard-italic.css";
+@import "@fontsource-variable/roboto-slab/index.css";
 @import "@fontsource-variable/jetbrains-mono/index.css";
 @plugin "@tailwindcss/forms";
 @plugin "@tailwindcss/typography";

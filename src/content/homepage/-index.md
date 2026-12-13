@@ -1,9 +1,9 @@
 ---
 # Banner
 banner:
-  title: "After the Demo"
-  content: "What happens when technology meets production."
-  image: "/images/server-room.webp"
+  title: "Under the YAML"
+  content: "What really happens in production."
+  image: "/images/platform-server.webp"
   button:
     enable: true
     label: "Read the latest"

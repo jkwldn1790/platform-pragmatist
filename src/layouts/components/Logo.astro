@@ -1,16 +1,20 @@
 ---
 import config from "@/config/config.json";
+const split = config.site.logo_text.lastIndexOf(" ") + 1;
 ---
 
 <a class="navbar-brand" href="/">
-  <svg viewBox="0 0 116 36" fill="currentColor" aria-hidden="true">
-    <path d="M1 8v20l21-10Z" />
-    <path
-      d="M28 18h21l4-4 4 9 7-19 7 28 6-14h38"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2.6"
-    />
+  <svg
+    viewBox="4 3 40 42"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="3"
+    aria-hidden="true"
+  >
+    <path d="M32 10H19v14h13M19 17H8v21h24M32 6h8v8h-8zM32 20h8v8h-8zM32 34h8v8h-8z" />
   </svg>
-  {config.site.logo_text}
+  <span>
+    {config.site.logo_text.slice(0, split)}
+    <span class="wordmark">{config.site.logo_text.slice(split)}</span>
+  </span>
 </a>

@@ -67,7 +67,7 @@ const headline = variant === "headline";
   </div>
   {headline && (
     <span class="text-primary text-3xl sm:text-5xl" aria-hidden="true">
-      ↗
+      →
     </span>
   )}
 </article>
@@ -108,12 +108,10 @@ const headline = variant === "headline";
     z-index: 1;
   }
   .headline .entry-art {
-    width: 17%;
-    border-right: 1px solid var(--color-outline);
-    padding-right: 2.5%;
+    width: 21%;
   }
   .headline :global(img) {
-    aspect-ratio: 1.6;
+    aspect-ratio: 2.1;
   }
   @media (width < 40rem) {
     .row {

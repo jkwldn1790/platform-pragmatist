@@ -9,6 +9,13 @@ const [lead, last] = [
   banner.title.slice(0, banner.title.lastIndexOf(" ")),
   banner.title.split(" ").pop(),
 ];
+const layers = [
+  { label: "Configuration (YAML)", x: 15, y: 13, line: "M15 13 Q22 13 26 16" },
+  { label: "Processors (CPU)", x: 12, y: 39, line: "M12 39 Q18 39 24 41" },
+  { label: "System board", x: 6, y: 52, line: "M6 52 Q12 52 17 56" },
+  { label: "Network cables", x: 95, y: 53, line: "M95 53 Q90 53 86 58" },
+  { label: "Rackmount chassis", x: 96, y: 79, line: "M96 79 L90 81" },
+];
 ---
 
 <Base>
@@ -20,10 +27,10 @@ const [lead, last] = [
         </a>
         <h1>
           {lead}{" "}
-          <em>
+          <span class="wordmark">
             {last}
             <span>.</span>
-          </em>
+          </span>
         </h1>
         <p>{banner.content}</p>
         {banner.button.enable && posts.length > 0 && (
@@ -32,24 +39,50 @@ const [lead, last] = [
           </a>
         )}
       </div>
-      <div class="cover-art">
-        <img
-          src={banner.image}
-          class="hidden dark:block"
-          width="1536"
-          height="1024"
-          fetchpriority="high"
-          alt=""
-        />
-        <img
-          src="/images/server-room-day.webp"
-          class="dark:hidden"
-          width="1536"
-          height="1024"
-          fetchpriority="high"
-          alt=""
-        />
-      </div>
+      <figure>
+        <div class="diagram">
+          <img
+            src={banner.image}
+            class="hidden dark:block"
+            width="1254"
+            height="1254"
+            fetchpriority="high"
+            alt="A Kubernetes configuration floats above the hardware that runs it."
+          />
+          <img
+            src="/images/platform-server-day.webp"
+            class="day dark:hidden"
+            width="1254"
+            height="1254"
+            fetchpriority="high"
+            alt="A Kubernetes configuration floats above the hardware that runs it."
+          />
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            {layers.map(({ x, y, line }, i) => (
+              <g>
+                <path d={line} />
+                <circle cx={x} cy={y} r="2.1" />
+                <text x={x} y={y + 0.95} text-anchor="middle">
+                  {i + 1}
+                </text>
+              </g>
+            ))}
+          </svg>
+        </div>
+        <figcaption>
+          <p>
+            <strong>Fig. 01</strong> Exploded view of a platform server.
+          </p>
+          <ol>
+            {layers.map(({ label }, i) => (
+              <li>
+                <span aria-hidden="true">{i + 1}</span>
+                {label}
+              </li>
+            ))}
+          </ol>
+        </figcaption>
+      </figure>
     </section>
     <section id="latest" tabindex="-1">
       <div class="latest-heading">
@@ -76,81 +109,156 @@ const [lead, last] = [
 </Base>
 <style>
   .cover {
-    position: relative;
-    isolation: isolate;
     display: grid;
     align-items: center;
-    padding-block: clamp(2rem, 4.3vw, 4.3rem);
+    gap: 1rem;
+    padding-top: 2rem;
+    font-family: var(--font-secondary);
   }
-  .cover-copy {
-    z-index: 1;
+  .cover-copy .kicker {
+    font-family: var(--font-primary);
+    font-weight: 750;
+    letter-spacing: 0.13em;
   }
   h1 {
-    font-size: clamp(4rem, 19vw, 9rem);
+    font-size: 19vw;
     font-weight: 600;
-    letter-spacing: -0.044em;
-    line-height: 0.94;
-    margin: 0.18em 0 0.23em;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin: 0.18em 0;
   }
-  em {
+  .wordmark {
     display: block;
-    font-weight: 650;
+    font-size: 1.06em;
+    letter-spacing: 0.045em;
   }
-  em span {
-    color: var(--color-sun);
+  .wordmark span {
+    font-family: var(--font-secondary);
+    font-weight: 700;
   }
-  :global(html:not(.dark)) em span {
-    color: #a7c500;
-  }
-  .cover p {
-    max-width: 27ch;
-    font-size: clamp(1.35rem, 2.4vw, 2.4rem);
-    font-weight: 550;
-    line-height: 1.21;
+  .cover-copy p {
+    font-size: clamp(1.24rem, 2vw, 2rem);
+    line-height: 1.35;
     text-wrap: balance;
   }
   .arrow-link {
-    margin-top: 1.2em;
-    font-size: clamp(1.15rem, 2vw, 1.9rem);
+    font-weight: 450;
+    margin-top: 1em;
+    font-size: clamp(1.15rem, 1.95vw, 1.9rem);
   }
-  .cover-art {
-    mask-image: linear-gradient(90deg, transparent, black 12% 94%, transparent);
-    margin-top: 1rem;
+  figure {
+    display: grid;
+    align-items: center;
+    min-width: 0;
   }
-  .cover-art img {
+  .diagram {
+    position: relative;
+  }
+  .diagram img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    mask-image: linear-gradient(transparent, black 7% 94%, transparent);
+    mask-image:
+      linear-gradient(to bottom, transparent, black 4% 96%, transparent),
+      linear-gradient(to right, transparent, black 4% 97%, transparent);
+    mask-composite: intersect;
+  }
+  .diagram img.day {
+    mix-blend-mode: multiply;
+    mask-image: none;
+  }
+  .diagram svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    fill: var(--color-body);
+    stroke: currentColor;
+    stroke-width: 0.26;
+  }
+  .diagram text {
+    fill: currentColor;
+    stroke: none;
+    font-size: 2.8px;
+    font-weight: 600;
+  }
+  figcaption {
+    font-size: clamp(0.92rem, 1.09vw, 1.13rem);
+    line-height: 1.25;
+  }
+  figcaption strong {
+    display: block;
+    font-size: 0.87em;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.5em;
+  }
+  figcaption p {
+    font-style: italic;
+    font-size: 1.12em;
+    border-bottom: 1px solid var(--color-outline);
+    padding-bottom: 0.8em;
+    margin-bottom: 0.8em;
+  }
+  ol {
+    display: grid;
+    gap: 1em;
+  }
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65em;
+  }
+  li span {
+    flex: none;
+    display: grid;
+    place-items: center;
+    border: 1px solid;
+    border-radius: 50%;
+    width: 1.45em;
+    aspect-ratio: 1;
   }
   .latest-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-block: 1px solid var(--color-outline);
-    padding-block: 1rem;
+    border-top: 1px solid var(--color-outline);
+    padding-top: 1rem;
     font-size: clamp(1rem, 1.7vw, 1.5rem);
   }
   .latest-heading h2 {
     font-size: clamp(1.55rem, 3.1vw, 3rem);
   }
   @media (min-width: 48rem) {
-    .cover-art {
-      position: absolute;
-      inset: 0 -2.5% 0 34%;
-      margin: 0;
-      mask-image: linear-gradient(
-        90deg,
-        transparent 2%,
-        black 21% 93%,
-        transparent
-      );
-    }
-    .cover-copy {
-      width: 44%;
+    .cover {
+      grid-template-columns: 40% 60%;
+      gap: 0;
+      padding-block: 1rem;
     }
     h1 {
-      font-size: min(9.45vw, 9rem);
+      font-size: min(9.25vw, 8.75rem);
+    }
+  }
+  @media (min-width: 68rem) {
+    .cover {
+      padding: 0;
+    }
+    figure {
+      grid-template-columns: 79% 21%;
+    }
+    figcaption {
+      align-self: start;
+      margin-top: 32%;
+    }
+  }
+  @media (max-width: 67.999rem) {
+    figcaption {
+      margin-bottom: 1.4rem;
+    }
+    figcaption strong {
+      display: inline;
+      margin-right: 0.5rem;
+    }
+    ol {
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7rem;
     }
   }
 </style>

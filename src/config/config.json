@@ -1,22 +1,22 @@
 {
   "site": {
-    "title": "After the Demo",
+    "title": "Under the YAML",
     "base_url": "https://platform-pragmatist.netlify.app",
     "base_path": "/",
     "trailing_slash": false,
-    "favicon": "/images/pulse.svg",
+    "favicon": "/images/indent.svg",
     "logo": "",
     "logo_darkmode": "",
     "logo_width": "150",
     "logo_height": "30",
-    "logo_text": "After the Demo"
+    "logo_text": "Under the YAML"
   },
 
   "settings": {
     "search": true,
     "sticky_header": true,
     "theme_switcher": true,
-    "default_theme": "system",
+    "default_theme": "dark",
     "pagination": 2,
     "summary_length": 200,
     "blog_folder": "blog"
@@ -24,7 +24,7 @@
 
   "params": {
     "contact_form_action": "#",
-    "copyright": "© Jake Walden · After the Demo"
+    "copyright": "© Jake Walden · Under the YAML"
   },
 
   "navigation_button": {
@@ -35,7 +35,7 @@
 
   "metadata": {
     "meta_author": "Jake Walden",
-    "meta_image": "/images/server-room.webp",
-    "meta_description": "What happens when technology meets production. Field notes on platform engineering, Kubernetes, and reliability by Jake Walden."
+    "meta_image": "/images/platform-server.webp",
+    "meta_description": "What really happens in production. Field notes on platform engineering, Kubernetes, and reliability by Jake Walden."
   }
 }
