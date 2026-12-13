@@ -1,5 +1,5 @@
 import searchData from "../../../.json/search.json";
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { FiSearch, FiX } from "react-icons/fi";
 import SearchResult from "./SearchResult";
 
@@ -49,6 +49,12 @@ export default function SearchModal() {
         if (event.target === event.currentTarget) dialog.current?.close();
       }}
       onKeyDown={(event) => {
+        // A populated search input otherwise consumes Escape to clear its value.
+        if (event.key === "Escape") {
+          event.preventDefault();
+          event.currentTarget.close();
+          return;
+        }
         const links = Array.from(event.currentTarget.querySelectorAll("a"));
         if (event.key === "Enter" && event.target === input.current) {
           links[0]?.click();

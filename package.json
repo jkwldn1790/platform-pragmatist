@@ -10,7 +10,8 @@
     "generate": "node scripts/themeGenerator.js && node scripts/jsonGenerator.js",
     "dev": "npm run generate && astro dev",
     "build": "npm run generate && astro build",
-    "check": "npm run generate && astro check",
+    "check": "npm run generate && astro check && tsc --noEmit",
+    "test": "npm run build && playwright test",
     "preview": "astro preview",
     "format": "prettier -w ./src",
     "generate-json": "node scripts/jsonGenerator.js",
@@ -35,6 +36,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0",
     "@tailwindcss/forms": "0.5.11",
     "@tailwindcss/typography": "0.5.20",
     "@tailwindcss/vite": "4.3.5",

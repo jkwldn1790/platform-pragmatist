@@ -1,6 +1,6 @@
-# Platform Pragmatist
+# After the Demo
 
-Platform Pragmatist is [Jake Walden’s](src/content/about/-index.md) engineering blog about running Kubernetes fleets, keeping services reliable, and leading the teams that build internal platforms. Jake writes about how platform decisions affect the engineers who use them and the teams on call when something breaks.
+After the Demo is [Jake Walden’s](src/content/about/-index.md) engineering blog about running Kubernetes fleets, keeping services reliable, and leading the teams that build internal platforms. Jake writes about how platform decisions affect the engineers who use them and the teams on call when something breaks.
 
 This repository contains the articles, the site that renders them, and the configuration for serving it on Netlify or in Docker. Astro builds Markdown and MDX into static HTML. Tailwind CSS handles styling, and React powers interactive features such as search. The browser searches a generated index, so the site needs no database or search service.
 
@@ -62,6 +62,24 @@ The [content schemas](src/content.config.ts) define the available fields. Import
 
 The dev server watches the theme settings. Edit the source files directly and let the [theme generator](scripts/themeGenerator.js) and [search index generator](scripts/jsonGenerator.js) regenerate `src/styles/generated-theme.css` and `.json/`.
 
+## Test the site
+
+After `make install`, run `make test-install` once to download Playwright’s Chromium headless shell. Repeat after updating Playwright. On a minimal Linux installation, use `npx playwright install --with-deps chromium --only-shell` to include system libraries.
+
+| Command | Coverage |
+| --- | --- |
+| `make test` or `npm test` | Build and run the complete local suite |
+| `make test-e2e` | Navigation, keyboard search, theme persistence, article controls and 404 recovery |
+| `make test-accessibility` | Axe WCAG A and AA checks through 2.2 and horizontal overflow checks in both themes |
+| `make test-links` | Local routes, fragments, linked assets, empty links and sharing URLs |
+| `make test-links-external` | Also request external destinations and report blocked or rate-limited checks as unverified |
+
+Each target builds the site and starts its own temporary preview on `127.0.0.1:4333`. Leave that port free. You can keep the development server running. Run `make verify test` to share one build across the security and browser checks.
+
+[Playwright](playwright.config.ts) runs desktop and mobile Chromium against the built site. Accessibility and link tests discover every HTML page in `dist/`. The [interaction tests](tests/e2e.spec.ts) use the Fleet Management article for search, section navigation and code copying. Update those examples if you rename or remove that post. Use the trace command printed on a failed test to inspect it locally.
+
+The local suite blocks third-party media requests. External checks validate share link parameters locally without opening sharing dialogs. Automated accessibility checks still need manual keyboard and screen reader review.
+
 ## Verify and deploy
 
 Run `make verify` before publishing. It audits npm dependencies, checks Astro and TypeScript, builds the site into `dist/`, and [checks each page’s content security policy and the deployment headers](scripts/check-security.mjs). Commit `package-lock.json` with dependency changes.
@@ -70,7 +88,7 @@ Run `make verify` before publishing. It audits npm dependencies, checks Astro an
 
 **Docker** uses a [multi-stage build](Dockerfile) to serve the same static output with [Nginx](config/nginx/nginx.conf). Run `make docker-run` to preview it at [localhost:3000](http://localhost:3000). Press Ctrl+C to stop it. The container runs as a non-root user on port 8080. Terminate TLS at the reverse proxy or hosting provider.
 
-The [GitHub Actions workflow](.github/workflows/security.yml) runs the site checks and tests the Nginx configuration on pull requests, pushes to `main`, and a weekly schedule. Run `make docker-scan` separately with Docker and Trivy installed to rebuild and scan the runtime image.
+The [GitHub Actions workflow](.github/workflows/security.yml) runs the site checks, local browser suite and Nginx configuration test on pull requests, pushes to `main`, and a weekly schedule. Weekly and manually triggered runs also check external links. Run `make docker-scan` separately with Docker and Trivy installed to rebuild and scan the runtime image.
 
 ## Credits and license
 

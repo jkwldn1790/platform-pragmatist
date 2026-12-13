@@ -137,5 +137,21 @@ const { title, meta_title, description, image, noindex, canonical } =
       <slot />
     </main>
     <Footer />
+    <script>
+      // Give keyboard users a tab stop only when a code block scrolls.
+      const blocks = document.querySelectorAll<HTMLElement>(".content pre");
+      if (blocks.length) {
+        const observer = new ResizeObserver((entries) => {
+          for (const { target } of entries) {
+            if (target.scrollWidth > target.clientWidth) {
+              target.setAttribute("tabindex", "0");
+            } else {
+              target.removeAttribute("tabindex");
+            }
+          }
+        });
+        blocks.forEach((block) => observer.observe(block));
+      }
+    </script>
   </body>
 </html>

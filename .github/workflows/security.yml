@@ -1,4 +1,4 @@
-name: Security and build
+name: Security, build and site tests
 on:
   pull_request:
   push:
@@ -23,11 +23,12 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci --ignore-scripts
-      - run: npm audit --audit-level=low
-      - run: npm run check
-      - run: npm run build
-      - run: node scripts/check-security.mjs
+      - run: npx playwright install --with-deps chromium --only-shell
+      - run: make verify test
       - name: Verify container
         run: |
           docker build -t platform-pragmatist .
           docker run --rm --read-only --tmpfs /tmp --cap-drop=ALL platform-pragmatist -t
+      - name: Check external links
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: CHECK_EXTERNAL=1 npx playwright test links.spec.ts

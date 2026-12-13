@@ -6,16 +6,18 @@ ifneq ($(wildcard $(NODE_BIN)/node),)
 export PATH := $(NODE_BIN):$(PATH)
 endif
 
+PLAYWRIGHT := ./node_modules/.bin/playwright
 ASTRO := ./node_modules/.bin/astro
 PREVIEW_PORT ?= 4322
 
 # Astro check and build both write generated files. Restart must stop first.
 .NOTPARALLEL:
+.PHONY: test-install test test-e2e test-accessibility test-links test-links-external
 .PHONY: help install start dev stop restart status logs preview preview-stop \
         preview-status check build audit verify format docker-build docker-run docker-scan
 
 help: ## List available commands
-	@awk 'BEGIN {print "Platform Pragmatist\n"} /^[a-z-]+:.*## / {split($$0, a, "## "); sub(/:.*/, "", $$0); printf "  make %-16s %s\n", $$0, a[2]}' $(MAKEFILE_LIST)
+	@awk 'BEGIN {print "After the Demo\n"} /^[a-z0-9-]+:.*## / {split($$0, a, "## "); sub(/:.*/, "", $$0); printf "  make %-21s %s\n", $$0, a[2]}' $(MAKEFILE_LIST)
 
 install: ## Install locked dependencies
 	npm ci
@@ -45,7 +47,7 @@ preview-stop: ## Stop the preview server
 preview-status: ## Show preview server status and URL
 	$(ASTRO) preview status
 
-check: ## Run Astro diagnostics
+check: ## Run Astro diagnostics and TypeScript checks
 	npm run check
 
 build: ## Build the static site in dist/
@@ -56,6 +58,24 @@ audit: ## Check all dependencies for known vulnerabilities
 
 verify: audit check build ## Audit, check, build, and verify security policies
 	node scripts/check-security.mjs
+
+test-install: ## Install the Chromium headless shell for Playwright
+	$(PLAYWRIGHT) install chromium --only-shell
+
+test: build ## Run all local browser, accessibility and link tests
+	$(PLAYWRIGHT) test
+
+test-e2e: build ## Test desktop and mobile user journeys
+	$(PLAYWRIGHT) test e2e.spec.ts
+
+test-accessibility: build ## Run axe in both themes on all generated pages
+	$(PLAYWRIGHT) test accessibility.spec.ts
+
+test-links: build ## Check local links, fragments and assets
+	$(PLAYWRIGHT) test links.spec.ts
+
+test-links-external: build ## Also request third-party destinations (requires network)
+	CHECK_EXTERNAL=1 $(PLAYWRIGHT) test links.spec.ts
 
 format: ## Rewrite source files with Prettier
 	npm run format

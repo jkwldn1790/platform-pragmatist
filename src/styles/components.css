@@ -195,7 +195,7 @@
 
   /* shortcode buttons keep their own colours inside prose */
   a.btn-primary {
-    @apply text-ink no-underline;
+    @apply text-body no-underline;
   }
   a.btn-outline-primary {
     @apply text-text-dark no-underline;
