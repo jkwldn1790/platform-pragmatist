@@ -1,7 +1,7 @@
 ---
 # Banner
 banner:
-  title: "Engineering is a distributed problem."
+  title: "Desired state meets actual experience."
   content: "AI can build a demo before lunch. Keeping it running for years takes experience. I write about CNCF projects, Kubernetes, and the teams that run platforms in production."
   image: "/images/production.webp"
   button:

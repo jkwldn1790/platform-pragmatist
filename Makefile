@@ -17,7 +17,7 @@ PREVIEW_PORT ?= 4322
         preview-status check build audit verify format docker-build docker-run docker-scan
 
 help: ## List available commands
-	@awk 'BEGIN {print "Eventually Consistent\n"} /^[a-z0-9-]+:.*## / {split($$0, a, "## "); sub(/:.*/, "", $$0); printf "  make %-21s %s\n", $$0, a[2]}' $(MAKEFILE_LIST)
+	@awk 'BEGIN {print "Mostly Declarative\n"} /^[a-z0-9-]+:.*## / {split($$0, a, "## "); sub(/:.*/, "", $$0); printf "  make %-21s %s\n", $$0, a[2]}' $(MAKEFILE_LIST)
 
 install: ## Install locked dependencies
 	npm ci

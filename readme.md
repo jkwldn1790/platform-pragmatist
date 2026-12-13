@@ -1,6 +1,6 @@
-# Eventually Consistent
+# Mostly Declarative
 
-Eventually Consistent is [Jake Walden’s](src/content/about/-index.md) engineering blog about running Kubernetes fleets, keeping services reliable, and leading the teams that build internal platforms. Jake writes about how platform decisions affect the engineers who use them and the teams on call when something breaks.
+Mostly Declarative is [Jake Walden’s](src/content/about/-index.md) engineering blog about running Kubernetes fleets, keeping services reliable, and leading the teams that build internal platforms. Jake writes about how platform decisions affect the engineers who use them and the teams on call when something breaks.
 
 This repository contains the articles, the site that renders them, and the configuration for serving it on Netlify or in Docker. Astro builds Markdown and MDX into static HTML. Tailwind CSS handles styling, and React powers interactive features such as search. The browser searches a generated index, so the site needs no database or search service.
 
@@ -84,7 +84,7 @@ The local suite blocks third-party media requests. External checks validate shar
 
 Run `make verify` before publishing. It audits npm dependencies, checks Astro and TypeScript, builds the site into `dist/`, and [checks each page’s content security policy and the deployment headers](scripts/check-security.mjs). Commit `package-lock.json` with dependency changes.
 
-**Netlify** uses [netlify.toml](netlify.toml) to install locked dependencies, run the build, and publish `dist/`. Before launch, configure `opshazard.io` as the primary domain to match `site.base_url` in [the site settings](src/config/config.json). The contact form action is still `#`, so it has no submission backend.
+**Netlify** uses [netlify.toml](netlify.toml) to install locked dependencies, run the build, and publish `dist/`. Before launch, configure `mostlydeclarative.com` as the primary domain to match `site.base_url` in [the site settings](src/config/config.json). The contact form action is still `#`, so it has no submission backend.
 
 **Docker** uses a [multi-stage build](Dockerfile) to serve the same static output with [Nginx](config/nginx/nginx.conf). Run `make docker-run` to preview it at [localhost:3000](http://localhost:3000). Press Ctrl+C to stop it. The container runs as a non-root user on port 8080. Terminate TLS at the reverse proxy or hosting provider.
 

@@ -1,7 +1,7 @@
 ---
 title: "Hey, I’m Jake"
-meta_title: "About Jake Walden | Eventually Consistent"
-description: "Meet Jake Walden, the platform engineering leader behind Eventually Consistent."
+meta_title: "About Jake Walden | Mostly Declarative"
+description: "Meet Jake Walden, the platform engineering leader behind Mostly Declarative."
 image: "/images/jake-collage.webp"
 draft: false
 intro: "I’m Jake Walden, a technology leader and platform engineer. When a demo ends, I want to know who’s on call, what breaks first, and how we’ll fix it."
@@ -11,11 +11,13 @@ intro: "I’m Jake Walden, a technology leader and platform engineer. When a dem
 
 I lead a technology organization responsible for a large fleet of Kubernetes clusters. We help developers ship software while meeting strict requirements for uptime, security, and compliance. I take pride in splitting my time between setting the direction of the platform and helping the people who build it grow.
 
-## Why Eventually Consistent?
+## Why Mostly Declarative?
 
-In an eventually consistent system, two replicas can disagree for a while. If writes stop and updates reach every replica, they’ll agree. On a platform team, we rarely get the luxury of waiting for the writes to stop.
+In Kubernetes, I can write `replicas: 3` and let a controller do the work of keeping three copies of a service running. That’s the declarative part.
 
-Take a Kubernetes upgrade. The dashboard says the rollout succeeded, the on-call engineer sees a spike in retries, and a developer wants to know why their build takes twice as long. I’m interested in how we put those views together and decide whether to keep rolling out or roll back.
+Why three? What happens when a node goes down during a rollout? Can the two remaining replicas handle Monday morning traffic? Those answers come from load tests, incident reviews, and conversations with the people who know the service.
+
+That’s where the *mostly* comes in. I have strong opinions about how to run a platform, and I’ve changed plenty of them after seeing what happens in production.
 
 ## What I write about
 

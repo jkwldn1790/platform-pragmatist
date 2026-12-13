@@ -6,8 +6,7 @@ import { sortByDate } from "@/lib/utils/sortFunctions";
 const { banner } = (await getListPage("homepage", "-index")).data;
 const posts = sortByDate(await getSinglePage("blog")).slice(0, 3);
 const latest = posts[0];
-const words = banner.title.split(" ");
-const emphasis = words.length - 2;
+const emphasis = banner.title.lastIndexOf(" ") + 1;
 ---
 
 <Base>
@@ -18,9 +17,8 @@ const emphasis = words.length - 2;
           Field notes by Jake Walden
         </a>
         <h1>
-          {words.slice(0, emphasis).join(" ")}
-          <span>{words[emphasis]}</span>
-          {words.at(-1)}
+          {banner.title.slice(0, emphasis)}
+          <span>{banner.title.slice(emphasis)}</span>
         </h1>
         <p>{banner.content}</p>
         {banner.button.enable && latest && (
@@ -74,7 +72,7 @@ const emphasis = words.length - 2;
   }
   h1 {
     font-size: min(12.2vw, 6rem);
-    text-wrap: initial;
+    text-wrap: balance;
     line-height: 1.04;
     margin: 0.24em 0;
     letter-spacing: -0.01em;
