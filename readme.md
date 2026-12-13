@@ -89,6 +89,7 @@ Open [localhost:4321](http://localhost:4321). The server runs in the background.
 | `make preview-stop` | Stop the preview |
 | `make verify` | Run the security and build checks below |
 | `make docker-run` | Build and serve the container on port 3000 |
+| `make docker-scan` | Rebuild the local image and fail on Trivy findings (requires Trivy) |
 
 ### Security checks and production build
 

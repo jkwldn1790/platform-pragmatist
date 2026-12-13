@@ -12,7 +12,7 @@ PREVIEW_PORT ?= 4322
 # Astro check and build both write generated files. Restart must stop first.
 .NOTPARALLEL:
 .PHONY: help install start dev stop restart status logs preview preview-stop \
-        preview-status check build audit verify format docker-build docker-run
+        preview-status check build audit verify format docker-build docker-run docker-scan
 
 help: ## List available commands
 	@awk 'BEGIN {print "Platform Pragmatist\n"} /^[a-z-]+:.*## / {split($$0, a, "## "); sub(/:.*/, "", $$0); printf "  make %-16s %s\n", $$0, a[2]}' $(MAKEFILE_LIST)
@@ -65,3 +65,6 @@ docker-build: ## Build the local container image
 
 docker-run: docker-build ## Build and serve the container on localhost:3000 (Ctrl+C to stop)
 	docker run --rm --read-only --tmpfs /tmp --cap-drop=ALL --security-opt=no-new-privileges -p 127.0.0.1:3000:8080 platform-pragmatist
+
+docker-scan: docker-build ## Scan the rebuilt runtime image with Trivy
+	trivy image --image-src docker --exit-code 1 platform-pragmatist:latest

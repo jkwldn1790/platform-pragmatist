@@ -9,6 +9,8 @@ COPY public/ public/
 RUN npm run build
 
 FROM nginx:stable-alpine@sha256:f0727776f9401cbf050049551a438f4a5343b007220b14c9432af54a0bb9a849
+# Apply Alpine security fixes released since the pinned Nginx image.
+RUN apk upgrade --no-cache busybox busybox-binsh ssl_client zlib
 COPY config/nginx/nginx.conf /etc/nginx/nginx.conf
 COPY --from=build /app/dist /srv/site
 USER nginx
