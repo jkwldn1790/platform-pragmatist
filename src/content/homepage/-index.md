@@ -3,10 +3,10 @@
 banner:
   title: "After the Demo"
   content: "What happens when technology meets production."
-  image: "/images/server-room.webp"
+  image: "/images/behind-screen.webp"
   button:
     enable: true
-    label: "Read the latest"
+    label: "Latest writing"
     link: "#latest"
 
 # Features

@@ -12,45 +12,45 @@ const [lead, last] = [
 ---
 
 <Base>
-  <div class="container">
-    <section class="cover">
-      <div class="cover-copy">
-        <a class="kicker hover:underline" href="/about">
-          Field notes by Jake Walden
+  <section class="bg-surface">
+    <div class="container cover">
+      <div>
+        <a class="byline" href="/about">
+          <img src="/images/jake-headshot.jpeg" alt="" width="48" height="48" />
+          By Jake Walden
         </a>
         <h1>
           {lead}{" "}
-          <em>
+          <span>
             {last}
-            <span>.</span>
-          </em>
+            <svg viewBox="0 0 300 20" aria-hidden="true">
+              <path
+                d="M6 15Q163 -5 294 11"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="9"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
         </h1>
         <p>{banner.content}</p>
         {banner.button.enable && posts.length > 0 && (
-          <a class="arrow-link" href={banner.button.link}>
+          <a class="latest-link" href={banner.button.link}>
             {banner.button.label} <span aria-hidden="true">↓</span>
           </a>
         )}
       </div>
-      <div class="cover-art">
-        <img
-          src={banner.image}
-          class="hidden dark:block"
-          width="1536"
-          height="1024"
-          fetchpriority="high"
-          alt=""
-        />
-        <img
-          src="/images/server-room-day.webp"
-          class="dark:hidden"
-          width="1536"
-          height="1024"
-          fetchpriority="high"
-          alt=""
-        />
-      </div>
-    </section>
+      <img
+        src={banner.image}
+        width="1448"
+        height="1086"
+        fetchpriority="high"
+        alt="An open retro monitor reveals a tangle of cables connected to three servers."
+      />
+    </div>
+  </section>
+  <div class="container">
     <section id="latest" tabindex="-1">
       <div class="latest-heading">
         <h2>Latest writing</h2>
@@ -76,81 +76,93 @@ const [lead, last] = [
 </Base>
 <style>
   .cover {
-    position: relative;
-    isolation: isolate;
     display: grid;
     align-items: center;
-    padding-block: clamp(2rem, 4.3vw, 4.3rem);
+    gap: 1.5rem;
+    padding-block: clamp(1.5rem, 3vw, 3rem);
+    color: var(--color-text-dark);
   }
-  .cover-copy {
-    z-index: 1;
+  .cover > img {
+    width: 100%;
+  }
+  .byline,
+  .latest-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7em;
+    font-size: clamp(1rem, 1.55vw, 1.5rem);
+    font-weight: 800;
+  }
+  .byline:hover {
+    text-decoration: underline;
+  }
+  .byline img {
+    width: 2.3em;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--color-ink);
   }
   h1 {
-    font-size: clamp(4rem, 19vw, 9rem);
-    font-weight: 600;
-    letter-spacing: -0.044em;
-    line-height: 0.94;
-    margin: 0.18em 0 0.23em;
+    font-size: min(20vw, 7rem);
+    font-weight: 900;
+    letter-spacing: -0.045em;
+    line-height: 0.88;
+    margin: 0.22em 0 0.24em;
   }
-  em {
+  h1 span {
     display: block;
-    font-weight: 650;
+    width: fit-content;
+    position: relative;
   }
-  em span {
-    color: var(--color-sun);
-  }
-  :global(html:not(.dark)) em span {
-    color: #a7c500;
+  h1 svg {
+    position: absolute;
+    width: 85%;
+    right: -5%;
+    top: 99%;
+    color: var(--color-tangerine);
   }
   .cover p {
-    max-width: 27ch;
-    font-size: clamp(1.35rem, 2.4vw, 2.4rem);
-    font-weight: 550;
-    line-height: 1.21;
-    text-wrap: balance;
+    max-width: 22em;
+    font-size: clamp(1.25rem, 1.92vw, 1.9rem);
+    line-height: 1.19;
+    font-weight: 500;
+    text-wrap: pretty;
   }
-  .arrow-link {
-    margin-top: 1.2em;
-    font-size: clamp(1.15rem, 2vw, 1.9rem);
+  .latest-link {
+    margin-top: 1.3em;
+    padding: 0.55em 1.3em;
+    color: var(--color-ink);
+    background: var(--color-tangerine);
+    border-radius: 3em;
+    border: 2px solid;
+    box-shadow: 0.16em 0.17em;
   }
-  .cover-art {
-    mask-image: linear-gradient(90deg, transparent, black 12% 94%, transparent);
-    margin-top: 1rem;
+  .latest-link span {
+    font-size: 1.35em;
+    line-height: 1;
   }
-  .cover-art img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    mask-image: linear-gradient(transparent, black 7% 94%, transparent);
+  .latest-link:hover {
+    background: var(--color-sun);
   }
   .latest-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-block: 1px solid var(--color-outline);
-    padding-block: 1rem;
-    font-size: clamp(1rem, 1.7vw, 1.5rem);
+    padding-block: clamp(1.3rem, 2vw, 2rem);
+    font-size: clamp(1rem, 1.6vw, 1.5rem);
   }
   .latest-heading h2 {
-    font-size: clamp(1.55rem, 3.1vw, 3rem);
+    font-size: clamp(1.6rem, 3.15vw, 3rem);
   }
   @media (min-width: 48rem) {
-    .cover-art {
-      position: absolute;
-      inset: 0 -2.5% 0 34%;
-      margin: 0;
-      mask-image: linear-gradient(
-        90deg,
-        transparent 2%,
-        black 21% 93%,
-        transparent
-      );
-    }
-    .cover-copy {
-      width: 44%;
+    .cover {
+      grid-template-columns: 43% 55%;
+      gap: 2%;
+      padding-block: clamp(1rem, 1.55vw, 1.6rem) clamp(1.6rem, 2vw, 2rem);
     }
     h1 {
-      font-size: min(9.45vw, 9rem);
+      font-size: min(8.3vw, 7.85rem);
     }
   }
 </style>

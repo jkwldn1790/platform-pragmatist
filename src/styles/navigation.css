@@ -1,31 +1,31 @@
 .header {
-  @apply bg-body;
+  @apply bg-surface;
 }
 .navbar {
-  @apply flex flex-wrap items-center border-b border-outline py-3;
+  @apply flex flex-wrap items-center py-4;
   gap: clamp(0.25rem, 1.5vw, 1.5rem);
 }
 .navbar-brand {
-  @apply inline-flex items-center font-secondary font-bold tracking-tight text-text-dark;
-  font-size: clamp(1.15rem, 2.65vw, 2.65rem);
+  @apply inline-flex items-center font-secondary font-black tracking-tight text-text-dark;
+  font-size: clamp(1.15rem, 2.2vw, 2.65rem);
   letter-spacing: -0.035em;
   gap: 0.32em;
   line-height: 1.2;
   margin-right: auto;
   svg {
-    width: 2.78em;
-    color: var(--color-primary);
+    width: 1.99em;
+    color: var(--color-text-dark);
   }
 }
 #nav-menu {
   @apply flex items-center gap-8;
 }
 .nav-link {
-  @apply block py-2 font-semibold text-text-dark hover:text-primary;
+  @apply block py-2 font-bold text-text-dark hover:text-primary;
   font-size: clamp(1.1rem, 1.65vw, 1.45rem);
 }
 .nav-link[aria-current] {
-  @apply underline decoration-primary decoration-2 underline-offset-8;
+  @apply underline decoration-tangerine decoration-4 underline-offset-8;
 }
 .icon-button {
   @apply flex size-10 cursor-pointer items-center justify-center text-2xl text-text-dark hover:text-primary;

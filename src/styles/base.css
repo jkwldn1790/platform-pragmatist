@@ -8,7 +8,7 @@ h3,
 h4,
 h5,
 h6 {
-  @apply font-secondary text-text-dark leading-tight font-bold tracking-tight text-balance;
+  @apply font-secondary text-text-dark leading-tight font-black tracking-[-0.03em] text-balance;
 }
 
 h1,

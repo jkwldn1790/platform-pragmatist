@@ -20,9 +20,9 @@ const { title, description, meta_title, image, intro } = about.data;
       {image && (
         <img
           src={image}
-          alt="Engraved portrait of Jake Walden"
-          width="960"
-          height="1200"
+          alt="Jake Walden"
+          width="400"
+          height="382"
           fetchpriority="high"
         />
       )}
@@ -77,7 +77,10 @@ const { title, description, meta_title, image, intro } = about.data;
   }
   aside img {
     width: 30%;
-    aspect-ratio: 4/5;
+    aspect-ratio: 1;
+    border: 3px solid var(--color-ink);
+    border-radius: 50%;
+    box-shadow: 5px 6px var(--color-mint);
     object-fit: cover;
   }
   aside p {
@@ -112,7 +115,7 @@ const { title, description, meta_title, image, intro } = about.data;
       display: block;
     }
     aside img {
-      width: 100%;
+      width: min(100%, 400px);
       margin-bottom: 1.2rem;
     }
     h1 {

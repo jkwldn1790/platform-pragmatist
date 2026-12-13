@@ -2,7 +2,7 @@
 title: "Hey, I’m Jake"
 meta_title: "About Jake Walden | After the Demo"
 description: "Meet Jake Walden, the platform engineering leader behind After the Demo."
-image: "/images/jake.webp"
+image: "/images/jake-headshot.jpeg"
 draft: false
 intro: "I’m Jake Walden, a technology leader and platform engineer. When I look at a new tool, I ask what gets easier for the engineers using it?"
 ---

@@ -4,7 +4,7 @@
     "base_url": "https://platform-pragmatist.netlify.app",
     "base_path": "/",
     "trailing_slash": false,
-    "favicon": "/images/pulse.svg",
+    "favicon": "/images/play.svg",
     "logo": "",
     "logo_darkmode": "",
     "logo_width": "150",
@@ -16,7 +16,7 @@
     "search": true,
     "sticky_header": true,
     "theme_switcher": true,
-    "default_theme": "system",
+    "default_theme": "light",
     "pagination": 2,
     "summary_length": 200,
     "blog_folder": "blog"
@@ -35,7 +35,7 @@
 
   "metadata": {
     "meta_author": "Jake Walden",
-    "meta_image": "/images/server-room.webp",
+    "meta_image": "/images/behind-screen.webp",
     "meta_description": "What happens when technology meets production. Field notes on platform engineering, Kubernetes, and reliability by Jake Walden."
   }
 }

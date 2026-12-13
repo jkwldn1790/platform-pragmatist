@@ -217,7 +217,7 @@
 .code-tools button { @apply text-primary hover:underline; }
 .content .code-tools + pre {margin-top:0; border-radius:0 0 .375rem .375rem;}
 .content pre code.language-shell::before {content:"$ ";color:var(--color-sun);}
-html:not(.dark) img:is([src*="everest"],[src$="rollout.svg"]) {
+html:not(.dark) img[src$="rollout.svg"] {
   filter: invert(1) hue-rotate(180deg) saturate(.72);
   mix-blend-mode: multiply;
 }
