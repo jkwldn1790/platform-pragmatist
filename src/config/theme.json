@@ -2,42 +2,42 @@
   "colors": {
     "default": {
       "theme_color": {
-        "primary": "#b33706",
-        "body": "#ffffff",
-        "surface": "#fff6e7",
-        "border": "#b9b8cb",
-        "light": "#f5efe7",
-        "dark": "#111041",
-        "outline": "#111041",
-        "shadow": "#111041",
-        "ink": "#111041",
-        "cream": "#fff6e7",
-        "tangerine": "#ff792e",
-        "mint": "#66edcc",
-        "sun": "#ffcc42",
-        "lilac": "#b3a5ff"
+        "primary": "#99400e",
+        "body": "#fff5da",
+        "surface": "#e4efdf",
+        "border": "#a3ae97",
+        "light": "#f7eccc",
+        "dark": "#06382b",
+        "outline": "#0a3a2c",
+        "shadow": "#143628",
+        "ink": "#09352b",
+        "cream": "#fff5da",
+        "tangerine": "#d75711",
+        "mint": "#96dcc2",
+        "sun": "#ffb96f",
+        "lilac": "#d8e8db"
       },
       "text_color": {
-        "text": "#181848",
-        "text_dark": "#111041",
-        "text_light": "#505071"
+        "text": "#11382e",
+        "text_dark": "#053527",
+        "text_light": "#39584b"
       }
     },
     "darkmode": {
       "theme_color": {
-        "primary": "#ffab71",
-        "body": "#11102e",
-        "surface": "#1d1d44",
-        "border": "#66678a",
-        "light": "#242449",
-        "dark": "#fff6e7",
-        "outline": "#e6defe",
-        "shadow": "#07061e"
+        "primary": "#ffad72",
+        "body": "#102920",
+        "surface": "#183d33",
+        "border": "#577c6a",
+        "light": "#1a392f",
+        "dark": "#fff5da",
+        "outline": "#b3c7b4",
+        "shadow": "#051f1a"
       },
       "text_color": {
-        "text": "#f6f3ff",
-        "text_dark": "#fff6e7",
-        "text_light": "#c3c2de"
+        "text": "#f5efdb",
+        "text_dark": "#fff5da",
+        "text_light": "#c4d6c8"
       }
     }
   },
@@ -45,8 +45,8 @@
     "font_family": {
       "primary": "Figtree Variable",
       "primary_type": "sans-serif",
-      "secondary": "Figtree Variable",
-      "secondary_type": "sans-serif",
+      "secondary": "Fraunces Variable",
+      "secondary_type": "serif",
       "mono": "JetBrains Mono Variable",
       "mono_type": "monospace"
     },

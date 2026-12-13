@@ -6,40 +6,40 @@
 
 @theme {
   /* === Colors === */
-  --color-primary: #b33706;
-  --color-body: #ffffff;
-  --color-surface: #fff6e7;
-  --color-border: #b9b8cb;
-  --color-light: #f5efe7;
-  --color-dark: #111041;
-  --color-outline: #111041;
-  --color-shadow: #111041;
-  --color-ink: #111041;
-  --color-cream: #fff6e7;
-  --color-tangerine: #ff792e;
-  --color-mint: #66edcc;
-  --color-sun: #ffcc42;
-  --color-lilac: #b3a5ff;
-  --color-text: #181848;
-  --color-text-dark: #111041;
-  --color-text-light: #505071;
+  --color-primary: #99400e;
+  --color-body: #fff5da;
+  --color-surface: #e4efdf;
+  --color-border: #a3ae97;
+  --color-light: #f7eccc;
+  --color-dark: #06382b;
+  --color-outline: #0a3a2c;
+  --color-shadow: #143628;
+  --color-ink: #09352b;
+  --color-cream: #fff5da;
+  --color-tangerine: #d75711;
+  --color-mint: #96dcc2;
+  --color-sun: #ffb96f;
+  --color-lilac: #d8e8db;
+  --color-text: #11382e;
+  --color-text-dark: #053527;
+  --color-text-light: #39584b;
 
   /* === Darkmode Colors === */
-  --color-darkmode-primary: #ffab71;
-  --color-darkmode-body: #11102e;
-  --color-darkmode-surface: #1d1d44;
-  --color-darkmode-border: #66678a;
-  --color-darkmode-light: #242449;
-  --color-darkmode-dark: #fff6e7;
-  --color-darkmode-outline: #e6defe;
-  --color-darkmode-shadow: #07061e;
-  --color-darkmode-text: #f6f3ff;
-  --color-darkmode-text-dark: #fff6e7;
-  --color-darkmode-text-light: #c3c2de;
+  --color-darkmode-primary: #ffad72;
+  --color-darkmode-body: #102920;
+  --color-darkmode-surface: #183d33;
+  --color-darkmode-border: #577c6a;
+  --color-darkmode-light: #1a392f;
+  --color-darkmode-dark: #fff5da;
+  --color-darkmode-outline: #b3c7b4;
+  --color-darkmode-shadow: #051f1a;
+  --color-darkmode-text: #f5efdb;
+  --color-darkmode-text-dark: #fff5da;
+  --color-darkmode-text-light: #c4d6c8;
 
   /* === Font Families === */
   --font-primary: "Figtree Variable", sans-serif;
-  --font-secondary: "Figtree Variable", sans-serif;
+  --font-secondary: "Fraunces Variable", serif;
   --font-mono: "JetBrains Mono Variable", monospace;
 
   /* === Font Sizes === */

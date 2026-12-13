@@ -1,3 +1,9 @@
+body, .header, .paper {
+  background-image: url("/images/grain.svg");
+}
+h1, h2, h3, .navbar-brand {
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 72;
+}
 body {
   @apply bg-body font-primary text-text text-base leading-relaxed font-normal antialiased;
 }

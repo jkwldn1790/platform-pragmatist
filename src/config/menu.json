@@ -1,11 +1,7 @@
 {
   "main": [
     {
-      "name": "Home",
-      "url": "/"
-    },
-    {
-      "name": "Blog",
+      "name": "Writing",
       "url": "/blog"
     },
     {

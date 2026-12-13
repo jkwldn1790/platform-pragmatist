@@ -17,7 +17,7 @@ a.chip:hover {
   @apply inline-flex items-center gap-2 text-primary font-semibold underline underline-offset-8 decoration-1 hover:decoration-2;
 }
 .kicker {
-  @apply text-primary font-mono font-medium uppercase;
+  @apply text-text-dark font-bold uppercase;
   font-size: clamp(0.8rem, 1.35vw, 1.23rem);
-  letter-spacing: 0.055em;
+  letter-spacing: 0.16em;
 }

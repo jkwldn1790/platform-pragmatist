@@ -15,25 +15,25 @@ const { title, description, meta_title, image, intro } = about.data;
   description={description}
   image={image}
 >
-  <section class="container profile">
-    <aside>
+  <section class="paper bg-surface">
+    <div class="container profile">
       {image && (
         <img
           src={image}
+          width="1448"
+          height="1086"
           alt="Jake Walden"
-          width="400"
-          height="382"
           fetchpriority="high"
         />
       )}
       <div>
-        <p class="font-secondary text-text-dark font-bold tracking-tight">
-          Jake Walden
-        </p>
-        <ul class="flex flex-wrap gap-x-6 gap-y-3 mt-3">
+        <p class="kicker">About the author</p>
+        <h1>{title}.</h1>
+        <p>{intro}</p>
+        <ul class="flex gap-x-8 flex-wrap mt-6">
           {social.main.map(({ name, link }) => (
             <li>
-              <a class="arrow-link" href={link}>
+              <a href={link}>
                 {name === "github"
                   ? "GitHub"
                   : name === "linkedin"
@@ -45,81 +45,93 @@ const { title, description, meta_title, image, intro } = about.data;
           ))}
         </ul>
       </div>
-    </aside>
-    <div class="bio">
-      <p class="kicker">About the author</p>
-      <h1>
-        {title.slice(0, title.lastIndexOf(" "))}{" "}
-        <em>{title.split(" ").pop()}</em>
-        <span class="text-primary">.</span>
-      </h1>
-      <p class="intro">{intro}</p>
-      <div class="content">
-        <Content />
-      </div>
-      <a class="arrow-link mt-8 text-xl" href="/blog">
-        Read my writing <span aria-hidden="true">→</span>
-      </a>
     </div>
   </section>
+  <div class="container">
+    <div class="content bio">
+      <Content />
+    </div>
+    <a href="/blog" class="arrow-link mb-12 text-xl">
+      Read my writing →
+    </a>
+  </div>
 </Base>
 <style>
   .profile {
     display: grid;
-    gap: clamp(2rem, 5vw, 5rem);
-    padding-block: clamp(2rem, 4vw, 4rem);
-    align-items: start;
-  }
-  aside {
-    display: flex;
-    gap: 1.2rem;
     align-items: center;
+    gap: 1.6rem;
+    padding-block: 1.2rem 2.5rem;
+    font-size: clamp(1.23rem, 2.4vw, 2.25rem);
+    line-height: 1.32;
   }
-  aside img {
-    width: 30%;
-    aspect-ratio: 1;
-    border: 3px solid var(--color-ink);
-    border-radius: 50%;
-    box-shadow: 5px 6px var(--color-mint);
-    object-fit: cover;
-  }
-  aside p {
-    font-size: clamp(1.6rem, 3vw, 3rem);
-    line-height: 1.12;
-  }
-  aside ul {
-    font-size: clamp(1rem, 1.5vw, 1.4rem);
-  }
-  .bio {
-    max-width: 48rem;
+  .profile img {
+    width: min(75%, 23rem);
+    justify-self: center;
   }
   h1 {
-    font-size: clamp(2.9rem, 11vw, 6rem);
-    letter-spacing: -0.036em;
-    line-height: 1.1;
-    margin: 0.12em 0 0.32em;
+    font-size: clamp(2.6rem, 12vw, 6.9rem);
+    line-height: 1.04;
+    margin: 0.17em 0 0.28em;
   }
-  .intro {
-    font-size: clamp(1.25rem, 2vw, 1.85rem);
-    line-height: 1.35;
+  .profile a {
+    font-weight: 750;
+    text-decoration: underline;
+    text-underline-offset: 0.24em;
   }
-  .content {
-    font-size: clamp(1.1rem, 1.55vw, 1.4rem);
-    line-height: 1.52;
+  .profile a:hover {
+    color: var(--color-primary);
+  }
+  .bio {
+    border-top: 2px solid;
+    margin-top: 1.4rem;
+    padding-block: 1.5rem;
+    font-size: clamp(1.1rem, 1.65vw, 1.55rem);
+    line-height: 1.48;
+    max-width: none;
+  }
+  .bio :global(h2) {
+    margin: 0 0 0.3em;
+    font-size: clamp(1.85rem, 3.7vw, 3.65rem);
+    line-height: 1.13;
+  }
+  .bio :global(p) {
+    margin-top: 0;
   }
   @media (min-width: 48rem) {
     .profile {
-      grid-template-columns: 36% 1fr;
+      grid-template-columns: 51% 49%;
+      gap: 0;
+      padding-block: clamp(2rem, 4vw, 4rem) clamp(3rem, 6vw, 6rem);
     }
-    aside {
-      display: block;
-    }
-    aside img {
-      width: min(100%, 400px);
-      margin-bottom: 1.2rem;
+    .profile img {
+      width: 75%;
     }
     h1 {
-      font-size: min(6.4vw, 6rem);
+      font-size: min(7vw, 6.7rem);
+    }
+    .bio {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 5%;
+      align-items: start;
+    }
+    .bio :global(h2:nth-of-type(2)) {
+      grid-area: 1/2;
+    }
+    .bio :global(p:nth-of-type(2)) {
+      grid-area: 2/2;
+    }
+    .bio :global(h2:nth-of-type(3)),
+    .bio :global(p:nth-of-type(3)),
+    .bio :global(ul) {
+      grid-column: 1/-1;
+    }
+    .bio :global(ul) {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 6%;
+      margin-top: 0;
     }
   }
 </style>

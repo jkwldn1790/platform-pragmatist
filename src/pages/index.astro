@@ -3,166 +3,141 @@ import Base from "@/layouts/Base.astro";
 import BlogCard from "@/components/BlogCard.astro";
 import { getListPage, getSinglePage } from "@/lib/contentParser.astro";
 import { sortByDate } from "@/lib/utils/sortFunctions";
-const { banner, features } = (await getListPage("homepage", "-index")).data;
-const posts = sortByDate(await getSinglePage("blog")).slice(0, 4);
-const [lead, last] = [
-  banner.title.slice(0, banner.title.lastIndexOf(" ")),
-  banner.title.split(" ").pop(),
-];
+const { banner } = (await getListPage("homepage", "-index")).data;
+const [lead, ...more] = sortByDate(await getSinglePage("blog")).slice(0, 3);
+const story = lead?.data;
+const href = lead ? `/blog/${lead.id}` : "/about";
 ---
 
 <Base>
-  <section class="bg-surface">
-    <div class="container cover">
-      <div>
-        <a class="byline" href="/about">
-          <img src="/images/jake-headshot.jpeg" alt="" width="48" height="48" />
-          By Jake Walden
+  <section class="paper bg-surface overflow-hidden">
+    <div class="container hero">
+      <div class="copy">
+        <p class="kicker">
+          {story
+            ? `Featured essay / ${story.categories[0] ?? "Writing"}`
+            : "By Jake Walden"}
+        </p>
+        <h1>{story?.title ?? banner.title}</h1>
+        <p class="summary">{story?.description || banner.content}</p>
+        <a class="read" href={href}>
+          {story ? "Read essay" : "About Jake"}{" "}
+          <span aria-hidden="true">↗</span>
         </a>
-        <h1>
-          {lead}{" "}
-          <span>
-            {last}
-            <svg viewBox="0 0 300 20" aria-hidden="true">
-              <path
-                d="M6 15Q163 -5 294 11"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="9"
-                stroke-linecap="round"
-              />
-            </svg>
-          </span>
-        </h1>
-        <p>{banner.content}</p>
-        {banner.button.enable && posts.length > 0 && (
-          <a class="latest-link" href={banner.button.link}>
-            {banner.button.label} <span aria-hidden="true">↓</span>
-          </a>
-        )}
       </div>
       <img
-        src={banner.image}
-        width="1448"
-        height="1086"
+        src={story?.image ?? banner.image}
+        alt=""
+        width="1484"
+        height="1060"
         fetchpriority="high"
-        alt="An open retro monitor reveals a tangle of cables connected to three servers."
       />
     </div>
   </section>
   <div class="container">
-    <section id="latest" tabindex="-1">
-      <div class="latest-heading">
-        <h2>Latest writing</h2>
-        <a href="/blog" class="text-primary font-semibold hover:underline">
-          All posts →
+    <div class="strip">
+      {more.length ? (
+        <h2>More writing</h2>
+      ) : (
+        <>
+          <a href="/about" class="hover:underline">
+            By Jake Walden
+          </a>
+          <p>{banner.content}</p>
+        </>
+      )}
+      {banner.button.enable && (
+        <a class="hover:underline" href={banner.button.link}>
+          {banner.button.label} →
         </a>
-      </div>
-      {posts.map((post) => (
-        <BlogCard data={post} variant="headline" />
-      ))}
-    </section>
-    {features.map((feature) => (
-      <section class="grid gap-5 py-12 md:grid-cols-[1fr_1.7fr]">
-        <h2>{feature.title}</h2>
-        <ul class="space-y-2 text-lg list-disc pl-5 marker:text-primary">
-          {feature.bulletpoints.map((point) => (
-            <li>{point}</li>
-          ))}
-        </ul>
+      )}
+    </div>
+    {more.length > 0 && (
+      <section aria-label="More writing" class="grid gap-6 lg:grid-cols-2">
+        {more.map((post) => (
+          <BlogCard data={post} variant="headline" />
+        ))}
       </section>
-    ))}
+    )}
   </div>
 </Base>
 <style>
-  .cover {
+  .hero {
     display: grid;
     align-items: center;
     gap: 1.5rem;
-    padding-block: clamp(1.5rem, 3vw, 3rem);
-    color: var(--color-text-dark);
+    padding-block: 2rem 1rem;
   }
-  .cover > img {
-    width: 100%;
-  }
-  .byline,
-  .latest-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.7em;
-    font-size: clamp(1rem, 1.55vw, 1.5rem);
-    font-weight: 800;
-  }
-  .byline:hover {
-    text-decoration: underline;
-  }
-  .byline img {
-    width: 2.3em;
-    aspect-ratio: 1;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 2px solid var(--color-ink);
+  .hero img {
+    width: 105%;
+    max-width: none;
+    justify-self: start;
   }
   h1 {
-    font-size: min(20vw, 7rem);
-    font-weight: 900;
-    letter-spacing: -0.045em;
-    line-height: 0.88;
-    margin: 0.22em 0 0.24em;
-  }
-  h1 span {
-    display: block;
-    width: fit-content;
-    position: relative;
-  }
-  h1 svg {
-    position: absolute;
-    width: 85%;
-    right: -5%;
-    top: 99%;
-    color: var(--color-tangerine);
-  }
-  .cover p {
-    max-width: 22em;
-    font-size: clamp(1.25rem, 1.92vw, 1.9rem);
-    line-height: 1.19;
-    font-weight: 500;
+    font-size: clamp(2.35rem, 11vw, 5rem);
+    line-height: 1;
+    margin: 0.35em 0;
+    overflow-wrap: anywhere;
     text-wrap: pretty;
   }
-  .latest-link {
-    margin-top: 1.3em;
+  .summary {
+    max-width: 34ch;
+    font-size: clamp(1.2rem, 2vw, 2rem);
+    line-height: 1.25;
+    text-wrap: pretty;
+  }
+  .read {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    background: var(--color-text-dark);
+    color: var(--color-surface);
     padding: 0.55em 1.3em;
-    color: var(--color-ink);
-    background: var(--color-tangerine);
     border-radius: 3em;
-    border: 2px solid;
-    box-shadow: 0.16em 0.17em;
+    font-weight: 750;
+    font-size: clamp(1.13rem, 1.8vw, 1.85rem);
+    margin-top: 1.35em;
   }
-  .latest-link span {
-    font-size: 1.35em;
-    line-height: 1;
+  .read:hover {
+    background: var(--color-primary);
   }
-  .latest-link:hover {
-    background: var(--color-sun);
-  }
-  .latest-heading {
+  .strip {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-block: clamp(1.3rem, 2vw, 2rem);
-    font-size: clamp(1rem, 1.6vw, 1.5rem);
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1.25rem;
+    border-top: 2px solid;
+    padding-block: 1.5rem;
+    font-weight: 800;
+    font-size: clamp(1.05rem, 1.75vw, 1.6rem);
   }
-  .latest-heading h2 {
-    font-size: clamp(1.6rem, 3.15vw, 3rem);
+  .strip p {
+    font-family: var(--font-secondary);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.15em;
+  }
+  @media (max-width: 55rem) {
+    .strip p {
+      order: 3;
+      width: 100%;
+    }
   }
   @media (min-width: 48rem) {
-    .cover {
-      grid-template-columns: 43% 55%;
-      gap: 2%;
-      padding-block: clamp(1rem, 1.55vw, 1.6rem) clamp(1.6rem, 2vw, 2rem);
+    .hero {
+      grid-template-columns: 47% 53%;
+      gap: 0;
+      padding-block: clamp(1rem, 2vw, 2rem);
+    }
+    .hero img {
+      width: calc(100% + max(4vw, 50vw - 696px));
+      max-width: 60rem;
+      justify-self: start;
     }
     h1 {
-      font-size: min(8.3vw, 7.85rem);
+      font-size: min(5.65vw, 5.35rem);
     }
   }
 </style>

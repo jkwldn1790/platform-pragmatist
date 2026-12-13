@@ -3,11 +3,11 @@
 banner:
   title: "After the Demo"
   content: "What happens when technology meets production."
-  image: "/images/behind-screen.webp"
+  image: "/images/fleet-collage.webp"
   button:
     enable: true
-    label: "Latest writing"
-    link: "#latest"
+    label: "All writing"
+    link: "/blog"
 
 # Features
 features:

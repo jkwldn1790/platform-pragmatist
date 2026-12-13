@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 84">
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#ff8c41"/><stop offset="1" stop-color="#d54400"/></linearGradient>
+    <linearGradient id="crease" x1="0" y1="0" x2=".65" y2=".7"><stop stop-color="#7e2400"/><stop offset="1" stop-color="#ffad6e"/></linearGradient>
+  </defs>
+  <path fill="url(#crease)" d="M3 78 80 3l-1 77Z"/>
+  <path fill="#932800" d="M3 78 80 3 58 57Z"/>
+  <path fill="url(#paper)" d="M3 78 21 32 80 3 54 52Z"/>
+</svg>

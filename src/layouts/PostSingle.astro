@@ -21,92 +21,96 @@ const { Content, headings } = await render(post);
 const { title, description, author, categories, image, date, tags } = post.data;
 const toc = headings.filter(({ depth }) => depth === 2);
 const hasToc = toc.length > 1;
-const split = title.lastIndexOf(" ") + 1;
 ---
 
-<article class="container">
-  <header class="post-heading" class:list={{ illustrated: image }}>
-    <div>
-      <div class="kicker mb-5 flex flex-wrap gap-x-4">
-        {categories.map((category, i) => (
-          <>
-            {i > 0 && <span aria-hidden="true">/</span>}
+<article>
+  <div class="paper bg-surface">
+    <div class="container">
+      <header class="post-heading" class:list={{ illustrated: image }}>
+        <div>
+          <div class="kicker mb-5 flex flex-wrap gap-x-4">
+            {categories.map((category, i) => (
+              <>
+                {i > 0 && <span aria-hidden="true">/</span>}
+                <a
+                  class="hover:underline"
+                  href={`/categories/${slugify(category)}`}
+                >
+                  {humanize(category)}
+                </a>
+              </>
+            ))}
+          </div>
+          <h1>{title}</h1>
+          <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 md:text-lg">
             <a
               class="hover:underline"
-              href={`/categories/${slugify(category)}`}
+              href={
+                author === "Jake Walden"
+                  ? "/about"
+                  : `/authors/${slugify(author)}`
+              }
             >
-              {humanize(category)}
+              {humanize(author)}
             </a>
-          </>
-        ))}
-      </div>
-      <h1>
-        {title.slice(0, split)}
-        <em>{title.slice(split)}</em>
-      </h1>
-      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 md:text-lg">
-        <a
-          class="hover:underline"
-          href={
-            author === "Jake Walden" ? "/about" : `/authors/${slugify(author)}`
-          }
-        >
-          {humanize(author)}
-        </a>
-        {date && (
-          <>
+            {date && (
+              <>
+                <span aria-hidden="true">·</span>
+                <time datetime={date.toISOString()}>
+                  {dateFormat(date, "MMM d, yyyy")}
+                </time>
+              </>
+            )}
             <span aria-hidden="true">·</span>
-            <time datetime={date.toISOString()}>
-              {dateFormat(date, "MMM d, yyyy")}
-            </time>
-          </>
-        )}
-        <span aria-hidden="true">·</span>
-        <span>{readingTime(post.body ?? "")}</span>
-      </div>
+            <span>{readingTime(post.body ?? "")}</span>
+          </div>
+        </div>
+        {image && <img src={image} alt="" fetchpriority="high" />}
+      </header>
     </div>
-    {image && <img src={image} alt="" fetchpriority="high" />}
-  </header>
-  <div class:list={["reading", hasToc && "with-toc"]}>
-    {hasToc && (
-      <nav aria-label="On this page" class="contents-list">
-        <p class="mb-4 font-mono uppercase tracking-wider text-sm">
-          On this page
-        </p>
-        <ol>
-          {toc.map(({ slug, text }, index) => (
-            <li>
-              <a href={`#${slug}`}>
-                <span aria-hidden="true">{index + 1}</span>
-                {text}
-              </a>
-            </li>
-          ))}
-        </ol>
-      </nav>
-    )}
-    <div class="min-w-0">
-      <div class="content [overflow-wrap:anywhere]">
-        <Content />
-      </div>
-      <div class="mt-12 flex flex-col gap-6 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <ul class="flex flex-wrap gap-2">
-          {tags.map((tag: string) => (
-            <li>
-              <a class="chip" href={`/tags/${slugify(tag)}`}>
-                {humanize(tag)}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <div class="flex items-center gap-3">
-          <span class="meta">Share</span>
-          <Share
-            className="social-icons"
-            title={title}
-            description={description}
-            slug={`blog/${post.id}`}
-          />
+  </div>
+  <div class="container">
+    <div class:list={["reading", hasToc && "with-toc"]}>
+      {hasToc && (
+        <nav aria-label="On this page" class="contents-list">
+          <p class="mb-4 font-mono uppercase tracking-wider text-sm">
+            On this page
+          </p>
+          <ol>
+            {toc.map(({ slug, text }, index) => (
+              <li>
+                <a href={`#${slug}`}>
+                  <span aria-hidden="true">{index + 1}</span>
+                  {text}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      <div class="min-w-0">
+        <div class="content [overflow-wrap:anywhere]">
+          <Content />
+        </div>
+        <div class="mt-12 flex flex-col gap-6 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <ul class="flex flex-wrap gap-2">
+            {tags.map((tag: string) => (
+              <li>
+                <a class="chip" href={`/tags/${slugify(tag)}`}>
+                  {humanize(tag)}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div class="flex items-center gap-3">
+            <span class="meta">Share</span>
+            <Share
+              className="social-icons"
+              title={title}
+              description={description}
+              slug={`blog/${post.id}`}
+            />
+          </div>
         </div>
       </div>
     </div>
@@ -132,7 +136,6 @@ const split = title.lastIndexOf(" ") + 1;
     align-items: center;
     gap: 1.5rem;
     padding-block: clamp(2rem, 4vw, 4rem);
-    border-bottom: 1px solid var(--color-outline);
   }
   .post-heading > div {
     z-index: 1;
@@ -183,7 +186,7 @@ const split = title.lastIndexOf(" ") + 1;
     .post-heading.illustrated {
       display: flex;
       position: relative;
-      min-height: 26vw;
+      min-height: min(31vw, 30rem);
     }
     .illustrated > div {
       width: 55%;
@@ -192,7 +195,7 @@ const split = title.lastIndexOf(" ") + 1;
       position: absolute;
       right: 0;
       width: 45%;
-      height: 97%;
+      height: 96%;
       object-fit: contain;
     }
   }

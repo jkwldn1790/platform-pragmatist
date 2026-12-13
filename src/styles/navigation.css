@@ -7,14 +7,14 @@
 }
 .navbar-brand {
   @apply inline-flex items-center font-secondary font-black tracking-tight text-text-dark;
-  font-size: clamp(1.15rem, 2.2vw, 2.65rem);
+  font-size: clamp(1.15rem, 3.55vw, 3.45rem);
   letter-spacing: -0.035em;
   gap: 0.32em;
   line-height: 1.2;
   margin-right: auto;
-  svg {
-    width: 1.99em;
-    color: var(--color-text-dark);
+  img {
+    width: 1.32em;
+    filter: drop-shadow(0 4px 3px #62321438);
   }
 }
 #nav-menu {
@@ -25,7 +25,7 @@
   font-size: clamp(1.1rem, 1.65vw, 1.45rem);
 }
 .nav-link[aria-current] {
-  @apply underline decoration-tangerine decoration-4 underline-offset-8;
+  @apply underline decoration-current decoration-2 underline-offset-8;
 }
 .icon-button {
   @apply flex size-10 cursor-pointer items-center justify-center text-2xl text-text-dark hover:text-primary;
@@ -49,11 +49,9 @@
     display: flex;
   }
   .navbar-brand {
-    font-size: clamp(1.05rem, 5.45vw, 1.65rem);
+    font-size: clamp(1.05rem, 5.7vw, 1.65rem);
   }
-  .navbar-brand svg {
-    width: 2.15em;
-  }
+
   .navbar .icon-button {
     width: clamp(1.9rem, 9vw, 2.5rem);
     font-size: 1.25rem;
@@ -61,4 +59,8 @@
 }
 .skip-link {
   @apply sr-only focus:not-sr-only focus:fixed focus:top-1 focus:left-1 focus:z-50 focus:bg-surface focus:p-3;
+}
+
+footer .navbar-brand {
+  font-size: clamp(1.35rem, 2.65vw, 2.45rem);
 }
