@@ -3,145 +3,75 @@ import Logo from "@/components/Logo.astro";
 import ThemeSwitcher from "@/components/ThemeSwitcher.astro";
 import config from "@/config/config.json";
 import menu from "@/config/menu.json";
-import { IoSearch } from "react-icons/io5";
-
-export interface ChildNavigationLink {
-  name: string;
-  url: string;
-}
-
-export interface NavigationLink {
-  name: string;
-  url: string;
-  hasChildren?: boolean;
-  children?: ChildNavigationLink[];
-}
-
-const { main }: { main: NavigationLink[] } = menu;
-const { navigation_button, settings } = config;
+import { FiSearch } from "react-icons/fi";
 const { pathname } = Astro.url;
 ---
 
-<header class={`header z-30 ${settings.sticky_header ? "sticky top-0" : ""}`}>
-  <nav class="navbar container" aria-label="Main">
-    <!-- logo -->
-    <div class="order-0">
-      <Logo />
-    </div>
-    <!-- navbar toggler -->
-    <input id="nav-toggle" type="checkbox" class="sr-only lg:hidden" aria-label="Navigation menu" aria-controls="nav-menu" />
-    <label
-      for="nav-toggle"
-      class="order-3 flex h-9 w-9 max-[359px]:w-7 cursor-pointer items-center justify-center text-text-dark lg:order-1 lg:hidden"
+<header
+  class:list={["header", config.settings.sticky_header && "sticky top-0 z-30"]}
+>
+  <nav class="container navbar" aria-label="Main">
+    <Logo />
+    <button
+      id="nav-toggle"
+      class="icon-button order-last md:hidden"
+      aria-expanded="false"
+      aria-controls="nav-menu"
+      aria-label="Menu"
     >
-      <svg id="show-button" class="block h-4 fill-current" viewBox="0 0 20 20">
-        <title>Menu Open</title>
-        <path d="M0 3h20v2H0V3z m0 6h20v2H0V9z m0 6h20v2H0V0z"></path>
+      <svg
+        width="23"
+        height="23"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path d="M2 6h20M2 12h20M2 18h20" />
       </svg>
-      <svg id="hide-button" class="hidden h-4 fill-current" viewBox="0 0 20 20">
-        <title>Menu Close</title>
-        <polygon
-          points="11 9 22 9 22 11 11 11 11 22 9 22 9 11 -2 11 -2 9 9 9 9 -2 11 -2"
-          transform="rotate(45 10 10)"></polygon>
-      </svg>
-    </label>
-    <!-- /navbar toggler -->
-    <ul
-      id="nav-menu"
-      class="navbar-nav order-3 hidden w-full pt-3 pb-2 lg:order-1 lg:ml-auto lg:flex lg:w-auto lg:space-x-1 lg:py-0"
-    >
-      {
-        main.map((menu) => (
-          <>
-            {menu.hasChildren ? (
-              <li class="nav-item nav-dropdown group relative">
-                <input
-                  type="checkbox"
-                  id={`submenu-${menu.name}`}
-                  class="peer hidden lg:hidden"
-                />
-                <label
-                  for={`submenu-${menu.name}`}
-                  class={`nav-link inline-flex items-center ${
-                    menu.children?.map(({ url }) => url).includes(pathname) ||
-                    menu.children
-                      ?.map(({ url }) => `${url}/`)
-                      .includes(pathname)
-                      ? "active"
-                      : ""
-                  }`}
-                >
-                  {menu.name}
-                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">
-                    <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
-                  </svg>
-                </label>
-                <ul class="nav-dropdown-list hidden peer-checked:block lg:invisible lg:absolute lg:block lg:opacity-0 lg:group-hover:visible lg:group-hover:opacity-100">
-                  {menu.children?.map((child) => (
-                    <li class="nav-dropdown-item">
-                      <a
-                        href={child.url}
-                        aria-label={child.name}
-                        class={`nav-dropdown-link block ${
-                          (pathname === `${child.url}/` ||
-                            pathname === child.url) &&
-                          "active"
-                        }`}
-                      >
-                        {child.name}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ) : (
-              <li class="nav-item">
-                <a
-                  href={menu.url}
-                  aria-current={pathname === menu.url ? "page" : undefined}
-                  class={`nav-link block ${
-                    (pathname === menu.url || pathname.startsWith(`${menu.url}/`)) &&
-                    "active"
-                  }`}
-                >
-                  {menu.name}
-                </a>
-              </li>
-            )}
-          </>
-        ))
-      }
-      {
-        navigation_button.enable && (
-          <li class="mt-2 inline-block lg:hidden">
-            <a
-              class="btn btn-primary btn-sm"
-              href={navigation_button.link}
-            >
-              {navigation_button.label}
-            </a>
-          </li>
-        )
-      }
-    </ul>
-    <div class="order-1 ml-auto flex items-center sm:gap-1 md:order-2 lg:ml-6">
-      {
-        settings.search && (
-          <button class="icon-button" aria-label="search" data-search-trigger>
-            <IoSearch />
-          </button>
-        )
-      }
-      <ThemeSwitcher className="mr-1 lg:mr-0" />
-      {
-        navigation_button.enable && (
+    </button>
+    <ul id="nav-menu">
+      {menu.main.map(({ url, name }) => (
+        <li>
           <a
-            class="btn btn-primary btn-sm ml-2 hidden lg:inline-flex"
-            href={navigation_button.link}>
-            {navigation_button.label}
+            class="nav-link"
+            aria-current={
+              pathname === url
+                ? "page"
+                : pathname.startsWith(url + "/")
+                  ? "location"
+                  : undefined
+            }
+            href={url}
+          >
+            {name}
           </a>
-        )
-      }
-    </div>
+        </li>
+      ))}
+    </ul>
+    {config.settings.search && (
+      <button class="icon-button" aria-label="Search posts" data-search-trigger>
+        <FiSearch />
+      </button>
+    )}
+    <ThemeSwitcher />
   </nav>
 </header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>("#nav-toggle")!;
+  toggle.addEventListener("click", () => {
+    toggle.setAttribute(
+      "aria-expanded",
+      String(toggle.getAttribute("aria-expanded") !== "true"),
+    );
+  });
+  toggle.closest("nav")?.addEventListener("keydown", (event) => {
+    if (
+      event.key === "Escape" &&
+      toggle.getAttribute("aria-expanded") === "true"
+    ) {
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.focus();
+    }
+  });
+</script>

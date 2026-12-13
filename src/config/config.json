@@ -1,15 +1,15 @@
 {
   "site": {
-    "title": "Platform Pragmatist",
+    "title": "After the Demo",
     "base_url": "https://platform-pragmatist.netlify.app",
     "base_path": "/",
     "trailing_slash": false,
-    "favicon": "/images/favicon.png",
+    "favicon": "/images/pulse.svg",
     "logo": "",
     "logo_darkmode": "",
     "logo_width": "150",
     "logo_height": "30",
-    "logo_text": "Platform Pragmatist"
+    "logo_text": "After the Demo"
   },
 
   "settings": {
@@ -24,7 +24,7 @@
 
   "params": {
     "contact_form_action": "#",
-    "copyright": "© Jake Walden · Platform Pragmatist"
+    "copyright": "© Jake Walden · After the Demo"
   },
 
   "navigation_button": {
@@ -35,7 +35,7 @@
 
   "metadata": {
     "meta_author": "Jake Walden",
-    "meta_image": "/images/og-image.png",
-    "meta_description": "A pragmatic approach to platform engineering — insights on Kubernetes, DevOps, SRE, and building internal platforms from Jake Walden."
+    "meta_image": "/images/server-room.webp",
+    "meta_description": "What happens when technology meets production. Field notes on platform engineering, Kubernetes, and reliability by Jake Walden."
   }
 }

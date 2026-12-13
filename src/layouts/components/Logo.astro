@@ -1,70 +1,16 @@
 ---
 import config from "@/config/config.json";
-import ImageMod from "./ImageMod.astro";
-
-const { src, srcDarkmode }: { src?: string; srcDarkmode?: string } =
-  Astro.props;
-const {
-  logo,
-  logo_darkmode,
-  logo_width,
-  logo_height,
-  logo_text,
-  title,
-}: {
-  logo: string;
-  logo_darkmode: string;
-  logo_width: any;
-  logo_height: any;
-  logo_text: string;
-  title: string;
-} = config.site;
-
-const { theme_switcher }: { theme_switcher: boolean } = config.settings;
 ---
 
-<a href="/" class="navbar-brand">
-  {
-    src || srcDarkmode || logo || logo_darkmode ? (
-      <>
-        <ImageMod
-          src={src ? src : logo}
-          class={`inline-block ${theme_switcher && "dark:hidden"}`}
-          width={logo_width.replace("px", "") * 2}
-          height={logo_height.replace("px", "") * 2}
-          alt={title}
-          style={{
-            height: logo_height.replace("px", "") + "px",
-            width: logo_width.replace("px", "") + "px",
-          }}
-          format="webp"
-        />
-        {theme_switcher && (
-          <ImageMod
-            src={srcDarkmode ? srcDarkmode : logo_darkmode}
-            class={"hidden dark:inline-block"}
-            width={logo_width.replace("px", "") * 2}
-            height={logo_height.replace("px", "") * 2}
-            alt={title}
-            style={{
-              height: logo_height.replace("px", "") + "px",
-              width: logo_width.replace("px", "") + "px",
-            }}
-            format="webp"
-          />
-        )}
-      </>
-    ) : (
-      <>
-        <svg class="h-6 w-6 sm:h-8 sm:w-8" viewBox="0 0 32 32" aria-hidden="true">
-          <g stroke="var(--color-outline)" stroke-width="2">
-            <rect x="3" y="21" width="26" height="8" rx="3" fill="var(--color-mint)" />
-            <rect x="6" y="12" width="21" height="8" rx="3" fill="var(--color-sun)" />
-            <rect x="8" y="3" width="15" height="8" rx="3" fill="var(--color-tangerine)" transform="rotate(-8 15.5 7)" />
-          </g>
-        </svg>
-        <span>{logo_text || title}</span>
-      </>
-    )
-  }
+<a class="navbar-brand" href="/">
+  <svg viewBox="0 0 116 36" fill="currentColor" aria-hidden="true">
+    <path d="M1 8v20l21-10Z" />
+    <path
+      d="M28 18h21l4-4 4 9 7-19 7 28 6-14h38"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.6"
+    />
+  </svg>
+  {config.site.logo_text}
 </a>

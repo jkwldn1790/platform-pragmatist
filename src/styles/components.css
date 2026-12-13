@@ -9,7 +9,7 @@
 
 /* container */
 .container {
-  @apply mx-auto px-5 xl:!max-w-[1160px];
+  @apply mx-auto w-[92%]! max-w-[1392px]! px-0!;
 }
 
 /* social icons */
@@ -20,7 +20,7 @@
   @apply inline-block;
 }
 .social-icons li a {
-  @apply flex h-9 w-9 items-center justify-center rounded-full border-2 border-outline bg-surface text-text-dark transition-all hover:-rotate-8 hover:bg-sun hover:text-ink;
+  @apply flex h-9 w-9 items-center justify-center text-text-dark transition-colors hover:text-primary;
 }
 .social-icons li a svg {
   @apply h-4 w-4;
@@ -28,7 +28,7 @@
 
 /* surface card */
 .card {
-  @apply sticker rounded-2xl bg-surface;
+  @apply border-y border-border;
 }
 
 /* notice */
@@ -157,23 +157,23 @@
   --tw-prose-links: var(--color-primary);
   --tw-prose-bold: var(--color-text-dark);
   --tw-prose-counters: var(--color-text-light);
-  --tw-prose-bullets: var(--color-tangerine);
+  --tw-prose-bullets: var(--color-primary);
   --tw-prose-hr: var(--color-border);
   --tw-prose-quotes: var(--color-text-dark);
-  --tw-prose-quote-borders: var(--color-tangerine);
+  --tw-prose-quote-borders: var(--color-primary);
   --tw-prose-captions: var(--color-text-light);
   --tw-prose-code: var(--color-text-dark);
   --tw-prose-th-borders: var(--color-border);
   --tw-prose-td-borders: var(--color-border);
 
-  @apply prose-headings:font-secondary prose-headings:tracking-tight;
+  @apply prose-headings:font-secondary prose-headings:tracking-tight prose-headings:font-bold;
   @apply prose-h1:mt-10 prose-h1:mb-4 prose-h1:text-4xl;
-  @apply prose-h2:mt-12 prose-h2:mb-4 prose-h2:text-[1.75rem] prose-h2:leading-snug;
+  @apply prose-h2:mt-12 prose-h2:mb-4 prose-h2:text-[clamp(1.8rem,3vw,2.7rem)] prose-h2:leading-snug;
   @apply prose-h3:mt-8 prose-h3:mb-3 prose-h3:text-[1.35rem];
   @apply prose-a:decoration-primary/40 prose-a:underline-offset-3 hover:prose-a:decoration-primary prose-a:[&.btn]:no-underline;
   @apply prose-img:max-w-full prose-img:rounded-2xl;
-  @apply prose-pre:rounded-2xl prose-pre:border-2 prose-pre:border-outline prose-pre:shadow-[4px_4px_0_var(--color-shadow)] prose-pre:font-mono prose-pre:text-sm;
-  @apply prose-blockquote:rounded-r-2xl prose-blockquote:border-l-8 prose-blockquote:bg-light prose-blockquote:py-4 prose-blockquote:pr-5 prose-blockquote:pl-6 prose-blockquote:text-xl prose-blockquote:font-normal;
+  @apply prose-pre:rounded-md prose-pre:border prose-pre:border-border prose-pre:font-mono prose-pre:text-sm;
+  @apply prose-blockquote:rounded-r-2xl prose-blockquote:border-l-2 prose-blockquote:bg-light prose-blockquote:py-4 prose-blockquote:pr-5 prose-blockquote:pl-6 prose-blockquote:text-xl prose-blockquote:font-normal;
   @apply prose-table:font-primary prose-table:text-[0.95rem];
 
   :where(:not(pre) > code) {
@@ -211,3 +211,13 @@
 .token.keyword, .token.tag, .token.operator { color: #ffac87; }
 .token.string, .token.attr-value { color: #8fd6bd; }
 .token.number, .token.boolean, .token.function { color: #ffda68; }
+.code-tools {
+  @apply flex items-center justify-between rounded-t-md border border-border bg-surface px-5 py-2 font-mono text-sm uppercase tracking-wider;
+}
+.code-tools button { @apply text-primary hover:underline; }
+.content .code-tools + pre {margin-top:0; border-radius:0 0 .375rem .375rem;}
+.content pre code.language-shell::before {content:"$ ";color:var(--color-sun);}
+html:not(.dark) img:is([src*="everest"],[src$="rollout.svg"]) {
+  filter: invert(1) hue-rotate(180deg) saturate(.72);
+  mix-blend-mode: multiply;
+}

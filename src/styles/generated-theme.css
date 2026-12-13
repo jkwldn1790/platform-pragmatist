@@ -6,40 +6,40 @@
 
 @theme {
   /* === Colors === */
-  --color-primary: #b83a0c;
+  --color-primary: #124c2a;
   --color-body: #fff8ea;
-  --color-surface: #ffffff;
-  --color-border: #eadfc6;
-  --color-light: #fbeed3;
-  --color-dark: #1c1a4a;
-  --color-outline: #1c1a4a;
-  --color-shadow: #1c1a4a;
-  --color-ink: #1c1a4a;
+  --color-surface: #fffaf0;
+  --color-border: #a9ac9e;
+  --color-light: #edeadc;
+  --color-dark: #07121e;
+  --color-outline: #354537;
+  --color-shadow: #07121e;
+  --color-ink: #07121e;
   --color-cream: #fff8ea;
-  --color-tangerine: #ff7a45;
-  --color-mint: #8fd6bd;
-  --color-sun: #ffd447;
-  --color-lilac: #c9bcff;
-  --color-text: #3c3a66;
-  --color-text-dark: #1c1a4a;
-  --color-text-light: #615f87;
+  --color-tangerine: #28613a;
+  --color-mint: #ddeaac;
+  --color-sun: #dafa32;
+  --color-lilac: #eeeadd;
+  --color-text: #14202a;
+  --color-text-dark: #07121e;
+  --color-text-light: #49594e;
 
   /* === Darkmode Colors === */
-  --color-darkmode-primary: #ff9a70;
-  --color-darkmode-body: #131229;
-  --color-darkmode-surface: #1e1c40;
-  --color-darkmode-border: #34315f;
-  --color-darkmode-light: #282552;
+  --color-darkmode-primary: #dbfa35;
+  --color-darkmode-body: #07121e;
+  --color-darkmode-surface: #0c1a28;
+  --color-darkmode-border: #485868;
+  --color-darkmode-light: #152738;
   --color-darkmode-dark: #fff8ea;
-  --color-darkmode-outline: #726dbb;
-  --color-darkmode-shadow: #05040f;
-  --color-darkmode-text: #d3d1ef;
+  --color-darkmode-outline: #aeb7b6;
+  --color-darkmode-shadow: #020810;
+  --color-darkmode-text: #f2f0e7;
   --color-darkmode-text-dark: #fff8ea;
-  --color-darkmode-text-light: #a4a1cc;
+  --color-darkmode-text-light: #bbc5cd;
 
   /* === Font Families === */
   --font-primary: "Figtree Variable", sans-serif;
-  --font-secondary: "Bricolage Grotesque Variable", sans-serif;
+  --font-secondary: "Fraunces Variable", serif;
   --font-mono: "JetBrains Mono Variable", monospace;
 
   /* === Font Sizes === */

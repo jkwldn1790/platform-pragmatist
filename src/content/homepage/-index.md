@@ -1,12 +1,12 @@
 ---
 # Banner
 banner:
-  title: "Platform Pragmatist"
-  content: "Field notes on Kubernetes, reliability, and the teams building internal platforms."
-  image: "/images/summit.svg"
+  title: "After the Demo"
+  content: "What happens when technology meets production."
+  image: "/images/server-room.webp"
   button:
     enable: true
-    label: "Latest writing"
+    label: "Read the latest"
     link: "#latest"
 
 # Features

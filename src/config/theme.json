@@ -2,42 +2,42 @@
   "colors": {
     "default": {
       "theme_color": {
-        "primary": "#b83a0c",
+        "primary": "#124c2a",
         "body": "#fff8ea",
-        "surface": "#ffffff",
-        "border": "#eadfc6",
-        "light": "#fbeed3",
-        "dark": "#1c1a4a",
-        "outline": "#1c1a4a",
-        "shadow": "#1c1a4a",
-        "ink": "#1c1a4a",
+        "surface": "#fffaf0",
+        "border": "#a9ac9e",
+        "light": "#edeadc",
+        "dark": "#07121e",
+        "outline": "#354537",
+        "shadow": "#07121e",
+        "ink": "#07121e",
         "cream": "#fff8ea",
-        "tangerine": "#ff7a45",
-        "mint": "#8fd6bd",
-        "sun": "#ffd447",
-        "lilac": "#c9bcff"
+        "tangerine": "#28613a",
+        "mint": "#ddeaac",
+        "sun": "#dafa32",
+        "lilac": "#eeeadd"
       },
       "text_color": {
-        "text": "#3c3a66",
-        "text_dark": "#1c1a4a",
-        "text_light": "#615f87"
+        "text": "#14202a",
+        "text_dark": "#07121e",
+        "text_light": "#49594e"
       }
     },
     "darkmode": {
       "theme_color": {
-        "primary": "#ff9a70",
-        "body": "#131229",
-        "surface": "#1e1c40",
-        "border": "#34315f",
-        "light": "#282552",
+        "primary": "#dbfa35",
+        "body": "#07121e",
+        "surface": "#0c1a28",
+        "border": "#485868",
+        "light": "#152738",
         "dark": "#fff8ea",
-        "outline": "#726dbb",
-        "shadow": "#05040f"
+        "outline": "#aeb7b6",
+        "shadow": "#020810"
       },
       "text_color": {
-        "text": "#d3d1ef",
+        "text": "#f2f0e7",
         "text_dark": "#fff8ea",
-        "text_light": "#a4a1cc"
+        "text_light": "#bbc5cd"
       }
     }
   },
@@ -45,8 +45,8 @@
     "font_family": {
       "primary": "Figtree Variable",
       "primary_type": "sans-serif",
-      "secondary": "Bricolage Grotesque Variable",
-      "secondary_type": "sans-serif",
+      "secondary": "Fraunces Variable",
+      "secondary_type": "serif",
       "mono": "JetBrains Mono Variable",
       "mono_type": "monospace"
     },

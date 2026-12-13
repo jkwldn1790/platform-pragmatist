@@ -1,20 +1,12 @@
 ---
-import ImageMod from "@/components/ImageMod.astro";
-import DynamicIcon from "@/helpers/DynamicIcon";
 import social from "@/config/social.json";
 import Base from "@/layouts/Base.astro";
 import { getListPage } from "@/lib/contentParser.astro";
-import config from "@/config/config.json";
 import { render } from "astro:content";
-
-const aboutIndex = await getListPage("about", "-index");
-const { Content } = await render(aboutIndex);
-const { title, description, meta_title, image, intro } = aboutIndex.data;
-const linkedIn = social.main.find(({ name }) => name === "linkedin");
-
-if (aboutIndex.data.draft) {
-  return Astro.redirect("/404");
-}
+const about = await getListPage("about", "-index");
+if (about.data.draft) return Astro.redirect("/404");
+const { Content } = await render(about);
+const { title, description, meta_title, image, intro } = about.data;
 ---
 
 <Base
@@ -23,44 +15,108 @@ if (aboutIndex.data.draft) {
   description={description}
   image={image}
 >
-  <section class="container grid items-start gap-8 py-10 md:grid-cols-[minmax(180px,25%)_1fr] md:gap-12 md:py-16 lg:gap-16">
-    <div class="mx-auto w-full max-w-[280px] md:sticky md:top-28">
+  <section class="container profile">
+    <aside>
       {image && (
-        <ImageMod
-          class="sticker mx-auto w-40 -rotate-3 rounded-3xl motion-safe:transition-transform motion-safe:hover:rotate-0 md:w-full"
+        <img
           src={image}
-          width={560}
-          height={535}
-          alt="Jake Walden"
-          format="webp"
-          loading="eager"
+          alt="Engraved portrait of Jake Walden"
+          width="960"
+          height="1200"
+          fetchpriority="high"
         />
       )}
-      <ul class="mt-5 flex flex-wrap justify-center gap-x-4">
-        {social.main.map(({ name, link, icon }) => (
-          <li>
-            <a class="inline-flex min-h-11 items-center gap-2 font-semibold text-text-dark underline-offset-4 hover:underline" href={link}>
-              <DynamicIcon icon={icon} aria-hidden="true" />
-              {name === "github" ? "GitHub" : name === "linkedin" ? "LinkedIn" : name}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-    <div class="min-w-0 max-w-[680px]">
-      <h1 class="mb-5"><span class="marker">{title}</span> <span aria-hidden="true">👋</span></h1>
-      <p class="text-xl leading-relaxed">{intro}</p>
-      <div class="content mt-9">
+      <div>
+        <p class="font-secondary text-text-dark font-bold tracking-tight">
+          Jake Walden
+        </p>
+        <ul class="flex flex-wrap gap-x-6 gap-y-3 mt-3">
+          {social.main.map(({ name, link }) => (
+            <li>
+              <a class="arrow-link" href={link}>
+                {name === "github"
+                  ? "GitHub"
+                  : name === "linkedin"
+                    ? "LinkedIn"
+                    : name}{" "}
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </aside>
+    <div class="bio">
+      <p class="kicker">About the author</p>
+      <h1>
+        {title.slice(0, title.lastIndexOf(" "))}{" "}
+        <em>{title.split(" ").pop()}</em>
+        <span class="text-primary">.</span>
+      </h1>
+      <p class="intro">{intro}</p>
+      <div class="content">
         <Content />
       </div>
-      <section class="mt-10 border-t-2 border-border pt-8">
-        <h2 class="mb-3 text-3xl">Let’s connect</h2>
-        <p class="text-lg">If you’re building a platform or leading an engineering team, I’d love to hear what you’re working on.</p>
-        <div class="mt-6 flex flex-wrap gap-4">
-          <a class="btn btn-primary" href={`/${config.settings.blog_folder}`}>Read my writing <span aria-hidden="true">→</span></a>
-          {linkedIn && <a class="btn btn-outline-primary" href={linkedIn.link}>Connect on LinkedIn <span aria-hidden="true">↗</span></a>}
-        </div>
-      </section>
+      <a class="arrow-link mt-8 text-xl" href="/blog">
+        Read my writing <span aria-hidden="true">→</span>
+      </a>
     </div>
   </section>
 </Base>
+<style>
+  .profile {
+    display: grid;
+    gap: clamp(2rem, 5vw, 5rem);
+    padding-block: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+  aside {
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+  }
+  aside img {
+    width: 30%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+  }
+  aside p {
+    font-size: clamp(1.6rem, 3vw, 3rem);
+    line-height: 1.12;
+  }
+  aside ul {
+    font-size: clamp(1rem, 1.5vw, 1.4rem);
+  }
+  .bio {
+    max-width: 48rem;
+  }
+  h1 {
+    font-size: clamp(2.9rem, 11vw, 6rem);
+    letter-spacing: -0.036em;
+    line-height: 1.1;
+    margin: 0.12em 0 0.32em;
+  }
+  .intro {
+    font-size: clamp(1.25rem, 2vw, 1.85rem);
+    line-height: 1.35;
+  }
+  .content {
+    font-size: clamp(1.1rem, 1.55vw, 1.4rem);
+    line-height: 1.52;
+  }
+  @media (min-width: 48rem) {
+    .profile {
+      grid-template-columns: 36% 1fr;
+    }
+    aside {
+      display: block;
+    }
+    aside img {
+      width: 100%;
+      margin-bottom: 1.2rem;
+    }
+    h1 {
+      font-size: min(6.4vw, 6rem);
+    }
+  }
+</style>

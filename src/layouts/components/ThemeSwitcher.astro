@@ -2,65 +2,44 @@
 import config from "@/config/config.json";
 import { FiMoon, FiSun } from "react-icons/fi";
 
-const {
-  theme_switcher,
-  // default_theme,
-}: { theme_switcher: boolean; default_theme: string } = config.settings;
-const { className }: { className?: string } = Astro.props;
+const { theme_switcher } = config.settings;
+const { className = "" }: { className?: string } = Astro.props;
 ---
 
-{
-  theme_switcher && (
-    <div class={`theme-switcher ${className}`}>
-      <input id="theme-switcher" data-theme-switcher type="checkbox" />
-      <label for="theme-switcher" class="icon-button">
-        <span class="sr-only">theme switcher</span>
-        <FiMoon className="dark:hidden" />
-        <FiSun className="hidden dark:block" />
-      </label>
-    </div>
-  )
-}
+{theme_switcher && (
+  <div class={`theme-switcher ${className}`}>
+    <input id="theme-switcher" data-theme-switcher type="checkbox" />
+    <label for="theme-switcher" class="icon-button">
+      <span class="sr-only">Dark mode</span>
+      <FiMoon className="dark:hidden" />
+      <FiSun className="hidden dark:block" />
+    </label>
+  </div>
+)}
 
 <script>
   import { settings } from "@/config/config.json";
   const matchMedia = window.matchMedia("(prefers-color-scheme: dark)");
 
-  matchMedia.addEventListener("change", () =>
-    toggleTheme(document.querySelectorAll("[data-theme-switcher]"))
+  const input = document.querySelector<HTMLInputElement>(
+    "[data-theme-switcher]",
   );
-
-  function toggleTheme(themeSwitch: NodeListOf<Element>) {
-    const defaulTheme =
-      settings.default_theme === "system"
-        ? matchMedia.matches
-          ? "dark"
-          : "light"
-        : settings.default_theme;
-    const currentTheme = localStorage.getItem("theme") || defaulTheme;
-    const isDarkTheme = currentTheme === "dark";
-    themeSwitch.forEach((sw: any) => (sw.checked = isDarkTheme));
-    document.documentElement.classList.toggle("dark", isDarkTheme);
-  }
-
-  const setDarkMode = () => {
-    const themeSwitch = document.querySelectorAll("[data-theme-switcher]");
-    toggleTheme(themeSwitch);
-    themeSwitch.forEach((sw) => {
-      sw.addEventListener("click", function () {
-        const defaulTheme =
-          settings.default_theme === "system"
-            ? matchMedia.matches
-              ? "dark"
-              : "light"
-            : settings.default_theme;
-        const currentTheme = localStorage.getItem("theme") || defaulTheme;
-        const newTheme = currentTheme === "light" ? "dark" : "light";
-        localStorage.setItem("theme", newTheme);
-        toggleTheme(themeSwitch);
-      });
+  if (input) {
+    const syncTheme = () => {
+      const fallback =
+        settings.default_theme === "system"
+          ? matchMedia.matches
+            ? "dark"
+            : "light"
+          : settings.default_theme;
+      input.checked = (localStorage.getItem("theme") || fallback) === "dark";
+      document.documentElement.classList.toggle("dark", input.checked);
+    };
+    matchMedia.addEventListener("change", syncTheme);
+    input.addEventListener("change", () => {
+      localStorage.setItem("theme", input.checked ? "dark" : "light");
+      syncTheme();
     });
-  };
-
-  setDarkMode();
+    syncTheme();
+  }
 </script>

@@ -1,128 +1,156 @@
 ---
-import BlogCard from "@/components/BlogCard.astro";
-import ImageMod from "@/components/ImageMod.astro";
-import config from "@/config/config.json";
 import Base from "@/layouts/Base.astro";
+import BlogCard from "@/components/BlogCard.astro";
 import { getListPage, getSinglePage } from "@/lib/contentParser.astro";
 import { sortByDate } from "@/lib/utils/sortFunctions";
-
-import CallToAction from "@/partials/CallToAction.astro";
-
-const homepage = await getListPage("homepage", "-index");
-const call_to_action = await getListPage("ctaSection", "call-to-action");
-const posts = sortByDate(
-  await getSinglePage(config.settings.blog_folder as "blog"),
-);
-const [latestPost, ...otherPosts] = posts.slice(0, 4);
-// a partly filled grid looks unfinished, so show fewer than three posts as rows
-const useGrid = otherPosts.length === 3;
-
-const { banner, features } = homepage.data;
-
+const { banner, features } = (await getListPage("homepage", "-index")).data;
+const posts = sortByDate(await getSinglePage("blog")).slice(0, 4);
+const [lead, last] = [
+  banner.title.slice(0, banner.title.lastIndexOf(" ")),
+  banner.title.split(" ").pop(),
+];
 ---
 
 <Base>
-  <section class="hero">
-    <div class="container grid items-center gap-6 py-10 md:grid-cols-2 md:gap-4 lg:py-12">
-      <div>
-        <a href="/about" class="inline-flex items-center gap-3 font-semibold text-text-dark hover:underline">
-          <ImageMod src="/images/jake-headshot.jpeg" alt="" width={80} height={80}
-            class="size-10 rounded-full border-2 border-outline object-cover" loading="eager" />
-          By Jake Walden
+  <div class="container">
+    <section class="cover">
+      <div class="cover-copy">
+        <a class="kicker hover:underline" href="/about">
+          Field notes by Jake Walden
         </a>
-        <h1 class="mt-5">{banner.title}
-          <svg aria-hidden="true" viewBox="0 0 370 18" fill="none">
-            <path d="M3 14Q130 -5 366 9Q162 5 5 17Z" fill="currentColor" stroke="currentColor" stroke-width="2"/>
-          </svg>
+        <h1>
+          {lead}{" "}
+          <em>
+            {last}
+            <span>.</span>
+          </em>
         </h1>
-        <p class="mt-7 max-w-[28rem] text-lg leading-relaxed md:text-xl">{banner.content}</p>
-        {banner.button.enable && (
-          <a class="btn btn-primary mt-7 px-6 py-3 text-base" href={latestPost ? banner.button.link : "/blog"}>
-            {banner.button.label}
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 4v16m-7-7 7 7 7-7"/>
-            </svg>
+        <p>{banner.content}</p>
+        {banner.button.enable && posts.length > 0 && (
+          <a class="arrow-link" href={banner.button.link}>
+            {banner.button.label} <span aria-hidden="true">↓</span>
           </a>
         )}
       </div>
-      <img class="summit" src={banner.image} alt="" width="560" height="460" fetchpriority="high" />
-    </div>
-  </section>
-
-  <!-- Latest posts -->
-  {
-    latestPost && (
-      <section id="latest" tabindex="-1" class="border-y border-border bg-surface py-10 md:py-14">
-        <div class="container">
-          <div class="mb-8 flex items-end justify-between gap-4">
-            <h2 class="text-3xl md:text-4xl">
-              Latest writing
-            </h2>
-            <a class="arrow-link shrink-0" href={`/${config.settings.blog_folder}`}>
-              All posts <span aria-hidden="true">→</span>
-            </a>
-          </div>
-          <BlogCard data={latestPost} variant="row" />
-          {otherPosts.length > 0 && (
-            <div
-              class:list={[
-                "mt-6 grid gap-6",
-                useGrid && "md:grid-cols-2 lg:grid-cols-3",
-              ]}>
-              {otherPosts.map((post) => (
-                <BlogCard data={post} variant={useGrid ? "card" : "row"} />
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
-    )
-  }
-
-  {features.map((feature) => (
-    <section class="container grid gap-6 py-14 md:grid-cols-[1fr_1.4fr]">
-      <h2>{feature.title}</h2>
-      <ul class="space-y-3 text-lg">
-        {feature.bulletpoints.map((bullet) => (
-          <li class="flex items-baseline gap-3">
-            <span aria-hidden="true" class="font-bold text-primary">✓</span>
-            {bullet}
-          </li>
-        ))}
-      </ul>
+      <div class="cover-art">
+        <img
+          src={banner.image}
+          class="hidden dark:block"
+          width="1536"
+          height="1024"
+          fetchpriority="high"
+          alt=""
+        />
+        <img
+          src="/images/server-room-day.webp"
+          class="dark:hidden"
+          width="1536"
+          height="1024"
+          fetchpriority="high"
+          alt=""
+        />
+      </div>
     </section>
-  ))}
-
-  <CallToAction call_to_action={call_to_action} />
+    <section id="latest" tabindex="-1">
+      <div class="latest-heading">
+        <h2>Latest writing</h2>
+        <a href="/blog" class="text-primary font-semibold hover:underline">
+          All posts →
+        </a>
+      </div>
+      {posts.map((post) => (
+        <BlogCard data={post} variant="headline" />
+      ))}
+    </section>
+    {features.map((feature) => (
+      <section class="grid gap-5 py-12 md:grid-cols-[1fr_1.7fr]">
+        <h2>{feature.title}</h2>
+        <ul class="space-y-2 text-lg list-disc pl-5 marker:text-primary">
+          {feature.bulletpoints.map((point) => (
+            <li>{point}</li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
 </Base>
-
 <style>
-  .hero {
-    background: radial-gradient(ellipse at 75% 48%, var(--color-light), transparent 54%);
+  .cover {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    padding-block: clamp(2rem, 4.3vw, 4.3rem);
+  }
+  .cover-copy {
+    z-index: 1;
   }
   h1 {
-    position: relative;
-    font-size: clamp(2.65rem, 14.5vw, 5.75rem);
-    letter-spacing: -.035em;
-    line-height: .96;
-    max-width: 5.7em;
+    font-size: clamp(4rem, 19vw, 9rem);
+    font-weight: 600;
+    letter-spacing: -0.044em;
+    line-height: 0.94;
+    margin: 0.18em 0 0.23em;
   }
-  h1 svg {
-    position: absolute;
-    right: 13%;
-    bottom: -.16em;
-    width: 67%;
-    color: var(--color-tangerine);
+  em {
+    display: block;
+    font-weight: 650;
   }
-  .summit {
-    width: min(100%, 21rem);
-    margin: auto;
+  em span {
+    color: var(--color-sun);
+  }
+  :global(html:not(.dark)) em span {
+    color: #a7c500;
+  }
+  .cover p {
+    max-width: 27ch;
+    font-size: clamp(1.35rem, 2.4vw, 2.4rem);
+    font-weight: 550;
+    line-height: 1.21;
+    text-wrap: balance;
+  }
+  .arrow-link {
+    margin-top: 1.2em;
+    font-size: clamp(1.15rem, 2vw, 1.9rem);
+  }
+  .cover-art {
+    mask-image: linear-gradient(90deg, transparent, black 12% 94%, transparent);
+    margin-top: 1rem;
+  }
+  .cover-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mask-image: linear-gradient(transparent, black 7% 94%, transparent);
+  }
+  .latest-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-block: 1px solid var(--color-outline);
+    padding-block: 1rem;
+    font-size: clamp(1rem, 1.7vw, 1.5rem);
+  }
+  .latest-heading h2 {
+    font-size: clamp(1.55rem, 3.1vw, 3rem);
   }
   @media (min-width: 48rem) {
-    h1 { font-size: min(7.45vw, 5.75rem); }
-    .summit { width: 100%; }
-  }
-  :global(.dark) .summit {
-    filter: drop-shadow(0 0 1px #fff8ea);
+    .cover-art {
+      position: absolute;
+      inset: 0 -2.5% 0 34%;
+      margin: 0;
+      mask-image: linear-gradient(
+        90deg,
+        transparent 2%,
+        black 21% 93%,
+        transparent
+      );
+    }
+    .cover-copy {
+      width: 44%;
+    }
+    h1 {
+      font-size: min(9.45vw, 9rem);
+    }
   }
 </style>

@@ -1,57 +1,23 @@
 .btn {
-  @apply sticker inline-flex items-center justify-center gap-2 rounded-full px-6 py-2.5 font-primary text-sm font-bold transition-all;
+  @apply inline-flex items-center justify-center gap-2 rounded-sm border border-primary px-6 py-2.5 font-semibold hover:underline;
 }
-
-.btn:hover {
-  @apply -translate-y-0.5 shadow-[5px_6px_0_var(--color-shadow)];
-}
-
-.btn:active {
-  @apply translate-x-[3px] translate-y-[3px] shadow-none;
-}
-
-.btn-sm {
-  @apply px-4 py-1.5 shadow-[3px_3px_0_var(--color-shadow)];
-}
-
 .btn-primary {
-  @apply bg-tangerine text-ink;
+  @apply bg-primary text-body;
 }
-
 .btn-outline-primary {
-  @apply bg-surface text-text-dark;
+  @apply text-primary;
 }
-
-/* pill used for tags and categories; colours cycle through a list */
 .chip {
-  @apply inline-block rounded-full border-2 border-ink bg-mint px-3 py-0.5 text-xs font-bold text-ink transition-transform;
+  @apply inline-block border border-border rounded-sm px-3 py-1 text-sm font-semibold text-primary;
 }
-
-li:nth-child(4n + 2) > .chip {
-  @apply bg-sun;
-}
-
-li:nth-child(4n + 3) > .chip {
-  @apply bg-lilac;
-}
-
-li:nth-child(4n + 4) > .chip {
-  @apply bg-tangerine;
-}
-
 a.chip:hover {
-  @apply -rotate-3;
+  @apply border-primary;
 }
-
-/* inline "read more" style link */
 .arrow-link {
-  @apply inline-flex items-center gap-1.5 font-bold text-primary;
+  @apply inline-flex items-center gap-2 text-primary font-semibold underline underline-offset-8 decoration-1 hover:decoration-2;
 }
-
-.arrow-link span {
-  @apply transition-transform;
-}
-
-.arrow-link:hover span {
-  @apply translate-x-1;
+.kicker {
+  @apply text-primary font-mono font-medium uppercase;
+  font-size: clamp(0.8rem, 1.35vw, 1.23rem);
+  letter-spacing: 0.055em;
 }

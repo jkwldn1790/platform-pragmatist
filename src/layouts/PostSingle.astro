@@ -7,7 +7,10 @@ import readingTime from "@/lib/utils/readingTime";
 import similarItems from "@/lib/utils/similarItems";
 import { humanize, slugify } from "@/lib/utils/textConverter";
 import { render } from "astro:content";
-import ImageMod from "./components/ImageMod.astro";
+import type { CollectionEntry } from "astro:content";
+interface Props {
+  post: CollectionEntry<"blog">;
+}
 
 const COLLECTION_FOLDER = "blog";
 const { post } = Astro.props;
@@ -16,103 +19,85 @@ const posts = await getSinglePage(COLLECTION_FOLDER);
 const similarPosts = similarItems(post, posts).slice(0, 3);
 const { Content, headings } = await render(post);
 const { title, description, author, categories, image, date, tags } = post.data;
-const toc = headings.filter(({ depth }) => depth === 2 || depth === 3);
+const toc = headings.filter(({ depth }) => depth === 2);
 const hasToc = toc.length > 1;
+const split = title.lastIndexOf(" ") + 1;
 ---
 
-<article>
-  <header class="border-b border-border bg-surface">
-    <div class="container py-12 md:py-16">
-      <div class="mx-auto max-w-[760px]">
-        <ul class="mb-4 flex flex-wrap gap-2">
-          {
-            categories.map((category: string) => (
-              <li>
-                <a class="chip" href={`/categories/${slugify(category)}`}>
-                  {humanize(category)}
-                </a>
-              </li>
-            ))
+<article class="container">
+  <header class="post-heading" class:list={{ illustrated: image }}>
+    <div>
+      <div class="kicker mb-5 flex flex-wrap gap-x-4">
+        {categories.map((category, i) => (
+          <>
+            {i > 0 && <span aria-hidden="true">/</span>}
+            <a
+              class="hover:underline"
+              href={`/categories/${slugify(category)}`}
+            >
+              {humanize(category)}
+            </a>
+          </>
+        ))}
+      </div>
+      <h1>
+        {title.slice(0, split)}
+        <em>{title.slice(split)}</em>
+      </h1>
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 md:text-lg">
+        <a
+          class="hover:underline"
+          href={
+            author === "Jake Walden" ? "/about" : `/authors/${slugify(author)}`
           }
-        </ul>
-        <h1 class="mb-6">{title}</h1>
-        <div class="meta flex flex-wrap items-center gap-x-2 gap-y-1">
-          <a
-            class="font-medium text-text-dark underline underline-offset-4 hover:text-primary"
-            href={author === "Jake Walden" ? "/about" : `/authors/${slugify(author)}`}>
-            {humanize(author)}
-          </a>
-          {
-            date && (
-              <>
-                <span aria-hidden="true">·</span>
-                <time datetime={date.toISOString()}>{dateFormat(date)}</time>
-              </>
-            )
-          }
-          <span aria-hidden="true">·</span>
-          <span>{readingTime(post.body ?? "")}</span>
-        </div>
+        >
+          {humanize(author)}
+        </a>
+        {date && (
+          <>
+            <span aria-hidden="true">·</span>
+            <time datetime={date.toISOString()}>
+              {dateFormat(date, "MMM d, yyyy")}
+            </time>
+          </>
+        )}
+        <span aria-hidden="true">·</span>
+        <span>{readingTime(post.body ?? "")}</span>
       </div>
     </div>
+    {image && <img src={image} alt="" fetchpriority="high" />}
   </header>
-
-  <div class="container pt-10 pb-14 md:pt-12">
-    {
-      image && (
-        <div class="mx-auto mb-12 max-w-[960px]">
-          <ImageMod
-            src={image}
-            height={540}
-            width={1200}
-            alt={title}
-            class="sticker aspect-[20/9] w-full rounded-3xl object-cover"
-            format="webp"
-            loading="eager"
-          />
-        </div>
-      )
-    }
-
-    <div class="relative mx-auto max-w-[760px]">
-      {
-        hasToc && (
-          <aside class="absolute top-0 right-full mr-8 hidden h-full w-[160px] xl:block">
-            <nav class="sticky top-24 max-h-[75vh] overflow-y-auto" aria-label="On this page">
-              <p class="mb-3 font-secondary font-extrabold text-text-dark">On this page</p>
-              <ul class="space-y-2 border-l-4 border-sun text-sm leading-snug">
-                {toc.map(({ depth, slug, text }) => (
-                  <li>
-                    <a
-                      class:list={[
-                        "block transition-colors hover:text-primary",
-                        depth === 3 ? "pl-6" : "pl-3",
-                      ]}
-                      href={`#${slug}`}>
-                      {text}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </aside>
-        )
-      }
+  <div class:list={["reading", hasToc && "with-toc"]}>
+    {hasToc && (
+      <nav aria-label="On this page" class="contents-list">
+        <p class="mb-4 font-mono uppercase tracking-wider text-sm">
+          On this page
+        </p>
+        <ol>
+          {toc.map(({ slug, text }, index) => (
+            <li>
+              <a href={`#${slug}`}>
+                <span aria-hidden="true">{index + 1}</span>
+                {text}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+    <div class="min-w-0">
       <div class="content [overflow-wrap:anywhere]">
         <Content />
       </div>
-      <div
-        class="mt-12 flex flex-col gap-6 border-t-2 border-dashed border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+      <div class="mt-12 flex flex-col gap-6 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
         <ul class="flex flex-wrap gap-2">
-          {
-            tags.map((tag: string) => (
-              <li>
-                <a class="chip" href={`/tags/${slugify(tag)}`}>
-                  {humanize(tag)}
-                </a>
-              </li>
-            ))
-          }
+          {tags.map((tag: string) => (
+            <li>
+              <a class="chip" href={`/tags/${slugify(tag)}`}>
+                {humanize(tag)}
+              </a>
+            </li>
+          ))}
         </ul>
         <div class="flex items-center gap-3">
           <span class="meta">Share</span>
@@ -129,17 +114,170 @@ const hasToc = toc.length > 1;
 </article>
 
 <!-- Related posts -->
-{
-  similarPosts.length > 0 && (
-    <section class="section pb-8">
-      <div class="container">
-        <h2 class="mb-8 text-2xl">Related posts</h2>
-        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {similarPosts.map((post) => (
-            <BlogCard data={post} />
-          ))}
-        </div>
+{similarPosts.length > 0 && (
+  <section class="section pb-8">
+    <div class="container">
+      <h2 class="mb-8 text-2xl">Related posts</h2>
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {similarPosts.map((post) => (
+          <BlogCard data={post} />
+        ))}
       </div>
-    </section>
-  )
-}
+    </div>
+  </section>
+)}
+<style>
+  .post-heading {
+    display: grid;
+    align-items: center;
+    gap: 1.5rem;
+    padding-block: clamp(2rem, 4vw, 4rem);
+    border-bottom: 1px solid var(--color-outline);
+  }
+  .post-heading > div {
+    z-index: 1;
+  }
+  h1 {
+    font-size: clamp(2.6rem, 5vw, 5.1rem);
+    line-height: 1.06;
+    letter-spacing: -0.045em;
+    overflow-wrap: anywhere;
+  }
+  .post-heading img {
+    width: 100%;
+    mask-image: linear-gradient(90deg, transparent, black 15% 94%, transparent);
+  }
+  .reading {
+    max-width: 49rem;
+    margin-inline: auto;
+    padding-block: clamp(2.25rem, 4vw, 5rem);
+  }
+  .reading.with-toc {
+    display: grid;
+    gap: 2rem;
+  }
+  .contents-list a {
+    display: flex;
+    gap: 0.9em;
+    border-left: 3px solid transparent;
+    padding: 0.38rem 0.75rem;
+  }
+  .contents-list a[aria-current] {
+    color: var(--color-primary);
+    border-color: currentColor;
+    font-weight: 650;
+  }
+  .contents-list a:hover {
+    text-decoration: underline;
+  }
+  .content {
+    font-size: clamp(1.125rem, 1.55vw, 1.35rem);
+    line-height: 1.65;
+  }
+  .content :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .content :global(img) {
+    border-radius: 0;
+  }
+  @media (min-width: 50rem) {
+    .post-heading.illustrated {
+      display: flex;
+      position: relative;
+      min-height: 26vw;
+    }
+    .illustrated > div {
+      width: 55%;
+    }
+    .illustrated img {
+      position: absolute;
+      right: 0;
+      width: 58%;
+      height: 97%;
+      object-fit: cover;
+      mask-image: linear-gradient(
+        90deg,
+        transparent,
+        black 29% 94%,
+        transparent
+      );
+    }
+  }
+  @media (min-width: 64rem) {
+    .reading.with-toc {
+      max-width: none;
+      grid-template-columns: minmax(12rem, 21%) minmax(0, 51rem);
+      gap: 3vw;
+    }
+    .contents-list {
+      position: sticky;
+      top: 7rem;
+      align-self: start;
+      max-height: 70vh;
+      overflow: auto;
+    }
+  }
+</style>
+<script>
+  const links = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>(".contents-list a"),
+  );
+  if (links.length) {
+    const sections = Array.from(
+      document.querySelectorAll("article .content h2"),
+    );
+    let current = -1;
+    function updateSection() {
+      const bottom =
+        window.scrollY + innerHeight >=
+        document.documentElement.scrollHeight - 2;
+      // Several targets can share the same scroll position at the end of a short post.
+      const target = links.findIndex((link) => link.hash === location.hash);
+      const index = bottom
+        ? target >= 0 && sections[target].getBoundingClientRect().top >= 85
+          ? target
+          : links.length - 1
+        : Math.max(
+            0,
+            sections.filter(
+              (section) => section.getBoundingClientRect().top <= 135,
+            ).length - 1,
+          );
+      if (index === current) return;
+      links[current]?.removeAttribute("aria-current");
+      links[index]?.setAttribute("aria-current", "location");
+      current = index;
+    }
+    updateSection();
+    window.addEventListener("scroll", updateSection, { passive: true });
+    window.addEventListener("resize", updateSection);
+    window.addEventListener("hashchange", updateSection);
+  }
+  document
+    .querySelectorAll<HTMLElement>("article .content pre")
+    .forEach((pre) => {
+      const code = pre.querySelector("code");
+      if (!code) return;
+      const bar = document.createElement("div");
+      bar.className = "code-tools";
+      bar.textContent =
+        Array.from(code.classList)
+          .find((cls) => cls.startsWith("language-"))
+          ?.slice(9) ?? "Code";
+      const copy = document.createElement("button");
+      copy.type = "button";
+      copy.textContent = "Copy";
+      copy.setAttribute("aria-live", "polite");
+      copy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(code.textContent ?? "");
+          copy.textContent = "Copied";
+        } catch {
+          copy.textContent = "Copy unavailable";
+        }
+        setTimeout(() => (copy.textContent = "Copy"), 2200);
+      });
+      bar.append(copy);
+      pre.before(bar);
+    });
+</script>
