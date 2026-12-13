@@ -6,40 +6,40 @@
 
 @theme {
   /* === Colors === */
-  --color-primary: #99400e;
-  --color-body: #fff5da;
-  --color-surface: #e4efdf;
-  --color-border: #a3ae97;
-  --color-light: #f7eccc;
-  --color-dark: #06382b;
-  --color-outline: #0a3a2c;
-  --color-shadow: #143628;
-  --color-ink: #09352b;
-  --color-cream: #fff5da;
-  --color-tangerine: #d75711;
-  --color-mint: #96dcc2;
-  --color-sun: #ffb96f;
-  --color-lilac: #d8e8db;
-  --color-text: #11382e;
-  --color-text-dark: #053527;
-  --color-text-light: #39584b;
+  --color-primary: #ae3300;
+  --color-body: #f6f4ed;
+  --color-surface: #eeece4;
+  --color-border: #a19f96;
+  --color-light: #e6e3d9;
+  --color-dark: #10100f;
+  --color-outline: #191917;
+  --color-shadow: #161616;
+  --color-ink: #111110;
+  --color-cream: #f6f4ed;
+  --color-tangerine: #ff5c1d;
+  --color-mint: #ece8d9;
+  --color-sun: #ffce28;
+  --color-lilac: #eae7dc;
+  --color-text: #252523;
+  --color-text-dark: #111110;
+  --color-text-light: #55554f;
 
   /* === Darkmode Colors === */
-  --color-darkmode-primary: #ffad72;
-  --color-darkmode-body: #102920;
-  --color-darkmode-surface: #183d33;
-  --color-darkmode-border: #577c6a;
-  --color-darkmode-light: #1a392f;
-  --color-darkmode-dark: #fff5da;
-  --color-darkmode-outline: #b3c7b4;
-  --color-darkmode-shadow: #051f1a;
-  --color-darkmode-text: #f5efdb;
-  --color-darkmode-text-dark: #fff5da;
-  --color-darkmode-text-light: #c4d6c8;
+  --color-darkmode-primary: #ff703b;
+  --color-darkmode-body: #191918;
+  --color-darkmode-surface: #10100f;
+  --color-darkmode-border: #595955;
+  --color-darkmode-light: #242423;
+  --color-darkmode-dark: #f6f4ed;
+  --color-darkmode-outline: #b5b4ae;
+  --color-darkmode-shadow: #080807;
+  --color-darkmode-text: #ecebe5;
+  --color-darkmode-text-dark: #f6f4ed;
+  --color-darkmode-text-light: #c3c2ba;
 
   /* === Font Families === */
   --font-primary: "Figtree Variable", sans-serif;
-  --font-secondary: "Fraunces Variable", serif;
+  --font-secondary: "Anton", sans-serif;
   --font-mono: "JetBrains Mono Variable", monospace;
 
   /* === Font Sizes === */

@@ -4,140 +4,148 @@ import BlogCard from "@/components/BlogCard.astro";
 import { getListPage, getSinglePage } from "@/lib/contentParser.astro";
 import { sortByDate } from "@/lib/utils/sortFunctions";
 const { banner } = (await getListPage("homepage", "-index")).data;
-const [lead, ...more] = sortByDate(await getSinglePage("blog")).slice(0, 3);
-const story = lead?.data;
-const href = lead ? `/blog/${lead.id}` : "/about";
+const posts = sortByDate(await getSinglePage("blog")).slice(0, 3);
+const latest = posts[0];
+const emphasis = banner.title.lastIndexOf(" ") + 1;
 ---
 
 <Base>
-  <section class="paper bg-surface overflow-hidden">
+  <section class="paper bg-surface">
     <div class="container hero">
-      <div class="copy">
-        <p class="kicker">
-          {story
-            ? `Featured essay / ${story.categories[0] ?? "Writing"}`
-            : "By Jake Walden"}
-        </p>
-        <h1>{story?.title ?? banner.title}</h1>
-        <p class="summary">{story?.description || banner.content}</p>
-        <a class="read" href={href}>
-          {story ? "Read essay" : "About Jake"}{" "}
-          <span aria-hidden="true">↗</span>
+      <div>
+        <a class="kicker byline" href="/about">
+          Field notes by Jake Walden
         </a>
+        <h1>
+          {banner.title.slice(0, emphasis)}
+          <span>{banner.title.slice(emphasis)}</span>
+        </h1>
+        <p>{banner.content}</p>
+        {banner.button.enable && latest && (
+          <a class="read" href={`${banner.button.link}/${latest.id}`}>
+            {banner.button.label} <span aria-hidden="true">↗</span>
+          </a>
+        )}
       </div>
       <img
-        src={story?.image ?? banner.image}
-        alt=""
-        width="1484"
-        height="1060"
+        src={banner.image}
+        width="1312"
+        height="1199"
+        alt="A monitor with a play symbol sits on a stack of servers tangled in orange cables."
         fetchpriority="high"
       />
     </div>
   </section>
-  <div class="container">
+  <section class="container writing">
     <div class="strip">
-      {more.length ? (
-        <h2>More writing</h2>
-      ) : (
-        <>
-          <a href="/about" class="hover:underline">
-            By Jake Walden
-          </a>
-          <p>{banner.content}</p>
-        </>
-      )}
-      {banner.button.enable && (
-        <a class="hover:underline" href={banner.button.link}>
-          {banner.button.label} →
-        </a>
-      )}
+      <h2>Latest writing</h2>
+      <a href={banner.button.link}>All writing →</a>
     </div>
-    {more.length > 0 && (
-      <section aria-label="More writing" class="grid gap-6 lg:grid-cols-2">
-        {more.map((post) => (
-          <BlogCard data={post} variant="headline" />
-        ))}
-      </section>
-    )}
-  </div>
+    {posts.map((post) => (
+      <BlogCard data={post} variant="headline" />
+    ))}
+  </section>
 </Base>
 <style>
   .hero {
     display: grid;
     align-items: center;
-    gap: 1.5rem;
-    padding-block: 2rem 1rem;
+    padding-block: clamp(2rem, 3.2vw, 3.5rem);
+    gap: 2rem;
   }
-  .hero img {
-    width: 105%;
-    max-width: none;
-    justify-self: start;
+  .byline {
+    display: inline-flex;
+    gap: 0.8em;
+    align-items: center;
+  }
+  .byline::before {
+    content: "";
+    width: 2.7em;
+    height: 1em;
+    background: repeating-linear-gradient(
+      -60deg,
+      var(--color-tangerine) 0 5px,
+      transparent 5px 8px
+    );
+  }
+  .byline:hover,
+  .strip a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
   }
   h1 {
-    font-size: clamp(2.35rem, 11vw, 5rem);
-    line-height: 1;
-    margin: 0.35em 0;
-    overflow-wrap: anywhere;
+    font-size: min(12.2vw, 6rem);
+    text-wrap: initial;
+    line-height: 1.04;
+    margin: 0.24em 0;
+    letter-spacing: -0.01em;
+  }
+  h1 span {
+    display: block;
+    color: var(--color-primary);
+  }
+  :global(.dark) h1 span {
+    color: var(--color-tangerine);
+  }
+  .hero p {
+    font-size: clamp(1.15rem, 1.52vw, 1.5rem);
+    max-width: 44ch;
+    line-height: 1.38;
     text-wrap: pretty;
   }
-  .summary {
-    max-width: 34ch;
-    font-size: clamp(1.2rem, 2vw, 2rem);
-    line-height: 1.25;
-    text-wrap: pretty;
+  .hero img {
+    width: 100%;
   }
   .read {
     display: inline-flex;
     align-items: center;
-    gap: 0.45em;
-    background: var(--color-text-dark);
-    color: var(--color-surface);
-    padding: 0.55em 1.3em;
-    border-radius: 3em;
-    font-weight: 750;
-    font-size: clamp(1.13rem, 1.8vw, 1.85rem);
-    margin-top: 1.35em;
+    gap: 1.6em;
+    background: var(--color-tangerine);
+    color: var(--color-ink);
+    padding: 0.8em 1.3em;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    font-weight: 800;
+    font-size: clamp(1rem, 1.2vw, 1.2rem);
+    margin-top: 1.6em;
+  }
+  .read span {
+    font-size: 1.45em;
+    line-height: 1;
   }
   .read:hover {
-    background: var(--color-primary);
+    background: var(--color-sun);
+  }
+  .writing {
+    padding-bottom: 2rem;
   }
   .strip {
     display: flex;
+    gap: 1rem;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-    margin-top: 1.25rem;
-    border-top: 2px solid;
-    padding-block: 1.5rem;
-    font-weight: 800;
-    font-size: clamp(1.05rem, 1.75vw, 1.6rem);
+    border-bottom: 2px solid;
+    padding-block: 1.25rem;
   }
-  .strip p {
-    font-family: var(--font-secondary);
-    font-style: italic;
-    font-weight: 500;
-    font-size: 1.15em;
+  .strip h2 {
+    font-size: clamp(1.65rem, 2.8vw, 2.85rem);
+    text-transform: uppercase;
   }
-  @media (max-width: 55rem) {
-    .strip p {
-      order: 3;
-      width: 100%;
-    }
+  .strip a {
+    font-family: var(--font-mono);
+    font-size: clamp(0.9rem, 1.2vw, 1.2rem);
+    font-weight: 700;
   }
   @media (min-width: 48rem) {
     .hero {
-      grid-template-columns: 47% 53%;
+      grid-template-columns: 51% 49%;
       gap: 0;
-      padding-block: clamp(1rem, 2vw, 2rem);
-    }
-    .hero img {
-      width: calc(100% + max(4vw, 50vw - 696px));
-      max-width: 60rem;
-      justify-self: start;
     }
     h1 {
-      font-size: min(5.65vw, 5.35rem);
+      font-size: min(6.25vw, 5.9rem);
+    }
+    .hero p {
+      width: 92%;
     }
   }
 </style>

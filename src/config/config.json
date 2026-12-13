@@ -4,7 +4,7 @@
     "base_url": "https://platform-pragmatist.netlify.app",
     "base_path": "/",
     "trailing_slash": false,
-    "favicon": "/images/fold.svg",
+    "favicon": "/images/signal.svg",
     "logo": "",
     "logo_darkmode": "",
     "logo_width": "150",
@@ -16,7 +16,7 @@
     "search": true,
     "sticky_header": true,
     "theme_switcher": true,
-    "default_theme": "light",
+    "default_theme": "dark",
     "pagination": 2,
     "summary_length": 200,
     "blog_folder": "blog"
@@ -35,7 +35,7 @@
 
   "metadata": {
     "meta_author": "Jake Walden",
-    "meta_image": "/images/fleet-collage.webp",
-    "meta_description": "Field notes on platform engineering, Kubernetes, and reliability by Jake Walden."
+    "meta_image": "/images/production.webp",
+    "meta_description": "Demos are cheap. Production is expensive. Jake Walden writes about what it takes to run, secure, and maintain the systems we build."
   }
 }

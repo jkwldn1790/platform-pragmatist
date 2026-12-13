@@ -1,12 +1,12 @@
 ---
 # Banner
 banner:
-  title: "After the Demo"
-  content: "What happens when technology meets production."
-  image: "/images/fleet-collage.webp"
+  title: "Demos are cheap. Production is expensive."
+  content: "AI can build you an app before lunch. Who keeps it running, patches it, and pays the cloud bill for the next five years?"
+  image: "/images/production.webp"
   button:
     enable: true
-    label: "All writing"
+    label: "Read the latest"
     link: "/blog"
 
 # Features

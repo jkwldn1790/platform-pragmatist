@@ -2,7 +2,10 @@ body, .header, .paper {
   background-image: url("/images/grain.svg");
 }
 h1, h2, h3, .navbar-brand {
-  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 72;
+  font-synthesis: none;
+}
+h1, .navbar-brand {
+  text-transform: uppercase;
 }
 body {
   @apply bg-body font-primary text-text text-base leading-relaxed font-normal antialiased;
@@ -14,7 +17,7 @@ h3,
 h4,
 h5,
 h6 {
-  @apply font-secondary text-text-dark leading-tight font-black tracking-[-0.03em] text-balance;
+  @apply font-secondary text-text-dark leading-tight font-normal tracking-normal text-balance;
 }
 
 h1,
